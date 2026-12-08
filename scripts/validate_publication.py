@@ -6,7 +6,14 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from publication_contract import ROOT, PublicationContract, PublicationContractError, read_repo_text
+from publication_contract import (
+    ROOT,
+    PublicationContract,
+    PublicationContractError,
+    find_forbidden_publication_snippets,
+    read_repo_text,
+    rendered_publication_text,
+)
 
 
 def fail(message: str) -> None:
@@ -60,6 +67,10 @@ def validate_data_contract(contract: PublicationContract) -> None:
 
     if contract.update_marker.lower() not in read("dir-editorial.jsx").lower():
         fail("dir-editorial.jsx masthead is missing the public update marker")
+    contract.validate_claim_ledger()
+    forbidden = find_forbidden_publication_snippets(rendered_publication_text())
+    if forbidden:
+        fail("rendered publication still contains " + ", ".join(forbidden))
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

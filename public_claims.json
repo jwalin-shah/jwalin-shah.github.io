@@ -11,10 +11,12 @@
     "jwalinshah13@gmail.com"
   ],
   "required_project_slugs": [
-    "openhuman",
-    "voice-engine",
     "officeqa-arena",
-    "bridge"
+    "voice-engine",
+    "bridge",
+    "homebase",
+    "trajectory",
+    "openhuman"
   ],
   "update_marker": "UPDATED AUG 2026",
   "positioning": {
@@ -26,5 +28,361 @@
       "memory",
       "local inference"
     ]
-  }
+  },
+  "limitations": [
+    "g1-inventory/inventory.json was absent when this project list was selected. No G1 disposition was applied. Projects were taken only from public repositories verified with gh repo view in this session.",
+    "LifeOps production access, OCI execution, and deploy status were not upgraded. Unverified operational claims stay unverified.",
+    "Knowledge-measurement contents are withheld. The page may say only that the work is private and unpublished.",
+    "jwalin-shah/openhuman is an archived fork. jwalin-shah/firstmate is a fork of kunchenguid/firstmate. Neither is presented as original current work."
+  ],
+  "claims": [
+    {
+      "text": "Public case study \u00b7 jwalin-shah/officeqa-arena \u00b7 not a fork",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Public original repository \u00b7 jwalin-shah/voice-engine-swift \u00b7 not archived",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Public architecture case study \u00b7 jwalin-shah/bridge-architecture \u00b7 runtime private",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Public original repository \u00b7 jwalin-shah/homebase \u00b7 not archived",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Public original repository \u00b7 jwalin-shah/trajectory \u00b7 not archived",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Upstream contribution \u00b7 tinyhumansai/openhuman \u00b7 personal fork archived",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Dictation that leaves the machine, or that quotes a benchmark the repository does not contain, is the wrong artifact to show.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "A worker that grades its own run can report success without an independent check.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Admission and receipts need a record the worker cannot mint for itself.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Agent transcripts from different runtimes do not share one record format.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Upstream pull requests are easy to confuse with the archived personal fork.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
+      "class": "historical_work"
+    },
+    {
+      "text": "The public README records a shell-grep pipeline over the text corpus, a local eval script, and a trace classification that treats evidence selection as the bottleneck.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "The README describes one Swift menubar process, CoreML Moonshine, and no network at inference time. Rates that are not in that README are left out.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "The public repository documents spawn, a deny-default sandbox, fresh-checkout verification, and a runnable lease-exclusivity slice (TLA+ model and Go tests).",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "The README describes a TypeScript API that takes a transcript string and a source name and returns validated records plus diagnostics.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "The live upstream repository is tinyhumansai/openhuman. The personal fork jwalin-shah/openhuman is archived. The merged changes below are specific pull requests, not a pull-request census.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "OfficeQA Arena is a public grounded numerical QA case study over U.S. Treasury Bulletins.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Best recorded score: 184.5 / 246 (75.0%) at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "48% of failures came from wrong table, row, or column picks. 0% of correctly grounded Python answers had arithmetic errors.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Voice Engine's public README describes a fully local Swift/CoreML dictation app with no network at inference time.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "v0.1 tests pass 62/62 (`./bin/test`).",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Bridge's public repository documents fresh-checkout verification and a runnable lease-exclusivity slice. The worker does not certify its own output.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "The public README states a private catalog of 77 invariants, 52 checked or proved at last audit.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Implementation remains private.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "private_implementation"
+    },
+    {
+      "text": "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Trajectory's public README describes a TypeScript transcript normalizer published as @letta-ai/trajectory.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Merged upstream pull request #1259 adds contact resolution and scoring.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Merged upstream pull request #803 adds memory namespaces, recall citations, and provider_surfaces RPC.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/5e660f2fe83b7c2cea70d1e298687ca3c9d43d12",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Merged upstream pull request #760 adds capability privacy metadata and a PrivacyPanel backed by that metadata.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/bc9e223306441ad2e02ab476ec4e449057742bdf",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Merged upstream pull request #1469 preserves segmented assistant responses during reconciliation.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/87ea53c1a8ff928980aba06715e06e1e3c494a3a",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "The personal fork jwalin-shah/openhuman is archived and is not current work.",
+      "status": "historical",
+      "evidence": "https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
+      "class": "historical_work"
+    },
+    {
+      "text": "HomeBase's public README documents a Trajectory ingress route and Bridge verification-receipt routes. That is not a production integration claim.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "OfficeQA Arena, Voice Engine, and the OpenHuman pull requests are separate public records. This page does not tie them together with a deploy claim.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec",
+      "class": "public_case_study"
+    },
+    {
+      "text": "jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/firstmate/commit/ebe026376628fae2fce00bdd8f0122527b8e2e30 parent https://github.com/kunchenguid/firstmate",
+      "class": "historical_work"
+    },
+    {
+      "text": "40 public repositories",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "totalRepos: 40",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "publicRepos: 40",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "Python 45%",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "Go 25%",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "TypeScript 12%",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "0.2177 WER",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "0.05 RTF",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "14\u00d7 lower RTF",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "560 clips",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "26 ASR configs",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "348/349 tests",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "active_project"
+    },
+    {
+      "text": "8 Z3 proofs",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    },
+    {
+      "text": "69 merged upstream PRs",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "5 robotic platforms",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "Series C demos",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "personal OpenHuman fork is Active",
+      "status": "unverified",
+      "evidence": "no public evidence",
+      "class": "historical_work"
+    },
+    {
+      "text": "LiveLM retrieval over ~80K facts",
+      "status": "withheld",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    },
+    {
+      "text": "~11 ms warm p50",
+      "status": "withheld",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    },
+    {
+      "text": "71\u00d73 + 512 probes",
+      "status": "withheld",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    },
+    {
+      "text": "ok/partial/stale/miss routing",
+      "status": "withheld",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    },
+    {
+      "text": "btw-knowledge-measurement-lab",
+      "status": "withheld",
+      "evidence": "no public evidence",
+      "class": "private_implementation"
+    }
+  ]
 }

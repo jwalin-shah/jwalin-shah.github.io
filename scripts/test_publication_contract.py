@@ -6,11 +6,14 @@ import io
 import json
 
 from publication_contract import (
+    FORBIDDEN_PUBLICATION_SNIPPETS,
     PUBLICATION_BUNDLE_PATH,
     ROOT,
     RUNTIME_BUNDLE_PATH,
     PublicationContract,
     PublicationContractError,
+    find_forbidden_publication_snippets,
+    rendered_publication_text,
 )
 from smoke_static_build import validate_compiled_bundle
 
@@ -44,6 +47,14 @@ def expect_contract_error(message: str, action) -> None:
 
 def main() -> None:
     contract = PublicationContract.load()
+    contract.validate_claim_ledger()
+    sample = "Math.sin totalRepos: 40 publicRepos: 40 sp-heatmap"
+    detected = find_forbidden_publication_snippets(sample)
+    if detected != list(FORBIDDEN_PUBLICATION_SNIPPETS):
+        fail(f"forbidden snippet detector missed a synthetic sample: {detected}")
+    forbidden = find_forbidden_publication_snippets(rendered_publication_text())
+    if forbidden:
+        fail("rendered publication still contains " + ", ".join(forbidden))
     package = json.loads((ROOT / "package.json").read_text())
     scripts = package.get("scripts", {})
 
@@ -86,6 +97,10 @@ def main() -> None:
     expect_contract_error(
         "public_claims.json must contain a JSON object",
         lambda: PublicationContract.from_json_text('["not", "a", "claims", "object"]'),
+    )
+    expect_contract_error(
+        "public_claims.json must list claims",
+        lambda: PublicationContract.from_json_text('{"update_marker": "x"}').validate_claim_ledger(),
     )
 
     print("publication contract test passed")

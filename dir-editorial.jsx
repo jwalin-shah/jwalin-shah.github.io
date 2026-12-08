@@ -1,17 +1,13 @@
-// EDITORIAL — research-lab notebook layout.
-// Serif headlines, dense data, real links, contact CTA.
+// Editorial case studies. Renders PROFILE, PROJECTS, RELATIONSHIPS, and NOTES.
+// Does not render a contribution graphic or a repository census.
 
 const EditorialDir = () => {
-  const { focus, background, email } = window.PROFILE;
+  const { focus, email, oneliner } = window.PROFILE;
   const projects = window.PROJECTS;
-  const stats = window.STATS;
-
-  const [openIdx, setOpenIdx] = React.useState(null);
 
   return (
     <div className="ed-root">
       <div className="ed-paper">
-        {/* Masthead — research-lab voice, no fake issue numbers */}
         <header className="ed-masthead">
           <div className="ed-mast-row">
             <span className="ed-mast-vol">EST. 2024 · UPDATED AUG 2026</span>
@@ -20,23 +16,20 @@ const EditorialDir = () => {
           <h1 className="ed-mast-title">Jwalin Shah</h1>
           <div className="ed-mast-rule" />
           <div className="ed-mast-sub">
-            Reliable agent systems, measured end to end — with the receipts.
+            Public case studies, each tied to a repository commit.
           </div>
         </header>
 
-        {/* Lede */}
         <section className="ed-lede">
-          <div className="ed-lede-kicker">RELIABLE AGENT SYSTEMS · OPEN TO ROLES &amp; COLLABS</div>
+          <div className="ed-lede-kicker">SELECTED ENGINEERING · OPEN TO ROLES &amp; COLLABS</div>
           <h2 className="ed-lede-h">
             Systems that <em>constrain, observe,</em> and <em>verify</em> probabilistic agents
-            — so success is measured, not claimed.
+            — where a public commit is the measurement.
           </h2>
           <p className="ed-lede-p">
             <span className="ed-dropcap">I</span>
-            land merged upstream work on OpenHuman, build LiveLM retrieval that abstains on
-            stale evidence, and ship verification runtimes (Bridge) plus measured eval systems
-            (OfficeQA, Voice, Jarvis). The through-line: deterministic systems around
-            nondeterministic models.
+            {oneliner} Decorative activity charts and unevidenced repository totals are omitted.
+            Private work is one line, with no contents.
           </p>
           <div className="ed-lede-meta">
             <a href={`mailto:${email}`}>{email}</a>
@@ -47,179 +40,84 @@ const EditorialDir = () => {
           </div>
         </section>
 
-        {/* Featured grid */}
-        <section className="ed-features">
+        <section className="ed-cases">
           <div className="ed-section-rule">
-            <span>FEATURED PROJECTS</span>
+            <span>SELECTED PROJECTS</span>
             <span className="ed-section-no">NO. 01</span>
           </div>
-
-          <div className="ed-feat-grid">
-            {projects.slice(0, 4).map((p, i) => (
-              <article key={p.slug} className={`ed-feat ed-feat-${i}`}>
-                <div className="ed-feat-no">{String(i + 1).padStart(2, "0")}</div>
-                <div className="ed-feat-kicker">{p.kicker}</div>
-                <h3 className="ed-feat-title">{p.title}</h3>
-                <p className="ed-feat-blurb">{p.blurb}</p>
-                <div className="ed-feat-stats">
-                  {p.metrics.slice(0, 2).map((m, j) => (
-                    <div key={j} className="ed-feat-stat">
-                      <div className="ed-feat-stat-v">{m.v}</div>
-                      <div className="ed-feat-stat-k">{m.k}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="ed-feat-actions">
-                  <button className="ed-feat-read" onClick={() => setOpenIdx(i)}>read the report ⟶</button>
-                  {p.repo ? (
-                    <a className="ed-feat-repo" href={`https://github.com/${p.repo}`} target="_blank" rel="noopener">
-                      github ↗
-                    </a>
-                  ) : (
-                    <span className="ed-feat-repo">private · ask me</span>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          {projects.map((project, i) => (
+            <article key={project.slug} className="ed-case">
+              <div className="ed-feat-no">{String(i + 1).padStart(2, "0")}</div>
+              <div className="ed-feat-kicker">{project.kicker}</div>
+              <h3 className="ed-feat-title">{project.title}</h3>
+              <p><span className="ed-case-label">Problem · </span>{project.problem}</p>
+              <p><span className="ed-case-label">What works · </span>{project.works}</p>
+              <ul className="ed-outcomes">
+                {project.outcomes.map((outcome) => (
+                  <li key={outcome}>{outcome}</li>
+                ))}
+              </ul>
+              <div className="ed-case-foot">
+                {(project.evidenceLinks || [{ href: project.evidenceHref, label: project.evidenceLabel }]).map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener">{link.label}</a>
+                ))}
+                <a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener">github.com/{project.repo}</a>
+                <span>{project.stack.join(" · ")}</span>
+              </div>
+            </article>
+          ))}
         </section>
 
-        {/* Findings table */}
-        <section className="ed-findings">
+        <section>
           <div className="ed-section-rule">
-            <span>SELECTED FINDINGS</span>
+            <span>HOW THE PROJECTS RELATE</span>
             <span className="ed-section-no">NO. 02</span>
           </div>
-          <table className="ed-table">
-            <thead>
-              <tr>
-                <th style={{ width: "8%" }}>№</th>
-                <th style={{ width: "22%" }}>FROM</th>
-                <th>FINDING</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                { from: "openhuman", line: "Count merged PRs (69), not branch commits — and never claim unmerged personal-index branches as shipped." },
-                { from: "bridge", line: "Workers must not certify their own outputs: fresh-checkout verification + fail-closed gates." },
-                { from: "officeqa-arena", line: "Evidence selection caused 48% of failures; correctly grounded Python had 0% arithmetic errors." },
-                { from: "voice-engine", line: "348/349 tests pass; one isolated CoreML OS regression is stated, not hidden." },
-                { from: "skild", line: "Operational reliability under Series C demo pressure is a different failure mode than model hallucination — and it still counts." },
-                { from: "btw / livelm", line: "ok/partial/stale/miss routing at ~11 ms warm p50: abstain instead of inventing stale answers." },
-              ].map((row, i) => (
-                <tr key={i}>
-                  <td className="ed-td-no">{String(i + 1).padStart(2, "0")}</td>
-                  <td className="ed-td-from">{row.from}</td>
-                  <td>{row.line}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="ed-outcomes">
+            {window.RELATIONSHIPS.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </section>
 
-        {/* Two-up: focus + background */}
+        <section>
+          <div className="ed-section-rule">
+            <span>FORKS, NOT ORIGINAL WORK</span>
+            <span className="ed-section-no">NO. 03</span>
+          </div>
+          <ul className="ed-outcomes">
+            {window.DISTINCTIONS.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+
         <section className="ed-twoup">
           <div className="ed-twoup-col">
             <div className="ed-section-rule">
-              <span>FOCUS AREAS</span>
-              <span className="ed-section-no">NO. 03</span>
+              <span>FOCUS</span>
+              <span className="ed-section-no">NO. 04</span>
             </div>
             <ul className="ed-focus-list">
-              {focus.map((f, i) => (
-                <li key={i}>
+              {focus.map((item, i) => (
+                <li key={item}>
                   <span className="ed-focus-no">{String(i + 1).padStart(2, "0")}</span>
-                  {f}
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
           <div className="ed-twoup-col">
             <div className="ed-section-rule">
-              <span>FIELD WORK</span>
-              <span className="ed-section-no">NO. 04</span>
+              <span>OMITTED</span>
+              <span className="ed-section-no">NO. 05</span>
             </div>
-            {background.map((b, i) => (
-              <div key={i} className="ed-bg-row">
-                <div className="ed-bg-org">{b.org}</div>
-                <div className="ed-bg-role">{b.role}</div>
-                <div className="ed-bg-note">{b.note}</div>
-              </div>
-            ))}
-            <div className="ed-bg-row">
-              <div className="ed-bg-org">Independent</div>
-              <div className="ed-bg-role">{stats.publicRepos} public repos · primarily Python</div>
-              <div className="ed-bg-note">
-                <a href="https://github.com/jwalin-shah?tab=repositories" target="_blank" rel="noopener">
-                  github.com/jwalin-shah →
-                </a>
-              </div>
-            </div>
+            <p className="ed-omit">{window.NOTES.privateWork}</p>
+            <p className="ed-omit">{window.NOTES.selection}</p>
+            <p className="ed-omit">{window.STATS.omitted}</p>
           </div>
         </section>
 
-        {/* Ledger */}
-        <section className="ed-ledger">
-          <div className="ed-section-rule">
-            <span>LEDGER · LANGUAGES &amp; THEMES</span>
-            <span className="ed-section-no">NO. 05</span>
-          </div>
-
-          <div className="ed-ledger-grid">
-            <div className="ed-ledger-langs">
-              <div className="ed-ledger-h">By Primary Language ({stats.publicRepos} public repos)</div>
-              {stats.topLangs.map((l, i) => (
-                <div key={i} className="ed-lang-row">
-                  <div className="ed-lang-name">{l.lang}</div>
-                  <div className="ed-lang-bar">
-                    <div className="ed-lang-fill" style={{ width: `${l.pct}%` }} />
-                  </div>
-                  <div className="ed-lang-pct">{l.pct}%</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="ed-ledger-themes">
-              <div className="ed-ledger-h">By Theme (weighted)</div>
-              <div className="ed-themes">
-                {stats.themes.map((t, i) => (
-                  <span
-                    key={i}
-                    className="ed-theme"
-                    style={{
-                      fontSize: `${10 + t.weight * 16}px`,
-                      opacity: 0.5 + t.weight * 0.5,
-                    }}
-                  >
-                    {t.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="ed-ledger-activity">
-            <div className="ed-ledger-h">Recent Pushes</div>
-            <table className="ed-table ed-table-compact">
-              <tbody>
-                {stats.recentActivity.map((a, i) => (
-                  <tr key={i}>
-                    <td className="ed-td-date">{a.date}</td>
-                    <td className="ed-td-from">
-                      {a.href ? (
-                        <a href={a.href} target="_blank" rel="noopener">{a.repo}</a>
-                      ) : (
-                        <span>{a.repo}</span>
-                      )}
-                    </td>
-                    <td>{a.what}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Collaborate / Contact CTA */}
         <section className="ed-cta">
           <div className="ed-section-rule">
             <span>COLLABORATE</span>
@@ -229,9 +127,9 @@ const EditorialDir = () => {
             <div className="ed-cta-text">
               <h3 className="ed-cta-h">What I&rsquo;m looking for</h3>
               <ul className="ed-cta-list">
-                <li>Agent infrastructure / sandboxing / verification roles.</li>
-                <li>Evaluation &amp; reliability for teams shipping tool-using LLM products.</li>
-                <li>Local-first / on-device AI (Apple Silicon, personal memory, privacy).</li>
+                <li>Agent infrastructure, sandboxing, and verification roles.</li>
+                <li>Evaluation work for teams shipping tool-using models.</li>
+                <li>Local-first inference on Apple Silicon.</li>
               </ul>
             </div>
             <div className="ed-cta-actions">
@@ -249,70 +147,12 @@ const EditorialDir = () => {
           </div>
         </section>
 
-        {/* Colophon */}
         <footer className="ed-colophon">
           <div className="ed-colophon-row">
             <span>SET IN PLAYFAIR + SOURCE SERIF</span>
-            <span>WRITTEN ON AN 8GB M2 AIR</span>
             <span>&copy; {new Date().getFullYear()} JWALIN SHAH</span>
           </div>
-          <div className="ed-colophon-end">— · 30 · —</div>
         </footer>
-      </div>
-
-      {openIdx !== null && (
-        <ProjectModal project={projects[openIdx]} onClose={() => setOpenIdx(null)} />
-      )}
-    </div>
-  );
-};
-
-const ProjectModal = ({ project, onClose }) => {
-  React.useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div className="ed-modal-backdrop" onClick={onClose}>
-      <div className="ed-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="ed-modal-x" onClick={onClose}>close ✕</button>
-        <div className="ed-feat-kicker">{project.kicker}</div>
-        <h2 className="ed-modal-title">{project.title}</h2>
-        <p className="ed-modal-blurb">{project.longBlurb || project.blurb}</p>
-
-        <div className="ed-modal-metrics">
-          {project.metrics.map((m, i) => (
-            <div key={i} className="ed-modal-metric">
-              <div className="ed-modal-metric-v">{m.v}</div>
-              <div className="ed-modal-metric-k">
-                {m.k}
-                {m.unit ? <em> · {m.unit}</em> : null}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {project.findings && (
-          <>
-            <div className="ed-section-rule"><span>FINDINGS</span></div>
-            <ul className="ed-modal-findings">
-              {project.findings.map((f, i) => (<li key={i}>{f}</li>))}
-            </ul>
-          </>
-        )}
-
-        <div className="ed-modal-foot">
-          {project.repo ? (
-            <a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener">
-              github.com/{project.repo} ↗
-            </a>
-          ) : (
-            <span>private · walkthrough on request</span>
-          )}
-          <span>{project.stack.join(" · ")}</span>
-        </div>
       </div>
     </div>
   );
