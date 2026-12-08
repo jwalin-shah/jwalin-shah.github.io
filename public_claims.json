@@ -11,11 +11,17 @@
     "jwalinshah13@gmail.com"
   ],
   "required_project_slugs": [
-    "officeqa-arena",
+    "worldloop",
+    "homebase",
+    "inbox",
+    "personal-assistant",
     "voice-engine",
     "bridge",
-    "homebase",
+    "officeqa-arena",
     "trajectory",
+    "axioms",
+    "m5tools",
+    "data-connect-framework",
     "openhuman"
   ],
   "update_marker": "UPDATED AUG 2026",
@@ -30,53 +36,107 @@
     ]
   },
   "limitations": [
-    "g1-inventory/inventory.json was absent when this project list was selected. No G1 disposition was applied. Projects were taken only from public repositories verified with gh repo view in this session.",
+    "Dispositions were applied from g1-inventory/inventory.json sha256 b6e56f99d82cabaacc6eb2a417b64197a596a04b1917c29b2a9c8266b87618f6.",
     "LifeOps production access, OCI execution, and deploy status were not upgraded. Unverified operational claims stay unverified.",
     "Knowledge-measurement contents are withheld. The page may say only that the work is private and unpublished.",
-    "jwalin-shah/openhuman is an archived fork. jwalin-shah/firstmate is a fork of kunchenguid/firstmate. Neither is presented as original current work."
+    "jwalin-shah/openhuman is historical, an archived fork. jwalin-shah/firstmate is an upstream_fork of kunchenguid/firstmate."
   ],
   "claims": [
     {
-      "text": "Public case study \u00b7 jwalin-shah/officeqa-arena \u00b7 not a fork",
+      "text": "flagship \u00b7 jwalin-shah/worldloop",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "Public original repository \u00b7 jwalin-shah/voice-engine-swift \u00b7 not archived",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "Public architecture case study \u00b7 jwalin-shah/bridge-architecture \u00b7 runtime private",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "Public original repository \u00b7 jwalin-shah/homebase \u00b7 not archived",
+      "text": "flagship \u00b7 jwalin-shah/homebase",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       "class": "active_project"
     },
     {
-      "text": "Public original repository \u00b7 jwalin-shah/trajectory \u00b7 not archived",
+      "text": "flagship \u00b7 jwalin-shah/inbox",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship \u00b7 jwalin-shah/personal-assistant",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship \u00b7 jwalin-shah/voice-engine-swift",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship \u00b7 jwalin-shah/bridge-architecture",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "research_prototype \u00b7 jwalin-shah/officeqa-arena",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "supporting \u00b7 jwalin-shah/trajectory",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
       "class": "active_project"
     },
     {
-      "text": "Upstream contribution \u00b7 tinyhumansai/openhuman \u00b7 personal fork archived",
+      "text": "supporting \u00b7 jwalin-shah/axioms",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "supporting \u00b7 jwalin-shah/m5tools",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "consolidate \u00b7 jwalin-shah/data-connect-framework",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "historical \u00b7 tinyhumansai/openhuman \u00b7 archived fork",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
       "class": "upstream_contribution"
     },
     {
-      "text": "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
+      "text": "WorldLoop is a self-improving context, resource, and execution compiler built for CoreWeave Hacks: Agent Loops (September 12-13, 2026).",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Admission and receipts need a record the worker cannot mint for itself.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Most assistant demos optimize for chat quality. This project optimizes for execution quality:",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "class": "active_project"
     },
     {
       "text": "Dictation that leaves the machine, or that quotes a benchmark the repository does not contain, is the wrong artifact to show.",
@@ -91,10 +151,10 @@
       "class": "public_case_study"
     },
     {
-      "text": "Admission and receipts need a record the worker cannot mint for itself.",
+      "text": "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      "class": "active_project"
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
     },
     {
       "text": "Agent transcripts from different runtimes do not share one record format.",
@@ -106,13 +166,31 @@
       "text": "Upstream pull requests are easy to confuse with the archived personal fork.",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
-      "class": "historical_work"
+      "class": "upstream_contribution"
     },
     {
-      "text": "The public README records a shell-grep pipeline over the text corpus, a local eval script, and a trace classification that treats evidence selection as the bottleneck.",
+      "text": "It learns what an intelligent workflow should know, which resources it should use, and\u2014crucially\u2014how to turn successful open-ended agent behavior into a smaller typed program with explicit transitions and bounded semantic decisions.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "FastAPI backend handles all data access; TUI and agents are thin HTTP clients",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Local-first assistant runtime for turning natural-language requests into reliable tool execution.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "class": "active_project"
     },
     {
       "text": "The README describes one Swift menubar process, CoreML Moonshine, and no network at inference time. Rates that are not in that README are left out.",
@@ -127,10 +205,10 @@
       "class": "public_case_study"
     },
     {
-      "text": "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
+      "text": "The public README records a shell-grep pipeline over the text corpus, a local eval script, and a trace classification that treats evidence selection as the bottleneck.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      "class": "active_project"
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
     },
     {
       "text": "The README describes a TypeScript API that takes a transcript string and a source name and returns validated records plus diagnostics.",
@@ -145,22 +223,40 @@
       "class": "upstream_contribution"
     },
     {
-      "text": "OfficeQA Arena is a public grounded numerical QA case study over U.S. Treasury Bulletins.",
+      "text": "The hackathon loop diagnoses failures and proposes better context/resource/workflow policies.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      "class": "active_project"
     },
     {
-      "text": "Best recorded score: 184.5 / 246 (75.0%) at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
+      "text": "The public demo remains fully reproducible on sanitized fixtures.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      "class": "active_project"
     },
     {
-      "text": "48% of failures came from wrong table, row, or column picks. 0% of correctly grounded Python answers had arithmetic errors.",
+      "text": "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Deterministic-first routing with LLM fallback",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "This repository does not implement multi-agent orchestration/handoff systems.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "class": "active_project"
     },
     {
       "text": "Voice Engine's public README describes a fully local Swift/CoreML dictation app with no network at inference time.",
@@ -169,7 +265,7 @@
       "class": "active_project"
     },
     {
-      "text": "v0.1 tests pass 62/62 (`./bin/test`).",
+      "text": "tests pass (`./bin/test` \u2014 62/62).",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
       "class": "active_project"
@@ -193,15 +289,45 @@
       "class": "private_implementation"
     },
     {
-      "text": "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment.",
+      "text": "OfficeQA Arena is a public grounded numerical QA case study over U.S. Treasury Bulletins.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      "class": "active_project"
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Best recorded score: 184.5 / 246 (75.0%) at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "48% of failures came from wrong table, row, or column picks. 0% of correctly grounded Python answers had arithmetic errors.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
     },
     {
       "text": "Trajectory's public README describes a TypeScript transcript normalizer published as @letta-ai/trajectory.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Universal engineering invariants extracted from battle-tested production systems (TCP, PostgreSQL, Redis, Linux, TLS, etc.) and formal textbooks (CLRS, TAPL, PFPL, etc.).",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "One-line system description coming soon.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "This repository contains the public, privacy-safe framework for the Personal Data Engine: schema-driven ingestion, normalization, canonical entity modeling, and export lanes across heterogeneous personal datasets.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
       "class": "active_project"
     },
     {
@@ -247,7 +373,7 @@
       "class": "public_case_study"
     },
     {
-      "text": "jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
+      "text": "upstream_fork \u00b7 jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/firstmate/commit/ebe026376628fae2fce00bdd8f0122527b8e2e30 parent https://github.com/kunchenguid/firstmate",
       "class": "historical_work"

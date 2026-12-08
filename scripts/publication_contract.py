@@ -28,6 +28,7 @@ FORBIDDEN_PUBLICATION_SNIPPETS = (
     "sp-heatmap",
 )
 _COMMIT_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
+INVENTORY_SHA256 = "b6e56f99d82cabaacc6eb2a417b64197a596a04b1917c29b2a9c8266b87618f6"
 _CASE_STUDY_LINE_RE = re.compile(r'^(?: {2}| {6})"((?:[^"\\]|\\.)*)",\s*$', re.M)
 
 
@@ -131,13 +132,19 @@ class PublicationContract:
         rows = self.claim_rows()
         limitations = self.claims.get("limitations")
         if not isinstance(limitations, list) or not any(
-            isinstance(item, str) and item.strip() and "inventory.json" in item for item in limitations
+            isinstance(item, str)
+            and "inventory.json" in item
+            and INVENTORY_SHA256 in item
+            and "dispositions were applied" in item.lower()
+            for item in limitations
         ):
             raise PublicationContractError(
-                "public_claims.json limitations must record that inventory.json was absent"
+                "public_claims.json limitations must cite inventory.json sha256 and that dispositions were applied"
             )
 
         rendered = self.public_source_text
+        if "inventory.json was absent" in rendered:
+            raise PublicationContractError("rendered page still says inventory.json was absent")
         seen: set[str] = set()
         for index, row in enumerate(rows):
             if not isinstance(row, dict):
