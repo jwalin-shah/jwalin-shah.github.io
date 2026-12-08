@@ -34,7 +34,7 @@ const EditorialDir = () => {
       <div className="ed-paper">
         <header className="ed-masthead">
           <div className="ed-mast-row">
-            <span className="ed-mast-vol">EST. 2024 · UPDATED AUG 2026</span>
+            <span className="ed-mast-vol">CANDIDATE - NOT PUBLISHED</span>
             <span className="ed-mast-loc">FILED FROM SF BAY</span>
           </div>
           <h1 className="ed-mast-title">Jwalin Shah</h1>
