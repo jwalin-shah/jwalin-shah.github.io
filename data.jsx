@@ -19,6 +19,7 @@ window.HEADLINE_METRICS = [
     { value: "77 Invariants", label: "Formal & Kernel Sandboxes", sub: "8 TLA+ & 2 Dafny specs · Seatbelt deny-default" },
     { value: "69 PRs Merged", label: "OpenHuman (Rust / TS)", sub: "43k+★ agent harness · memory, privacy & RPC" },
     { value: "62/62 & 25/25", label: "On-Device & WASI Runtimes", sub: "CoreML Moonshine ANE · WASI CPython tutor" },
+    { value: "1,457+ & 2,034", label: "LifeOps & Inbox Suites", sub: "-84% SQLite compaction · local MLX" },
 ];
 
 window.EXPERIENCE = [

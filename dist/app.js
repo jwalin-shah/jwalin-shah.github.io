@@ -16,7 +16,8 @@
     { value: "184.5 / 246", label: "OfficeQA Arena (75.0%)", sub: "$1.71 full run \xB7 0% grounded math error" },
     { value: "77 Invariants", label: "Formal & Kernel Sandboxes", sub: "8 TLA+ & 2 Dafny specs \xB7 Seatbelt deny-default" },
     { value: "69 PRs Merged", label: "OpenHuman (Rust / TS)", sub: "43k+\u2605 agent harness \xB7 memory, privacy & RPC" },
-    { value: "62/62 & 25/25", label: "On-Device & WASI Runtimes", sub: "CoreML Moonshine ANE \xB7 WASI CPython tutor" }
+    { value: "62/62 & 25/25", label: "On-Device & WASI Runtimes", sub: "CoreML Moonshine ANE \xB7 WASI CPython tutor" },
+    { value: "1,457+ & 2,034", label: "LifeOps & Inbox Suites", sub: "-84% SQLite compaction \xB7 local MLX" }
   ];
   window.EXPERIENCE = [
     { org: "Break the Web \u2014 LiveLM", role: "AI Systems & Evaluation Engineer", period: "2026 \u2013 Present", summary: "Built the 3-Pillar live web benchmark (600-Q Pillar 1, 50-Q prospective hybrid router, 100-dossier Knowledge Density), a Streamable HTTP ChatGPT MCP Gateway at 263ms warm latency, and 1,099 retrieval tests." },
