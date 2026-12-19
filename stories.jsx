@@ -6,15 +6,22 @@ const stories = [
     slug: "officeqa-arena", name: "OfficeQA Arena",
     title: "The math was right. The table was wrong.",
     body: "I spent nine days testing how an agent answers questions about U.S. Treasury Bulletins. Across 12 iterations and roughly 4,400 task evaluations, a simple grep search beat my 11 GB database and a ten-part consensus pipeline.",
-    lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me a concrete target for the next iteration: evidence selection.",
-    link: "Read the experiments", visual: "Failure analysis",
+    lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me reason to improve table selection first.",
+    link: "Read the experiments", visual: "OfficeQA · Share of failures",
   },
   {
     slug: "livelm", name: "LiveLM · Break the Web",
     title: "When is a second search worth paying for?",
     body: "At Break the Web, I evaluated a simple routing rule. Ask LiveLM Flash first. If it declines to answer, send the question to a search provider. I replayed saved results for 300 questions. Only 32 needed the second call.",
     lesson: "With Exa Lite as the fallback, the replay answered 296 questions correctly, up from 282 with Exa Lite alone. The estimated cost includes retrieval and reading. This comparison measures a fixed question set, so the savings depend on how often Flash abstains.",
-    visual: "Private benchmark · 300 questions",
+    visual: "Estimated cost · 300-question private replay",
+  },
+  {
+    slug: "openhuman", name: "OpenHuman · Rust and TypeScript",
+    title: "Where did half the reply go?",
+    body: "A chat reply can arrive in pieces. In OpenHuman, the first piece could survive while later ones disappeared when the app reconciled the stream with the final response.",
+    lesson: "I fixed the reconciliation logic and added regression tests for out-of-order segments and stale delivery state. It’s one of my 83 merged pull requests, alongside work on memory citations, contact matching and privacy controls.",
+    link: "Review the fix and tests", href: "https://github.com/tinyhumansai/openhuman/pull/1469/files", visual: "Selected merged pull requests",
   },
   {
     slug: "bridge", name: "Bridge",
@@ -47,7 +54,13 @@ function InboxExample() {
 
 function Exhibit({slug}) {
   if (slug === "inbox") return <InboxExample/>;
-  if (slug === "bridge") return <ol>{["Worker edits an isolated checkout", "Verifier checks out the commit", "Checks pass → allow delivery", "Checks fail → block delivery"].map(step => <li key={step}>{step}</li>)}</ol>;
+  if (slug === "openhuman") return <>
+    <ul>{[[1469, "Keep replies intact"], [803, "Cite recalled memories"], [1259, "Match contacts"], [760, "Show privacy settings"]].map(([id, label]) =>
+      <li key={id}><a href={`https://github.com/tinyhumansai/openhuman/pull/${id}`}>#{id} · {label} ↗</a></li>
+    )}</ul>
+    <a href="https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged">All merged contributions ↗</a>
+  </>;
+  if (slug === "bridge") return <ol>{["Worker edits an isolated checkout", "Bridge snapshots the proposed Git tree", "Verifier reruns checks on a fresh copy", "Delivery requires a passing receipt for that tree"].map(step => <li key={step}>{step}</li>)}</ol>;
   const office = slug === "officeqa-arena";
   const bars = office ? [["Wrong table, row or column",48,"48%"],["Other failures",52,"52%"]]
     : [["Exa Lite alone · 94.0%",100,"$2.1609"],["Flash → Exa Lite · 98.7%",100*0.4575/2.1609,"$0.4575"]];
@@ -60,7 +73,7 @@ export function Stories() {
     <h2 className="ed-section-rule">Selected work</h2>
     {stories.map(s => <article key={s.slug} id={"story-"+s.slug} className="story">
       <div><b>{s.name}</b><h3>{s.title}</h3><p>{s.body}</p><p>{s.lesson}</p>
-      {s.link && <a href={window.PROJECTS.find(p => p.slug === s.slug).evidenceHref}>{s.link} ↗</a>}</div>
+      {s.link && <a href={s.href || window.PROJECTS.find(p => p.slug === s.slug).evidenceHref}>{s.link} ↗</a>}</div>
       <figure><figcaption>{s.visual}</figcaption><Exhibit slug={s.slug}/></figure>
     </article>)}
   </section>;

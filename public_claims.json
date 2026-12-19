@@ -67,13 +67,13 @@
       "class": "active_project"
     },
     {
-      "text": "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
+      "text": "Flash deferred 32 of 300 questions to Exa Lite. The combination got 296 right, compared with 282 for Exa Lite alone.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "1,099 retrieval tests pass across the LiveLM retrieval stack.",
+      "text": "With Perplexity Pro as the fallback, the same replay scored 297/300 at an estimated $0.2794 for retrieval and reading.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
@@ -97,7 +97,7 @@
       "class": "public_case_study"
     },
     {
-      "text": "184.5 / 246 (75.0%) best recorded score at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
+      "text": "After 12 iterations and roughly 4,400 task evaluations, my best run scored 184.5 / 246 (75.0%) for $1.71.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       "class": "public_case_study"
@@ -145,19 +145,19 @@
       "class": "public_case_study"
     },
     {
-      "text": "Documents spawn, a deny-default sandbox, fresh-checkout verification, and a runnable lease-exclusivity slice with a TLA+ model and Go tests.",
+      "text": "I separated the worker from the verifier. Bridge checks a fresh copy of the proposed Git tree before it can be delivered.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "77 invariants cataloged (52 checked or proved at last audit), with the worker separated from certification.",
+      "text": "I cataloged 77 rules in the private runtime and published a TLA+ model and randomized Go tests for one of them.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "Refreshed Dec 2026: Go 1.26 runtime, 8 TLA+ & 2 Dafny specs, and macOS Seatbelt (deny default) isolation.",
+      "text": "The tests reject a second grant for the same lease and flag missing or unknown owners.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"
@@ -175,13 +175,13 @@
       "class": "active_project"
     },
     {
-      "text": "Append-only loopback authority ledger with owner-signed contract and grant admission plus routes accepting Bridge verification receipts.",
+      "text": "HomeBase records an approved contract and its grant together, then checks signed verification receipts against that record.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       "class": "active_project"
     },
     {
-      "text": "Go 1.26 runtime with 8 TLA+ & 2 Dafny specs and Seatbelt (deny default) isolation.",
+      "text": "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       "class": "active_project"
@@ -283,7 +283,7 @@
       "class": "active_project"
     },
     {
-      "text": "Local-first ML via Qwen 3.5 0.8B (MLX 4-bit) and MLX Whisper with zero cloud dependencies.",
+      "text": "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
       "class": "active_project"
@@ -433,27 +433,27 @@
       "class": "active_project"
     },
     {
-      "text": "Transcript Normalizer · Public Repo",
+      "text": "Antigravity CLI adapter · Based on Letta’s Trajectory",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
       "class": "active_project"
     },
     {
-      "text": "Agent transcripts from different runtimes do not share one record format.",
+      "text": "The Antigravity CLI adapter read SQLite blobs and returned no events for a real conversation.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
       "class": "active_project"
     },
     {
-      "text": "TypeScript API taking a transcript string and source name and returning validated records with diagnostics.",
+      "text": "I adapted Letta’s @letta-ai/trajectory to find the matching JSONL transcript and reconstruct messages, tool calls and results.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
       "class": "active_project"
     },
     {
-      "text": "Published as @letta-ai/trajectory for cross-runtime transcript normalization.",
+      "text": "The same conversation produced 39 events with no diagnostics after the fix.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
       "class": "active_project"
     },
     {

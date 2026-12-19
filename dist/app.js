@@ -13,12 +13,12 @@
   };
   window.HEADLINE_METRICS = [
     { value: "$1.71", label: "OfficeQA Arena", sub: "75% score across 246 Treasury questions", href: "#story-officeqa-arena" },
-    { value: "78.8%", label: "Lower search cost", sub: "LiveLM replay vs. Exa Lite alone \xB7 300 questions", href: "#story-livelm" },
-    { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged" },
-    { value: "77", label: "Bridge rules cataloged", sub: "Try the public lease model and Go tests", href: "#story-bridge" }
+    { value: "78.8%", label: "Lower estimated cost", sub: "LiveLM replay vs. Exa Lite alone \xB7 300 questions", href: "#story-livelm" },
+    { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "#story-openhuman" },
+    { value: "77", label: "Bridge rules cataloged", sub: "One public example \xB7 lease ownership", href: "#story-bridge" }
   ];
   window.EXPERIENCE = [
-    { org: "Break the Web \u2014 LiveLM", role: "AI Systems & Evaluation Engineer", period: "2026 \u2013 Present", summary: "I built evaluation tools for live web answers and a gateway that brings LiveLM search into ChatGPT." },
+    { org: "Break the Web \u2014 LiveLM", role: "AI Systems & Research Engineer", period: "2026 \u2013 Present", summary: "I built evaluation tools for live web answers and a gateway that brings LiveLM search into ChatGPT." },
     { org: "tinyhumansai \u2014 OpenHuman", role: "Open-Source Contributor (Rust & TypeScript)", period: "2026", summary: "My 83 merged PRs include memory namespaces and recall citations (#803), contact resolution and scoring (#1259), capability privacy metadata (#760), and segmented chat reconciliation (#1469)." },
     { org: "Skild AI", role: "Data Operations Lead", period: "2025", summary: "Led multi-platform robotics data collection, quality triage, and evaluation operations across distributed hardware workflows." }
   ];
@@ -32,8 +32,8 @@
   window.ARCHITECTURE_STAGES = [
     { step: "01", title: "Sources & Indexing", desc: "Local-first ingestion, SQLite FTS5 indexing, schema normalization, and transcript parsing.", tags: "LinkTrail \xB7 Trajectory \xB7 Data Connect" },
     { step: "02", title: "Owner Admission", desc: "Append-only loopback authority ledgers, Ed25519 signed leases, and single-use grants kept outside workers.", tags: "HomeBase \xB7 LifeOps" },
-    { step: "03", title: "Sandboxed Execution", desc: "Deny-default macOS Seatbelt isolation, capability-free WASI CPython sandboxes, and scriptable PTY orchestration.", tags: "Bridge \xB7 Learning OS \xB7 MintMux" },
-    { step: "04", title: "Independent Verification", desc: "Fresh-checkout checks, TLA+ and Dafny formal specs, and SHA-256 tamper-evident receipts.", tags: "Bridge \xB7 HomeBase \xB7 Axioms" },
+    { step: "03", title: "Sandboxed Execution", desc: "macOS Seatbelt write restrictions, capability-free WASI CPython sandboxes, and scriptable PTY orchestration.", tags: "Bridge \xB7 Learning OS \xB7 MintMux" },
+    { step: "04", title: "Independent Verification", desc: "Bridge verifies a fresh Git tree. HomeBase checks the signed receipt against the approved grant.", tags: "Bridge \xB7 HomeBase \xB7 Axioms" },
     { step: "05", title: "Receipts & Evals", desc: "Post-cutoff live web benchmarks, grounded numerical QA harnesses, and hybrid cost/accuracy routing.", tags: "LiveLM \xB7 OfficeQA Arena \xB7 WorldLoop" }
   ];
   window.PROJECTS = [
@@ -48,8 +48,8 @@
       works: "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
       outcomes: [
         "In a 300-question replay, Flash with Exa Lite fallback scored 98.7% at 78.8% lower estimated cost than Exa Lite alone.",
-        "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
-        "1,099 retrieval tests pass across the LiveLM retrieval stack."
+        "Flash deferred 32 of 300 questions to Exa Lite. The combination got 296 right, compared with 282 for Exa Lite alone.",
+        "With Perplexity Pro as the fallback, the same replay scored 297/300 at an estimated $0.2794 for retrieval and reading."
       ],
       evidenceHref: "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       evidenceLabel: "Dec 18, 2026 benchmark update",
@@ -65,7 +65,7 @@
       problem: "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
       works: "Shell-grep retrieval pipeline over the full text corpus, local evaluation harness, and trace classification isolating evidence selection as the primary bottleneck.",
       outcomes: [
-        "184.5 / 246 (75.0%) best recorded score at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
+        "After 12 iterations and roughly 4,400 task evaluations, my best run scored 184.5 / 246 (75.0%) for $1.71.",
         "48% of failures came from wrong table, row, or column picks, while 0% of correctly grounded Python answers had arithmetic errors."
       ],
       evidenceHref: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
@@ -97,14 +97,14 @@
       isPrivate: false,
       kicker: "Verification & Sandboxing \xB7 Public Architecture",
       problem: "A worker that grades its own run can report success without an independent check.",
-      works: "Documents spawn, a deny-default sandbox, fresh-checkout verification, and a runnable lease-exclusivity slice with a TLA+ model and Go tests.",
+      works: "I separated the worker from the verifier. Bridge checks a fresh copy of the proposed Git tree before it can be delivered.",
       outcomes: [
-        "77 invariants cataloged (52 checked or proved at last audit), with the worker separated from certification.",
-        "Refreshed Dec 2026: Go 1.26 runtime, 8 TLA+ & 2 Dafny specs, and macOS Seatbelt (deny default) isolation."
+        "I cataloged 77 rules in the private runtime and published a TLA+ model and randomized Go tests for one of them.",
+        "The tests reject a second grant for the same lease and flag missing or unknown owners."
       ],
       evidenceHref: "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       evidenceLabel: "Architecture @ 558dade",
-      stack: ["Go 1.26", "TLA+", "Dafny", "Seatbelt"],
+      stack: ["Go", "TLA+", "Seatbelt"],
       repo: "jwalin-shah/bridge-architecture"
     },
     {
@@ -114,13 +114,13 @@
       isPrivate: false,
       kicker: "Authority Ledger \xB7 Public Architecture",
       problem: "Admission and receipts need a record the worker cannot mint for itself.",
-      works: "Append-only loopback authority ledger with owner-signed contract and grant admission plus routes accepting Bridge verification receipts.",
+      works: "HomeBase records an approved contract and its grant together, then checks signed verification receipts against that record.",
       outcomes: [
-        "Go 1.26 runtime with 8 TLA+ & 2 Dafny specs and Seatbelt (deny default) isolation."
+        "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it."
       ],
       evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       evidenceLabel: "Verified @ 85d08f1",
-      stack: ["Go 1.26", "TLA+", "Dafny"],
+      stack: ["Go", "Signed receipts"],
       repo: "jwalin-shah/homebase"
     },
     {
@@ -183,7 +183,7 @@
       problem: "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
       works: "FastAPI backend owns all data access while TUI and agents remain thin HTTP clients.",
       outcomes: [
-        "Local-first ML via Qwen 3.5 0.8B (MLX 4-bit) and MLX Whisper with zero cloud dependencies.",
+        "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
         "2,034 tests pass across the refreshed Dec 2026 stack."
       ],
       evidenceHref: "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
@@ -283,17 +283,21 @@
     },
     {
       slug: "trajectory",
-      title: "Trajectory",
+      title: "Trajectory \xB7 Antigravity adapter",
       category: "evaluation",
       isPrivate: false,
-      kicker: "Transcript Normalizer \xB7 Public Repo",
-      problem: "Agent transcripts from different runtimes do not share one record format.",
-      works: "TypeScript API taking a transcript string and source name and returning validated records with diagnostics.",
+      kicker: "Antigravity CLI adapter \xB7 Based on Letta\u2019s Trajectory",
+      problem: "The Antigravity CLI adapter read SQLite blobs and returned no events for a real conversation.",
+      works: "I adapted Letta\u2019s @letta-ai/trajectory to find the matching JSONL transcript and reconstruct messages, tool calls and results.",
       outcomes: [
-        "Published as @letta-ai/trajectory for cross-runtime transcript normalization."
+        "The same conversation produced 39 events with no diagnostics after the fix."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
-      evidenceLabel: "Verified @ 18b8607",
+      evidenceHref: "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      evidenceLabel: "My adapter fix",
+      evidenceLinks: [
+        { href: "https://github.com/letta-ai/trajectory", label: "Letta upstream" },
+        { href: "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344", label: "My adapter fix" }
+      ],
       stack: ["TypeScript", "Validation"],
       repo: "jwalin-shah/trajectory"
     },
@@ -352,9 +356,9 @@
       name: "OfficeQA Arena",
       title: "The math was right. The table was wrong.",
       body: "I spent nine days testing how an agent answers questions about U.S. Treasury Bulletins. Across 12 iterations and roughly 4,400 task evaluations, a simple grep search beat my 11 GB database and a ten-part consensus pipeline.",
-      lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me a concrete target for the next iteration: evidence selection.",
+      lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me reason to improve table selection first.",
       link: "Read the experiments",
-      visual: "Failure analysis"
+      visual: "OfficeQA \xB7 Share of failures"
     },
     {
       slug: "livelm",
@@ -362,7 +366,17 @@
       title: "When is a second search worth paying for?",
       body: "At Break the Web, I evaluated a simple routing rule. Ask LiveLM Flash first. If it declines to answer, send the question to a search provider. I replayed saved results for 300 questions. Only 32 needed the second call.",
       lesson: "With Exa Lite as the fallback, the replay answered 296 questions correctly, up from 282 with Exa Lite alone. The estimated cost includes retrieval and reading. This comparison measures a fixed question set, so the savings depend on how often Flash abstains.",
-      visual: "Private benchmark \xB7 300 questions"
+      visual: "Estimated cost \xB7 300-question private replay"
+    },
+    {
+      slug: "openhuman",
+      name: "OpenHuman \xB7 Rust and TypeScript",
+      title: "Where did half the reply go?",
+      body: "A chat reply can arrive in pieces. In OpenHuman, the first piece could survive while later ones disappeared when the app reconciled the stream with the final response.",
+      lesson: "I fixed the reconciliation logic and added regression tests for out-of-order segments and stale delivery state. It\u2019s one of my 83 merged pull requests, alongside work on memory citations, contact matching and privacy controls.",
+      link: "Review the fix and tests",
+      href: "https://github.com/tinyhumansai/openhuman/pull/1469/files",
+      visual: "Selected merged pull requests"
     },
     {
       slug: "bridge",
@@ -394,13 +408,16 @@
   }
   function Exhibit({ slug }) {
     if (slug === "inbox") return /* @__PURE__ */ React.createElement(InboxExample, null);
-    if (slug === "bridge") return /* @__PURE__ */ React.createElement("ol", null, ["Worker edits an isolated checkout", "Verifier checks out the commit", "Checks pass \u2192 allow delivery", "Checks fail \u2192 block delivery"].map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, step)));
+    if (slug === "openhuman") return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("ul", null, [[1469, "Keep replies intact"], [803, "Cite recalled memories"], [1259, "Match contacts"], [760, "Show privacy settings"]].map(
+      ([id, label]) => /* @__PURE__ */ React.createElement("li", { key: id }, /* @__PURE__ */ React.createElement("a", { href: `https://github.com/tinyhumansai/openhuman/pull/${id}` }, "#", id, " \xB7 ", label, " \u2197"))
+    )), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged" }, "All merged contributions \u2197"));
+    if (slug === "bridge") return /* @__PURE__ */ React.createElement("ol", null, ["Worker edits an isolated checkout", "Bridge snapshots the proposed Git tree", "Verifier reruns checks on a fresh copy", "Delivery requires a passing receipt for that tree"].map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, step)));
     const office = slug === "officeqa-arena";
     const bars = office ? [["Wrong table, row or column", 48, "48%"], ["Other failures", 52, "52%"]] : [["Exa Lite alone \xB7 94.0%", 100, "$2.1609"], ["Flash \u2192 Exa Lite \xB7 98.7%", 100 * 0.4575 / 2.1609, "$0.4575"]];
     return /* @__PURE__ */ React.createElement(React.Fragment, null, bars.map(([label, width, value]) => /* @__PURE__ */ React.createElement("div", { className: "measure", key: label }, label, " ", /* @__PURE__ */ React.createElement("strong", null, value), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", { style: { width: width + "%" } })))), /* @__PURE__ */ React.createElement("b", null, office ? "Best run \xB7 184.5 / 246 points for $1.71" : "78.8% lower estimated cost"));
   }
   function Stories() {
-    return /* @__PURE__ */ React.createElement("section", { id: "work", className: "ed-section" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "Selected work"), stories.map((s) => /* @__PURE__ */ React.createElement("article", { key: s.slug, id: "story-" + s.slug, className: "story" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, s.name), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("p", null, s.body), /* @__PURE__ */ React.createElement("p", null, s.lesson), s.link && /* @__PURE__ */ React.createElement("a", { href: window.PROJECTS.find((p) => p.slug === s.slug).evidenceHref }, s.link, " \u2197")), /* @__PURE__ */ React.createElement("figure", null, /* @__PURE__ */ React.createElement("figcaption", null, s.visual), /* @__PURE__ */ React.createElement(Exhibit, { slug: s.slug })))));
+    return /* @__PURE__ */ React.createElement("section", { id: "work", className: "ed-section" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "Selected work"), stories.map((s) => /* @__PURE__ */ React.createElement("article", { key: s.slug, id: "story-" + s.slug, className: "story" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, s.name), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("p", null, s.body), /* @__PURE__ */ React.createElement("p", null, s.lesson), s.link && /* @__PURE__ */ React.createElement("a", { href: s.href || window.PROJECTS.find((p) => p.slug === s.slug).evidenceHref }, s.link, " \u2197")), /* @__PURE__ */ React.createElement("figure", null, /* @__PURE__ */ React.createElement("figcaption", null, s.visual), /* @__PURE__ */ React.createElement(Exhibit, { slug: s.slug })))));
   }
   var walkthroughs = {
     linktrail: [
