@@ -1,3 +1,4 @@
+import { CurrentWork, experiments } from "./current.jsx";
 import { Stories, Walkthrough } from "./stories.jsx";
 // Editorial engineering portfolio.
 // Renders verified metrics, experience, filterable systems, architecture pipeline, and attribution notes.
@@ -5,12 +6,12 @@ import { Stories, Walkthrough } from "./stories.jsx";
 const { useState, useEffect, useMemo } = React;
 
 const CaseStudyCard = ({ project, index }) => {
-  const links = project.evidenceLinks || [
+  const links = project.evidenceLinks || (project.evidenceHref ? [
     { href: project.evidenceHref, label: project.evidenceLabel },
-  ];
+  ] : []);
 
   return (
-    <article className="ed-case">
+    <article className="ed-case" id={"project-"+project.slug}>
       <div className="ed-case-head">
         <span className="ed-case-kicker">{project.kicker}</span>
         <span className="ed-case-no">{String(index + 1).padStart(2, "0")}</span>
@@ -18,9 +19,7 @@ const CaseStudyCard = ({ project, index }) => {
 
       <div className="ed-case-title-row">
         <h3 className="ed-case-title">{project.title}</h3>
-        <span className={`ed-vis-badge ${project.isPrivate ? "ed-vis-private" : "ed-vis-public"}`}>
-          {project.isPrivate ? "Private Repo" : "Public Repo"}
-        </span>
+
       </div>
 
       {project.problem ? (
@@ -38,7 +37,7 @@ const CaseStudyCard = ({ project, index }) => {
       ) : null}
 
       <ul className="ed-outcomes">
-        {project.outcomes.map((outcome) => (
+        {(project.outcomes || []).map((outcome) => (
           <li key={outcome}>{outcome}</li>
         ))}
       </ul>
@@ -46,11 +45,7 @@ const CaseStudyCard = ({ project, index }) => {
       <Walkthrough slug={project.slug}/>
       <div className="ed-case-foot">
         <div className="ed-case-links">
-          {project.isPrivate ? (
-            <span className="ed-private-note">
-              Private source · Author-reported results
-            </span>
-          ) : (
+          {!project.isPrivate && (
             <>
               <a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer">
                 Repository ↗
@@ -75,7 +70,7 @@ const CaseStudyCard = ({ project, index }) => {
 
 const EditorialDir = () => {
   const { name, email, tagline, oneliner, location, focus } = window.PROFILE;
-  const projects = window.PROJECTS;
+  const projects = useMemo(() => [...window.PROJECTS, ...experiments], []);
   const metrics = window.HEADLINE_METRICS || [];
   const experience = window.EXPERIENCE || [];
   const tabs = window.CATEGORY_TABS || [];
@@ -102,16 +97,41 @@ const EditorialDir = () => {
     } catch (e) {}
   }, [theme]);
 
+  // Jump links should still open a project after a reader filters the archive.
+  useEffect(() => {
+    const jump = () => {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith("project-")) return;
+      setQuery("");
+      setActiveCategory("all");
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    };
+    const repeatJump = event => {
+      const link = event.target.closest("a");
+      if (link && link.hash === window.location.hash) jump();
+    };
+    document.addEventListener("click", repeatJump);
+    window.addEventListener("hashchange", jump);
+    jump();
+    return () => {
+      document.removeEventListener("click", repeatJump);
+      window.removeEventListener("hashchange", jump);
+    };
+  }, []);
+
   const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((project) => {
-      const catMatch = activeCategory === "all" || project.category === activeCategory;
+      const catMatch = activeCategory === "all" || project.category === activeCategory ||
+        (activeCategory === "mcp" && project.slug === "livelm");
       if (!catMatch) return false;
       if (!q) return true;
       const haystack = [
         project.title,
+        ["linktrail", "livelm", "learning-os"].includes(project.slug) ? "ChatGPT plugins MCP" : "",
+        ["worldloop", "agihouse", "robo-replan", "gemma-inbox"].includes(project.slug) ? "hackathon" : "",
         project.kicker,
         project.problem || "",
         project.works || "",
@@ -151,7 +171,8 @@ const EditorialDir = () => {
           </h2>
           <p className="ed-hero-p">{oneliner}</p>
           <div className="ed-actions">
-            <a className="ed-btn ed-btn-primary" href="#work">Explore my work ↓</a>
+            <a className="ed-btn ed-btn-primary" href="#building">What I’m building ↓</a>
+            <a className="ed-btn" href="#work">Case studies ↓</a>
             <a className="ed-btn" href={window.PROFILE.resumeUrl} download="Jwalin_Shah_Resume_General.pdf">
               Download résumé (PDF)
             </a>
@@ -177,6 +198,7 @@ const EditorialDir = () => {
           ))}
         </section>
 
+        <CurrentWork/>
         <Stories/>
         <section className="ed-section">
           <div className="ed-section-rule">
@@ -199,7 +221,7 @@ const EditorialDir = () => {
 
         <section id="projects" className="ed-section">
           <div className="ed-section-rule">
-            <span>PROJECT ARCHIVE</span>
+            <span>PROJECT EXPLORER</span>
             <span className="ed-section-no">02</span>
           </div>
 

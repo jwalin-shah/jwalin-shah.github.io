@@ -44,7 +44,7 @@
   ],
   "claims": [
     {
-      "text": "Evaluation & MCP · Private Repo",
+      "text": "Evaluation & MCP",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
@@ -110,7 +110,7 @@
       "class": "public_case_study"
     },
     {
-      "text": "Agent Governance · Private Repo",
+      "text": "Agent Governance",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
@@ -218,7 +218,7 @@
       "class": "active_project"
     },
     {
-      "text": "ChatGPT MCP · Private Repo",
+      "text": "ChatGPT MCP",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       "class": "active_project"
@@ -242,7 +242,7 @@
       "class": "active_project"
     },
     {
-      "text": "WASI Sandbox & MCP · Private Repo",
+      "text": "WASI Sandbox & MCP",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
       "class": "active_project"
@@ -266,7 +266,7 @@
       "class": "active_project"
     },
     {
-      "text": "Local-First Workspace · Public Repo",
+      "text": "Local-First Workspace",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
       "class": "active_project"
@@ -296,7 +296,7 @@
       "class": "active_project"
     },
     {
-      "text": "Tool Execution · Public Repo",
+      "text": "Tool Execution",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
@@ -320,7 +320,7 @@
       "class": "active_project"
     },
     {
-      "text": "On-Device Inference · Public Repo",
+      "text": "On-Device Inference",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
       "class": "active_project"
@@ -386,7 +386,7 @@
       "class": "upstream_contribution"
     },
     {
-      "text": "Hardware Telemetry · Public Repo",
+      "text": "Hardware Telemetry",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
       "class": "active_project"
@@ -410,7 +410,7 @@
       "class": "active_project"
     },
     {
-      "text": "PTY Orchestration · Private Repo",
+      "text": "PTY Orchestration",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/mintmux/commit/42005c4",
       "class": "active_project"
@@ -458,7 +458,7 @@
       "class": "active_project"
     },
     {
-      "text": "Engineering Invariants · Public Repo",
+      "text": "Engineering Invariants",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
       "class": "active_project"
@@ -482,7 +482,7 @@
       "class": "active_project"
     },
     {
-      "text": "Data Pipeline · Public Repo",
+      "text": "Data Pipeline",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
       "class": "active_project"

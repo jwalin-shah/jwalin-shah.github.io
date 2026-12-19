@@ -834,3 +834,21 @@ a:hover {
 .story-links a {color:var(--ink); text-underline-offset:.25em}
 .story-links a:hover,.story-links a:focus-visible {color:var(--accent)}
 .story {scroll-margin-top:1rem}
+
+.building-grid {display:grid; grid-template-columns:1fr 1fr; gap:4%; margin-bottom:1.6rem}
+#building h3 {font:700 clamp(23px,2.4vw,32px)/1.2 var(--font-display)}
+#building p,.experiment-list {font:17px/1.5 var(--font-serif)}
+#building p {margin:.75rem 0}
+#building a {color:var(--accent); text-underline-offset:.2em}
+.experiment-list {margin-top:1rem}
+.experiment-list a {display:grid; grid-template-columns:9rem 1fr auto; gap:1rem; border-top:1px solid var(--rule-soft); padding:.7rem 0; text-decoration:none}
+.experiment-list a:hover,.experiment-list a:focus-visible {background:var(--bg-surface)}
+.experiment-list span:first-of-type {color:var(--ink)}
+.ed-case:target {outline:2px solid var(--accent); outline-offset:3px}
+.ed-case {scroll-margin-top:2rem}
+@media(max-width:700px){
+  .building-grid {display:block}
+  .building-grid article+article {margin-top:1.6rem}
+  .experiment-list a {grid-template-columns:1fr auto; gap:.15rem}
+  .experiment-list span:first-of-type {grid-row:2; grid-column:1/-1}
+}

@@ -8,7 +8,7 @@ window.PROFILE = {
   email: "jwalinshah13@gmail.com",
   linkedin: "linkedin.com/in/jwalin-shah",
   tagline: "AI Systems Engineer · Agent Infrastructure, Grounded Evaluation & Local Inference",
-  oneliner: "At Break the Web, I measure what it costs to get accurate answers from the live web. I also build tools that check coding agents’ work and run speech recognition directly on a Mac.",
+  oneliner: "I evaluate live web search at Break the Web. Outside work, I’m building LifeOps, making ChatGPT tools for research and testing what Gemma can do on a Mac and in robot simulations.",
   location: "San Francisco Bay Area",
   status: "Open to roles & research collaborations",
   focus: ["Grounded evaluation", "Local inference", "Independent verification", "Sandboxed agent infrastructure"],
@@ -28,11 +28,11 @@ window.EXPERIENCE = [
 ];
 
 window.CATEGORY_TABS = [
-    { id: "all", label: "All Systems (17)" },
+    { id: "all", label: "All projects (22)" },
     { id: "governance", label: "Agent Governance & Infra" },
     { id: "evaluation", label: "Evaluation & Retrieval" },
-    { id: "mcp", label: "ChatGPT MCP & Local Apps" },
-    { id: "systems", label: "On-Device, Rust & Hardware" },
+    { id: "mcp", label: "ChatGPT plugins & local apps" },
+    { id: "systems", label: "Robotics, hardware & local ML" },
 ];
 
 window.ARCHITECTURE_STAGES = [
@@ -50,7 +50,7 @@ window.PROJECTS = [
     category: "evaluation",
     isPrivate: true,
     refSha: "b578a70",
-    kicker: "Evaluation & MCP · Private Repo",
+    kicker: "Evaluation & MCP",
     problem: "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
     works: "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
     outcomes: [
@@ -86,7 +86,7 @@ window.PROJECTS = [
     category: "governance",
     isPrivate: true,
     refSha: "0a46169",
-    kicker: "Agent Governance · Private Repo",
+    kicker: "Agent Governance",
     problem: "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
     works: "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
     outcomes: [
@@ -153,7 +153,7 @@ window.PROJECTS = [
     category: "mcp",
     isPrivate: true,
     refSha: "a4f8961",
-    kicker: "ChatGPT MCP · Private Repo",
+    kicker: "ChatGPT MCP",
     problem: "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
     works: "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
     outcomes: [
@@ -170,7 +170,7 @@ window.PROJECTS = [
     category: "mcp",
     isPrivate: true,
     refSha: "33b590c",
-    kicker: "WASI Sandbox & MCP · Private Repo",
+    kicker: "WASI Sandbox & MCP",
     problem: "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
     works: "Python 3.13 practice runtime with a capability-free wasi_python WASI CPython sandbox (128MB / 8s / 1.5B fuel), SHA-256 runner_receipt.v1, and strict_lock FastMCP tutor across 17 drills.",
     outcomes: [
@@ -186,7 +186,7 @@ window.PROJECTS = [
     title: "Inbox",
     category: "mcp",
     isPrivate: false,
-    kicker: "Local-First Workspace · Public Repo",
+    kicker: "Local-First Workspace",
     problem: "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
     works: "FastAPI backend owns all data access while TUI and agents remain thin HTTP clients.",
     outcomes: [
@@ -203,7 +203,7 @@ window.PROJECTS = [
     title: "Personal Assistant",
     category: "mcp",
     isPrivate: false,
-    kicker: "Tool Execution · Public Repo",
+    kicker: "Tool Execution",
     problem: "Most assistant demos optimize for chat quality instead of deterministic tool execution.",
     works: "Local-first assistant runtime turning natural-language requests into reliable tool execution with deterministic-first routing and LLM fallback.",
     outcomes: [
@@ -219,7 +219,7 @@ window.PROJECTS = [
     title: "Voice Engine",
     category: "systems",
     isPrivate: false,
-    kicker: "On-Device Inference · Public Repo",
+    kicker: "On-Device Inference",
     problem: "Local dictation should never stream microphone audio off the machine.",
     works: "Single Swift menubar process running CoreML Moonshine on Apple Silicon with zero network calls at inference time.",
     outcomes: [
@@ -260,7 +260,7 @@ window.PROJECTS = [
     title: "M5 Tools",
     category: "systems",
     isPrivate: false,
-    kicker: "Hardware Telemetry · Public Repo",
+    kicker: "Hardware Telemetry",
     problem: "Apple Silicon thermal control and telemetry logging need minimal runtime overhead and compact binary formats.",
     works: "C99 m5fand/m5logd daemons with M5LOGv2 binary-delta logging paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
     outcomes: [
@@ -277,7 +277,7 @@ window.PROJECTS = [
     category: "governance",
     isPrivate: true,
     refSha: "42005c4",
-    kicker: "PTY Orchestration · Private Repo",
+    kicker: "PTY Orchestration",
     problem: "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
     works: "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
     outcomes: [
@@ -313,7 +313,7 @@ window.PROJECTS = [
     title: "Axioms",
     category: "governance",
     isPrivate: false,
-    kicker: "Engineering Invariants · Public Repo",
+    kicker: "Engineering Invariants",
     problem: "Hard-won invariants from systems engineering and formal CS texts are rarely collected in a machine-usable catalog.",
     works: "Curated repository of universal engineering invariants grounded in production systems and foundational textbooks.",
     outcomes: [
@@ -329,7 +329,7 @@ window.PROJECTS = [
     title: "Data Connect Framework",
     category: "mcp",
     isPrivate: false,
-    kicker: "Data Pipeline · Public Repo",
+    kicker: "Data Pipeline",
     problem: "Personal datasets across heterogeneous providers need schema-driven ingestion and privacy-safe export lanes.",
     works: "Public, privacy-safe framework for schema-driven ingestion, normalization, canonical entity modeling, and export lanes.",
     outcomes: [
