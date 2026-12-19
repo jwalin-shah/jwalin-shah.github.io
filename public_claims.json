@@ -166,25 +166,25 @@
     {
       "text": "Authority Ledger · Public Architecture",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
       "class": "active_project"
     },
     {
       "text": "Admission and receipts need a record the worker cannot mint for itself.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
       "class": "active_project"
     },
     {
-      "text": "HomeBase records an approved contract and its grant together, then checks signed verification receipts against that record.",
+      "text": "HomeBase records an approved contract and its grant together, models recovery across five Dafny modules, and checks signed verification receipts against that record.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
       "class": "active_project"
     },
     {
       "text": "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
       "class": "active_project"
     },
     {
@@ -218,7 +218,7 @@
       "class": "active_project"
     },
     {
-      "text": "ChatGPT MCP",
+      "text": "ChatGPT MCP · Built for ChatGPT Hackathon",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       "class": "active_project"
@@ -236,7 +236,7 @@
       "class": "active_project"
     },
     {
-      "text": "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and interview_session.v1 rubric handoff.",
+      "text": "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and structured research brief handoff.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       "class": "active_project"
@@ -254,13 +254,13 @@
       "class": "active_project"
     },
     {
-      "text": "Python 3.13 practice runtime with a capability-free wasi_python WASI CPython sandbox (128MB / 8s / 1.5B fuel), SHA-256 runner_receipt.v1, and strict_lock FastMCP tutor across 17 drills.",
+      "text": "Python 3.13 practice runtime with a capability-free WASI Python sandbox (128MB / 8s / 1.5B fuel), SHA-256 execution receipts, and a locked FastMCP tutor across 17 drills.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
       "class": "active_project"
     },
     {
-      "text": "25/25 WASI sandbox tests pass across 17 drills with SHA-256 runner_receipt.v1 verification.",
+      "text": "25/25 WASI sandbox tests pass across 17 drills with SHA-256 execution receipt verification.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
       "class": "active_project"
@@ -268,31 +268,31 @@
     {
       "text": "Local-First Workspace",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
       "class": "active_project"
     },
     {
       "text": "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
       "class": "active_project"
     },
     {
       "text": "FastAPI backend owns all data access while TUI and agents remain thin HTTP clients.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
       "class": "active_project"
     },
     {
       "text": "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
       "class": "active_project"
     },
     {
       "text": "2,034 tests pass across the refreshed Dec 2026 stack.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
       "class": "active_project"
     },
     {
@@ -322,25 +322,25 @@
     {
       "text": "On-Device Inference",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
       "text": "Local dictation should never stream microphone audio off the machine.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
       "text": "Single Swift menubar process running CoreML Moonshine on Apple Silicon with zero network calls at inference time.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
       "text": "62/62 tests pass via `./bin/test` with fully local CoreML inference.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
@@ -368,13 +368,13 @@
       "class": "upstream_contribution"
     },
     {
-      "text": "Merged PR #803 adds memory namespaces, recall citations, and provider_surfaces RPC.",
+      "text": "Merged PR #803 adds memory namespaces, recall citations, and a provider discovery RPC.",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
     },
     {
-      "text": "Merged PR #760 adds capability privacy metadata and a PrivacyPanel backed by that metadata.",
+      "text": "Merged PR #760 adds capability privacy metadata and a privacy panel backed by that metadata.",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
@@ -388,25 +388,25 @@
     {
       "text": "Hardware Telemetry",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
       "class": "active_project"
     },
     {
       "text": "Apple Silicon thermal control and telemetry logging need minimal runtime overhead and compact binary formats.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
       "class": "active_project"
     },
     {
-      "text": "C99 m5fand/m5logd daemons with M5LOGv2 binary-delta logging paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
+      "text": "C99 m5fand/m5logd daemons with a binary delta logger paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
       "class": "active_project"
     },
     {
       "text": "Low-overhead C99 and Go AppleSMC thermal and telemetry suite for Apple Silicon.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
       "class": "active_project"
     },
     {
@@ -508,7 +508,7 @@
     {
       "text": "HomeBase documents a Trajectory ingress route and Bridge verification-receipt routes as a standalone target architecture.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
       "class": "active_project"
     },
     {

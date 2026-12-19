@@ -1,4 +1,4 @@
-/* Sources: OfficeQA 2471ed0, Bridge 558dade, Inbox 6ae6a4c.
+/* Sources: OfficeQA 2471ed0, Bridge 558dade, Inbox bc0f2b5.
    LiveLM private comparison: reports/livelm_200_vs_realtimeqa_and_hybrid_writeup.md,
    hybrid table, saved 300-question traces. Costs include retrieval and reader. */
 const stories = [

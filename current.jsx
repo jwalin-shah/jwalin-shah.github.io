@@ -10,14 +10,28 @@ export const experiments = [
   },
   {
     slug: "gemmabot", title: "GemmaBot", category: "systems",
-    kicker: "Robot simulation · Archived demo",
+    kicker: "Gemma 4 / Cerebras hackathon · Robot simulation",
     problem: "Would a vision model move a robot arm the way a human operator would?",
     works: "I connected Gemma 4 to a simulated Panda arm and built a replay viewer to compare proposed moves with recorded human demonstrations, frame by frame.",
     stack: ["Gemma 4", "LeRobot", "robosuite"], repo: "jwalin-shah/gemmabot",
   },
   {
+    slug: "trueconsent", title: "TrueConsent", category: "evaluation",
+    kicker: "HackerSquad YC Agent Hack Day · Prototype",
+    problem: "How can patients catch wrongful medical bill denials buried in opaque CPT and ICD-10 codes?",
+    works: "I built deterministic CMS code lookups and rule checks for duplicate billing, unbundling, and math errors before drafting an appeal.",
+    stack: ["TypeScript", "CMS Rules", "Deterministic Audit"], repo: "Advittt/TrueConsent",
+  },
+  {
+    slug: "proof-of-action", title: "Proof-of-Action", category: "governance",
+    kicker: "Ship to Prod 2026 · Hackathon",
+    problem: "How can a personal agent act on private context while publishing a verifiable record that leaks nothing sensitive?",
+    works: "I separated private reasoning from a public audit log using Redis ACLs, Postgres row-level security, and typed boundary projections.",
+    stack: ["Python", "Redis ACL", "Postgres RLS"], repo: "jwalin-shah/proof-of-action",
+  },
+  {
     slug: "squat-coach", title: "Squat Coach", category: "systems",
-    kicker: "On-device coaching prototype",
+    kicker: "Standalone prototype · On-device coaching",
     problem: "Which parts of coaching need a language model?",
     works: "I split the job between pose tracking, rules that identify the phase of a squat and a local Gemma model for feedback. The design keeps video processing on the device.",
     stack: ["MediaPipe", "Gemma", "MLX"], repo: "jwalin-shah/squat-coach",
@@ -49,7 +63,7 @@ export function CurrentWork() {
       </article>
       <article>
         <h3>ChatGPT apps and plugins</h3>
-        <p><a href="#project-linktrail">LinkTrail</a> lets me follow a paper’s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run.</p>
+        <p><a href="#project-linktrail">LinkTrail</a> (built for the ChatGPT Hackathon) lets me follow a paper’s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run.</p>
         <p><a href="#project-learning-os">Learning OS</a> turns a question into a coding drill and runs the answer in a sandbox. My <a href="#project-livelm">LiveLM plugin</a> lets me look up a news story, follow its timeline and ask what changed.</p>
       </article>
     </div>

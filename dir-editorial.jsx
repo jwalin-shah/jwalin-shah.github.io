@@ -131,7 +131,7 @@ const EditorialDir = () => {
       const haystack = [
         project.title,
         ["linktrail", "livelm", "learning-os"].includes(project.slug) ? "ChatGPT plugins MCP" : "",
-        ["worldloop", "agihouse", "robo-replan", "gemma-inbox"].includes(project.slug) ? "hackathon" : "",
+        ["worldloop", "agihouse", "robo-replan", "gemma-inbox", "gemmabot", "linktrail", "trueconsent", "proof-of-action"].includes(project.slug) ? "hackathon" : "",
         project.kicker,
         project.problem || "",
         project.works || "",

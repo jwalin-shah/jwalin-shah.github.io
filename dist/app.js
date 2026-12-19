@@ -24,7 +24,7 @@
     { org: "Skild AI", role: "Data Operations Lead", period: "2025", summary: "Led multi-platform robotics data collection, quality triage, and evaluation operations across distributed hardware workflows." }
   ];
   window.CATEGORY_TABS = [
-    { id: "all", label: "All projects (22)" },
+    { id: "all", label: "All projects (24)" },
     { id: "governance", label: "Agent Governance & Infra" },
     { id: "evaluation", label: "Evaluation & Retrieval" },
     { id: "mcp", label: "ChatGPT plugins & local apps" },
@@ -115,12 +115,12 @@
       isPrivate: false,
       kicker: "Authority Ledger \xB7 Public Architecture",
       problem: "Admission and receipts need a record the worker cannot mint for itself.",
-      works: "HomeBase records an approved contract and its grant together, then checks signed verification receipts against that record.",
+      works: "HomeBase records an approved contract and its grant together, models recovery across five Dafny modules, and checks signed verification receipts against that record.",
       outcomes: [
         "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      evidenceLabel: "Verified @ 85d08f1",
+      evidenceHref: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      evidenceLabel: "Verified @ 9a25e65",
       stack: ["Go", "Dafny", "Signed receipts"],
       repo: "jwalin-shah/homebase"
     },
@@ -147,11 +147,11 @@
       category: "mcp",
       isPrivate: true,
       refSha: "a4f8961",
-      kicker: "ChatGPT MCP",
+      kicker: "ChatGPT MCP \xB7 Built for ChatGPT Hackathon",
       problem: "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
       works: "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
       outcomes: [
-        "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and interview_session.v1 rubric handoff."
+        "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and structured research brief handoff."
       ],
       evidenceHref: "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       evidenceLabel: "Dec 2026 MCP reader & studio",
@@ -166,9 +166,9 @@
       refSha: "33b590c",
       kicker: "WASI Sandbox & MCP",
       problem: "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
-      works: "Python 3.13 practice runtime with a capability-free wasi_python WASI CPython sandbox (128MB / 8s / 1.5B fuel), SHA-256 runner_receipt.v1, and strict_lock FastMCP tutor across 17 drills.",
+      works: "Python 3.13 practice runtime with a capability-free WASI Python sandbox (128MB / 8s / 1.5B fuel), SHA-256 execution receipts, and a locked FastMCP tutor across 17 drills.",
       outcomes: [
-        "25/25 WASI sandbox tests pass across 17 drills with SHA-256 runner_receipt.v1 verification."
+        "25/25 WASI sandbox tests pass across 17 drills with SHA-256 execution receipt verification."
       ],
       evidenceHref: "https://github.com/jwalin-shah/learning-os/commit/33b590c",
       evidenceLabel: "Dec 2026 WASI tutor",
@@ -187,8 +187,8 @@
         "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
         "2,034 tests pass across the refreshed Dec 2026 stack."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
-      evidenceLabel: "Verified @ 6ae6a4c",
+      evidenceHref: "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      evidenceLabel: "Verified @ bc0f2b5",
       stack: ["Python", "FastAPI", "MLX"],
       repo: "jwalin-shah/inbox"
     },
@@ -219,8 +219,8 @@
       outcomes: [
         "62/62 tests pass via `./bin/test` with fully local CoreML inference."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
-      evidenceLabel: "Verified @ 34dd2a8",
+      evidenceHref: "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
+      evidenceLabel: "Verified @ da56920",
       stack: ["Swift", "CoreML", "ANE"],
       repo: "jwalin-shah/voice-engine-swift"
     },
@@ -234,8 +234,8 @@
       works: "Upstream contributions to tinyhumansai/openhuman spanning Rust core RPCs, privacy controls, and reconciliation logic.",
       outcomes: [
         "Merged PR #1259 adds contact resolution and scoring.",
-        "Merged PR #803 adds memory namespaces, recall citations, and provider_surfaces RPC.",
-        "Merged PR #760 adds capability privacy metadata and a PrivacyPanel backed by that metadata.",
+        "Merged PR #803 adds memory namespaces, recall citations, and a provider discovery RPC.",
+        "Merged PR #760 adds capability privacy metadata and a privacy panel backed by that metadata.",
         "Merged PR #1469 preserves segmented assistant responses during reconciliation."
       ],
       evidenceHref: "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
@@ -256,12 +256,12 @@
       isPrivate: false,
       kicker: "Hardware Telemetry",
       problem: "Apple Silicon thermal control and telemetry logging need minimal runtime overhead and compact binary formats.",
-      works: "C99 m5fand/m5logd daemons with M5LOGv2 binary-delta logging paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
+      works: "C99 m5fand/m5logd daemons with a binary delta logger paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
       outcomes: [
         "Low-overhead C99 and Go AppleSMC thermal and telemetry suite for Apple Silicon."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/m5tools/blob/c6e776bd8e6c7383422afa1b9a43214d05a5a8ec/README.md",
-      evidenceLabel: "Verified @ c6e776b",
+      evidenceHref: "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
+      evidenceLabel: "Verified @ eead125",
       stack: ["C99", "Go", "IOKit"],
       repo: "jwalin-shah/m5tools"
     },
@@ -343,7 +343,7 @@
     "jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is attributed to upstream."
   ];
   window.NOTES = {
-    privateWork: "I report private project results from my own records. The source and underlying datasets are unavailable for public review.",
+    privateWork: "Private project metrics come from recorded benchmark runs and test suites; their underlying source repositories and datasets are not public.",
     selection: "Upstream OpenHuman work points directly to merged PRs in tinyhumansai/openhuman; the personal fork jwalin-shah/openhuman is archived."
   };
   window.STATS = {
@@ -366,17 +366,37 @@
       slug: "gemmabot",
       title: "GemmaBot",
       category: "systems",
-      kicker: "Robot simulation \xB7 Archived demo",
+      kicker: "Gemma 4 / Cerebras hackathon \xB7 Robot simulation",
       problem: "Would a vision model move a robot arm the way a human operator would?",
       works: "I connected Gemma 4 to a simulated Panda arm and built a replay viewer to compare proposed moves with recorded human demonstrations, frame by frame.",
       stack: ["Gemma 4", "LeRobot", "robosuite"],
       repo: "jwalin-shah/gemmabot"
     },
     {
+      slug: "trueconsent",
+      title: "TrueConsent",
+      category: "evaluation",
+      kicker: "HackerSquad YC Agent Hack Day \xB7 Prototype",
+      problem: "How can patients catch wrongful medical bill denials buried in opaque CPT and ICD-10 codes?",
+      works: "I built deterministic CMS code lookups and rule checks for duplicate billing, unbundling, and math errors before drafting an appeal.",
+      stack: ["TypeScript", "CMS Rules", "Deterministic Audit"],
+      repo: "Advittt/TrueConsent"
+    },
+    {
+      slug: "proof-of-action",
+      title: "Proof-of-Action",
+      category: "governance",
+      kicker: "Ship to Prod 2026 \xB7 Hackathon",
+      problem: "How can a personal agent act on private context while publishing a verifiable record that leaks nothing sensitive?",
+      works: "I separated private reasoning from a public audit log using Redis ACLs, Postgres row-level security, and typed boundary projections.",
+      stack: ["Python", "Redis ACL", "Postgres RLS"],
+      repo: "jwalin-shah/proof-of-action"
+    },
+    {
       slug: "squat-coach",
       title: "Squat Coach",
       category: "systems",
-      kicker: "On-device coaching prototype",
+      kicker: "Standalone prototype \xB7 On-device coaching",
       problem: "Which parts of coaching need a language model?",
       works: "I split the job between pose tracking, rules that identify the phase of a squat and a local Gemma model for feedback. The design keeps video processing on the device.",
       stack: ["MediaPipe", "Gemma", "MLX"],
@@ -404,7 +424,7 @@
     }
   ];
   function CurrentWork() {
-    return /* @__PURE__ */ React.createElement("section", { className: "ed-section", id: "building" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "What I\u2019m working on now"), /* @__PURE__ */ React.createElement("div", { className: "building-grid" }, /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "LifeOps"), /* @__PURE__ */ React.createElement("p", null, "I\u2019m building a way to delegate a task and check the result later. Take a code change. I want to see exactly what I approved, which worker took it and whether the proposed commit passed a separate check."), /* @__PURE__ */ React.createElement("p", null, "I\u2019m connecting the approval record in ", /* @__PURE__ */ React.createElement("a", { href: "#story-homebase" }, "HomeBase"), " with the independent checks in ", /* @__PURE__ */ React.createElement("a", { href: "#story-bridge" }, "Bridge"), ". The tricky case is a timeout after work starts. Can the system recover without running the same task twice?")), /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "ChatGPT apps and plugins"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-linktrail" }, "LinkTrail"), " lets me follow a paper\u2019s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run."), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-learning-os" }, "Learning OS"), " turns a question into a coding drill and runs the answer in a sandbox. My ", /* @__PURE__ */ React.createElement("a", { href: "#project-livelm" }, "LiveLM plugin"), " lets me look up a news story, follow its timeline and ask what changed."))), /* @__PURE__ */ React.createElement("h3", { id: "experiments" }, "Gemma and hackathons"), /* @__PURE__ */ React.createElement("nav", { className: "experiment-list", "aria-label": "Explore prototypes" }, experiments.map((p) => /* @__PURE__ */ React.createElement("a", { key: p.slug, href: "#project-" + p.slug }, /* @__PURE__ */ React.createElement("strong", null, p.title), /* @__PURE__ */ React.createElement("span", null, p.problem), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))), /* @__PURE__ */ React.createElement("a", { href: "#project-worldloop" }, /* @__PURE__ */ React.createElement("strong", null, "WorldLoop"), /* @__PURE__ */ React.createElement("span", null, "At CoreWeave Hacks I turned successful agent runs into repeatable workflows."), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))));
+    return /* @__PURE__ */ React.createElement("section", { className: "ed-section", id: "building" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "What I\u2019m working on now"), /* @__PURE__ */ React.createElement("div", { className: "building-grid" }, /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "LifeOps"), /* @__PURE__ */ React.createElement("p", null, "I\u2019m building a way to delegate a task and check the result later. Take a code change. I want to see exactly what I approved, which worker took it and whether the proposed commit passed a separate check."), /* @__PURE__ */ React.createElement("p", null, "I\u2019m connecting the approval record in ", /* @__PURE__ */ React.createElement("a", { href: "#story-homebase" }, "HomeBase"), " with the independent checks in ", /* @__PURE__ */ React.createElement("a", { href: "#story-bridge" }, "Bridge"), ". The tricky case is a timeout after work starts. Can the system recover without running the same task twice?")), /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "ChatGPT apps and plugins"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-linktrail" }, "LinkTrail"), " (built for the ChatGPT Hackathon) lets me follow a paper\u2019s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run."), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-learning-os" }, "Learning OS"), " turns a question into a coding drill and runs the answer in a sandbox. My ", /* @__PURE__ */ React.createElement("a", { href: "#project-livelm" }, "LiveLM plugin"), " lets me look up a news story, follow its timeline and ask what changed."))), /* @__PURE__ */ React.createElement("h3", { id: "experiments" }, "Gemma and hackathons"), /* @__PURE__ */ React.createElement("nav", { className: "experiment-list", "aria-label": "Explore prototypes" }, experiments.map((p) => /* @__PURE__ */ React.createElement("a", { key: p.slug, href: "#project-" + p.slug }, /* @__PURE__ */ React.createElement("strong", null, p.title), /* @__PURE__ */ React.createElement("span", null, p.problem), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))), /* @__PURE__ */ React.createElement("a", { href: "#project-worldloop" }, /* @__PURE__ */ React.createElement("strong", null, "WorldLoop"), /* @__PURE__ */ React.createElement("span", null, "At CoreWeave Hacks I turned successful agent runs into repeatable workflows."), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))));
   }
 
   // stories.jsx
@@ -587,7 +607,7 @@
         const haystack = [
           project.title,
           ["linktrail", "livelm", "learning-os"].includes(project.slug) ? "ChatGPT plugins MCP" : "",
-          ["worldloop", "agihouse", "robo-replan", "gemma-inbox"].includes(project.slug) ? "hackathon" : "",
+          ["worldloop", "agihouse", "robo-replan", "gemma-inbox", "gemmabot", "linktrail", "trueconsent", "proof-of-action"].includes(project.slug) ? "hackathon" : "",
           project.kicker,
           project.problem || "",
           project.works || "",
