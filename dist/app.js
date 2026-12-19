@@ -427,6 +427,190 @@
     return /* @__PURE__ */ React.createElement("section", { className: "ed-section", id: "building" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "What I\u2019m working on now"), /* @__PURE__ */ React.createElement("div", { className: "building-grid" }, /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "LifeOps"), /* @__PURE__ */ React.createElement("p", null, "I\u2019m building a way to delegate a task and check the result later. Take a code change. I want to see exactly what I approved, which worker took it and whether the proposed commit passed a separate check."), /* @__PURE__ */ React.createElement("p", null, "I\u2019m connecting the approval record in ", /* @__PURE__ */ React.createElement("a", { href: "#story-homebase" }, "HomeBase"), " with the independent checks in ", /* @__PURE__ */ React.createElement("a", { href: "#story-bridge" }, "Bridge"), ". The tricky case is a timeout after work starts. Can the system recover without running the same task twice?")), /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "ChatGPT apps and plugins"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-linktrail" }, "LinkTrail"), " (built for the ChatGPT Hackathon) lets me follow a paper\u2019s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run."), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-learning-os" }, "Learning OS"), " turns a question into a coding drill and runs the answer in a sandbox. My ", /* @__PURE__ */ React.createElement("a", { href: "#project-livelm" }, "LiveLM plugin"), " lets me look up a news story, follow its timeline and ask what changed."))), /* @__PURE__ */ React.createElement("h3", { id: "experiments" }, "Gemma and hackathons"), /* @__PURE__ */ React.createElement("nav", { className: "experiment-list", "aria-label": "Explore prototypes" }, experiments.map((p) => /* @__PURE__ */ React.createElement("a", { key: p.slug, href: "#project-" + p.slug }, /* @__PURE__ */ React.createElement("strong", null, p.title), /* @__PURE__ */ React.createElement("span", null, p.problem), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))), /* @__PURE__ */ React.createElement("a", { href: "#project-worldloop" }, /* @__PURE__ */ React.createElement("strong", null, "WorldLoop"), /* @__PURE__ */ React.createElement("span", null, "At CoreWeave Hacks I turned successful agent runs into repeatable workflows."), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))));
   }
 
+  // notes.jsx
+  var { useState } = React;
+  var POSTMORTEMS = [
+    {
+      id: "officeqa-grep-vs-sqlite",
+      number: "01",
+      date: "Apr 2026",
+      tag: "Retrieval \xB7 Eval",
+      title: "OfficeQA: Why plain grep beat an 11 GB SQLite database",
+      dek: "Twelve rounds and ~4,400 task evaluations over U.S. Treasury Bulletins taught me that the agent ignored every clever tool I built\u2014and that table selection, not math, was the entire bottleneck.",
+      metrics: ["184.5 / 246 (75.0%)", "$1.71 total cost", "15/31 table/row/col", "0% Python math error"],
+      link: {
+        label: "Read the full failure analysis in officeqa-arena",
+        href: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck"
+      },
+      sections: [
+        {
+          heading: "What I tried",
+          paragraphs: [
+            "The Sentient Arena grounded-reasoning track gives the agent 696 TXT files of U.S. Treasury Bulletins (1939\u20132025, ~150 MB total) and grades 246 numerical questions with a 1% relative tolerance on MiniMax M2.5. My first instinct (v0.6) was heavy infrastructure: an 11 GB SQLite database, a 677K-row ledger, and seven custom MCP tools.",
+            "Across 9 days, 12 architectural rounds, and ~4,400 task evaluations, I stripped layers away one by one\u2014moving from v0.6 (151.8 / 63.0%) to v1.0 with bug fixes and no MCP (180.4 / 66.9%), down to v5: shell grep directly over the raw TXT files."
+          ]
+        },
+        {
+          heading: "Why the 11 GB DB lost",
+          paragraphs: [
+            "In every single trace across ~4,400 evaluations, MiniMax M2.5 reached for grep and ignored our custom MCP tools. Structured retrieval wrappers added schema friction without improving recall, and verbose prompts stopped helping after a ~70% ceiling (a 14-variant A/B test moved a bare question from 61% to 70%).",
+            "The simplest version\u2014shell grep over raw text with no MCP\u2014scored 184.5 / 246 (75.0%) for $1.71 total. Even framing mattered more than extra tooling: \u201Creview your intern\u2019s work\u201D (+13 pts) beat \u201Cverify your answer.\u201D"
+          ]
+        },
+        {
+          heading: "Failure taxonomy (31 reviewed failed traces from v5)",
+          table: [
+            ["Wrong table, row, or column", "15 / 31", "48%"],
+            ["Ambiguous interpretation", "7 / 31", "23%"],
+            ["Wrong formula or method", "5 / 31", "16%"],
+            ["Missing data", "3 / 31", "10%"],
+            ["Formatting", "1 / 31", "3%"]
+          ],
+          callout: "When the agent selected the right cells and used Python for arithmetic, I saw 0% arithmetic errors. Evidence selection was the entire bottleneck."
+        },
+        {
+          heading: "What I rejected & what I\u2019d do next",
+          paragraphs: [
+            "Rejected: building more retrieval MCP tools, piling on verbose system instructions (v10\u2019s 3-line prompt beat verbose specs at 180.1 / 68.5%), and tuning calculator logic that wasn\u2019t broken.",
+            "Next: spend the engineering budget upstream on structured table-header extraction and row/column verification before the model writes a line of Python\u2014and test mentor-style cross-checking only on the selected cell coordinates."
+          ]
+        }
+      ]
+    },
+    {
+      id: "authority-vs-execution",
+      number: "02",
+      date: "Dec 2026",
+      tag: "Formal \xB7 Sandboxing",
+      title: "Separating Authority from Execution: HomeBase, Bridge & LifeOps",
+      dek: "A worker that grades its own run\u2014or retries blindly after a timeout\u2014will eventually lie or act twice. Here is the state boundary I put between the authority ledger, the sandboxed worker, and the verifier.",
+      metrics: ["5 Dafny modules", "WAL 3.5 GiB \u2192 566 MiB (-84%)", "RSS 2,361 MB \u2192 59 MB (-97.5%)", "1,457+ tests"],
+      link: {
+        label: "Inspect EffectReducer.dfy in HomeBase",
+        href: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny/EffectReducer.dfy"
+      },
+      sections: [
+        {
+          heading: "The boundary diagram",
+          diagram: [
+            "\u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510    \u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510    \u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510",
+            "\u2502 Owner / HomeBase \u2502\u2500\u2500\u2500\u25B6\u2502  Signed Lease \u2502\u2500\u2500\u2500\u25B6\u2502   Worker / Sandbox   \u2502",
+            "\u2502 (authority, key) \u2502    \u2502 (single-use,  \u2502    \u2502 Seatbelt (deny def.) \u2502",
+            "\u2502                  \u2502    \u2502  claimEpoch)  \u2502    \u2502                      \u2502",
+            "\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25B2\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518    \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518    \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518",
+            "         \u2502                                              \u2502",
+            "         \u2502 signed receipt                     proposed Git tree",
+            "         \u2502                                              \u25BC",
+            "\u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510                         \u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510",
+            "\u2502  Effect Ledger   \u2502\u25C0\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2502 Fresh-Checkout       \u2502",
+            "\u2502  (reconcile /    \u2502      pass / fail        \u2502 Verifier (Bridge)    \u2502",
+            "\u2502   manual review) \u2502                         \u2502                      \u2502",
+            "\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                         \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518"
+          ].join("\n")
+        },
+        {
+          heading: "The bug class that forced the split",
+          paragraphs: [
+            "Two failure modes broke naive agent runners. First, a worker can pass tests inside a dirty working tree containing untracked files that never enter the commit\u2014so Bridge snapshots the proposed Git tree and reruns checks in a fresh checkout before delivery. Second, a worker can time out after firing an external effect but before writing its receipt.",
+            "In HomeBase, I modeled that ambiguity across 5 Dafny modules (starting with EffectReducer.dfy). Every lease carries a monotonic claimEpoch, and Bridge pairs that with a TLA+ lease-exclusivity model and randomized Go tests verifying that a valid lease has at most one known owner."
+          ]
+        },
+        {
+          heading: "How EffectReducer handles OutcomeUnknown",
+          paragraphs: [
+            "When CommandResolveUnknown arrives in OutcomeUnknownPhase, the reducer refuses blind retries. It inspects the provider\u2019s CapabilityDescriptor:"
+          ],
+          list: [
+            "caps.status != Verified \u2192 EventManualResolutionRequired (never trust unverified claims)",
+            "caps.resultLookup != ResultLookupNone \u2192 EventReconciliationRequired (ask the provider what happened first)",
+            "caps.idempotency != IdempotencyNone && caps.unknownOutcome == CanSafelyRetry \u2192 EventRetryAuthorized",
+            "Anything else \u2192 EventManualResolutionRequired"
+          ],
+          callout: "Workers run inside macOS Seatbelt (deny default) and never hold authority to mint, extend, or self-approve a lease."
+        },
+        {
+          heading: "Operational reality in LifeOps",
+          paragraphs: [
+            "Formal specs don\u2019t keep a local daemon small. Running long-lived Mac \u2194 OCI orchestration under SQLite WAL bloated local state and dispatcher memory until we added compaction and single-use CAS leases: SQLite WAL compacted from 3.5 GiB \u2192 566 MiB (-84%), dispatcher RSS dropped from 2,361 MB \u2192 59 MB (-97.5%), and 1,457+ tests verify the broker and state transitions."
+          ]
+        }
+      ]
+    },
+    {
+      id: "livelm-7738-misses",
+      number: "03",
+      date: "Dec 2026",
+      tag: "Live Search \xB7 Routing",
+      title: "What 7,738 Misses Taught Us About Live Web Search (LiveLM)",
+      dek: "Auditing 35,090 post-cutoff questions at Break the Web showed that abstention-triggered routing, graph traversal, and aggressive passage trimming beat throwing a bigger search call at every query.",
+      metrics: ["35,090 post-cutoff Qs", "98.7% @ $0.4575 (-78.8%)", "+7.81 pts graph traversal", "3,263 facts/$1"],
+      sections: [
+        {
+          heading: "Start with the adjudicated misses",
+          paragraphs: [
+            "Instead of tuning blindly on headline accuracy, we evaluated 35,090 post-cutoff questions and isolated 7,738 post-adjudication Storm V1 misses. Reading the misses split the problem into three distinct levers: knowing when not to pay for a second search, following evidence hops across passages, and stripping bloated web context."
+          ]
+        },
+        {
+          heading: "Abstention-triggered routing (300-Q replay)",
+          table: [
+            ["Solo Exa Lite", "94.0% (282/300)", "$2.1609"],
+            ["Abstention Flash \u2192 Exa Lite", "98.7% (296/300)", "$0.4575 (-78.8% cost)"]
+          ],
+          paragraphs: [
+            "Asking LiveLM Flash first and deferring to Exa Lite only when Flash abstains both raised accuracy (+4.7 pts on the 300-question replay) and cut estimated retrieval + reader cost by 78.8%. The gain holds as long as abstention rate stays low relative to solo search cost."
+          ]
+        },
+        {
+          heading: "Graph traversal & passage trimming",
+          list: [
+            "Automatic Graph Traversal: +7.81 pts (70.31% \u2192 78.12%) on 128 held-out passage-only items where single-hop lookup stopped one entity short.",
+            "Passage trimming pilot: bloated 10k\u201316k-char passages buried the answer in noise. Trimming to Top-3 sentences plus an anaphora reader rescued 1,139 / 2,000 (56.95%) failed items.",
+            "5-topic Deep Research Showdown: 5.00/5 temporal accuracy, 3,263 verified facts/$1 in 16.0s at $0.0411."
+          ]
+        },
+        {
+          heading: "What I rejected",
+          paragraphs: [
+            "Rejected: sending every query straight to an expensive search provider, and stuffing raw 10k\u201316k-char pages into the reader window assuming more context means better recall. Precision routing and sentence-level trimming beat brute-force context on both cost and accuracy."
+          ]
+        }
+      ]
+    }
+  ];
+  function Notes() {
+    const [openId, setOpenId] = useState(POSTMORTEMS[0].id);
+    const toggle = (id) => {
+      setOpenId((prev) => prev === id ? null : id);
+    };
+    return /* @__PURE__ */ React.createElement("section", { id: "notes", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "ENGINEERING POSTMORTEMS & FIELD NOTES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "04")), /* @__PURE__ */ React.createElement("p", { className: "notes-intro" }, "Short, trace-backed notes on what actually worked, what broke in production or evaluation, and what I threw away."), /* @__PURE__ */ React.createElement("div", { className: "notes-list" }, POSTMORTEMS.map((note) => {
+      const isOpen = openId === note.id;
+      return /* @__PURE__ */ React.createElement(
+        "article",
+        {
+          key: note.id,
+          id: `note-${note.id}`,
+          className: `note-card ${isOpen ? "is-open" : ""}`
+        },
+        /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            className: "note-trigger",
+            "aria-expanded": isOpen,
+            "aria-controls": `note-body-${note.id}`,
+            onClick: () => toggle(note.id)
+          },
+          /* @__PURE__ */ React.createElement("div", { className: "note-meta" }, /* @__PURE__ */ React.createElement("span", { className: "note-no" }, note.number), /* @__PURE__ */ React.createElement("span", { className: "note-tag" }, note.tag), /* @__PURE__ */ React.createElement("span", { className: "note-date" }, note.date)),
+          /* @__PURE__ */ React.createElement("div", { className: "note-head-row" }, /* @__PURE__ */ React.createElement("h3", { className: "note-title" }, note.title), /* @__PURE__ */ React.createElement("span", { className: "note-chevron", "aria-hidden": "true" }, isOpen ? "\u2212" : "+")),
+          /* @__PURE__ */ React.createElement("p", { className: "note-dek" }, note.dek),
+          /* @__PURE__ */ React.createElement("div", { className: "note-metrics" }, note.metrics.map((metric) => /* @__PURE__ */ React.createElement("span", { className: "note-metric-pill", key: metric }, metric)))
+        ),
+        isOpen && /* @__PURE__ */ React.createElement("div", { id: `note-body-${note.id}`, className: "note-body" }, note.sections.map((section) => /* @__PURE__ */ React.createElement("div", { className: "note-block", key: section.heading }, /* @__PURE__ */ React.createElement("h4", { className: "note-h4" }, section.heading), section.diagram && /* @__PURE__ */ React.createElement("pre", { className: "note-diagram", "aria-label": "State boundary diagram" }, /* @__PURE__ */ React.createElement("code", null, section.diagram)), section.table && /* @__PURE__ */ React.createElement("div", { className: "note-table-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "note-table" }, /* @__PURE__ */ React.createElement("tbody", null, section.table.map((row) => /* @__PURE__ */ React.createElement("tr", { key: row[0] }, /* @__PURE__ */ React.createElement("td", null, row[0]), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("strong", null, row[1])), /* @__PURE__ */ React.createElement("td", { className: "note-table-num" }, row[2])))))), section.paragraphs && section.paragraphs.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p)), section.list && /* @__PURE__ */ React.createElement("ul", { className: "note-ul" }, section.list.map((item) => /* @__PURE__ */ React.createElement("li", { key: item }, item))), section.callout && /* @__PURE__ */ React.createElement("blockquote", { className: "note-callout" }, section.callout))), note.link && /* @__PURE__ */ React.createElement("div", { className: "note-foot" }, /* @__PURE__ */ React.createElement("a", { href: note.link.href, target: "_blank", rel: "noopener noreferrer" }, note.link.label, " \u2197")))
+      );
+    })));
+  }
+
   // stories.jsx
   var stories = [
     {
@@ -543,7 +727,7 @@
   }
 
   // dir-editorial.jsx
-  var { useState, useEffect, useMemo } = React;
+  var { useState: useState2, useEffect, useMemo } = React;
   var CaseStudyCard = ({ project, index }) => {
     const links = project.evidenceLinks || (project.evidenceHref ? [
       { href: project.evidenceHref, label: project.evidenceLabel }
@@ -557,9 +741,9 @@
     const experience = window.EXPERIENCE || [];
     const tabs = window.CATEGORY_TABS || [];
     const archStages = window.ARCHITECTURE_STAGES || [];
-    const [activeCategory, setActiveCategory] = useState("all");
-    const [query, setQuery] = useState("");
-    const [theme, setTheme] = useState(() => {
+    const [activeCategory, setActiveCategory] = useState2("all");
+    const [query, setQuery] = useState2("");
+    const [theme, setTheme] = useState2(() => {
       try {
         return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       } catch (e) {
@@ -617,7 +801,7 @@
         return haystack.includes(q);
       });
     }, [projects, activeCategory, query]);
-    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-left" }, /* @__PURE__ */ React.createElement("span", null, "PUBLISHED 2026-12-19"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-dot" }, "\xB7"), /* @__PURE__ */ React.createElement("span", null, location.toUpperCase())), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ed-theme-btn", onClick: toggleTheme, "aria-label": "Toggle color theme" }, theme === "dark" ? "PAPER MODE" : "INK MODE")), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-brand" }, /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, name), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-subtitle" }, tagline)), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-double-rule" })), /* @__PURE__ */ React.createElement("section", { className: "ed-hero" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-hero-h" }, "I build AI tools and ", /* @__PURE__ */ React.createElement("em", null, "test where they fail.")), /* @__PURE__ */ React.createElement("p", { className: "ed-hero-p" }, oneliner), /* @__PURE__ */ React.createElement("div", { className: "ed-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: "#building" }, "Current work \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "#work" }, "Case studies \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "GitHub \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "LinkedIn \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: `mailto:${email}` }, email))), /* @__PURE__ */ React.createElement("section", { className: "ed-proof-grid", "aria-label": "Selected accomplishments" }, metrics.map((m) => /* @__PURE__ */ React.createElement("a", { href: m.href, className: "ed-proof-card", key: m.label }, /* @__PURE__ */ React.createElement("div", { className: "ed-proof-val" }, m.value), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-label" }, m.label), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-sub" }, m.sub)))), /* @__PURE__ */ React.createElement(CurrentWork, null), /* @__PURE__ */ React.createElement(Stories, null), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "EXPERIENCE & OPEN-SOURCE"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "01")), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-list" }, experience.map((item) => /* @__PURE__ */ React.createElement("article", { className: "ed-exp-card", key: item.org }, /* @__PURE__ */ React.createElement("div", { className: "ed-exp-top" }, /* @__PURE__ */ React.createElement("h3", { className: "ed-exp-org" }, item.org), /* @__PURE__ */ React.createElement("span", { className: "ed-exp-period" }, item.period)), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-role" }, item.role), /* @__PURE__ */ React.createElement("p", { className: "ed-exp-summary" }, item.summary))))), /* @__PURE__ */ React.createElement("section", { id: "projects", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "PROJECT EXPLORER"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "02")), /* @__PURE__ */ React.createElement("div", { className: "ed-filter-bar" }, /* @__PURE__ */ React.createElement("div", { className: "ed-tabs", role: "tablist", "aria-label": "Filter projects by domain" }, tabs.map((tab) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-left" }, /* @__PURE__ */ React.createElement("span", null, "PUBLISHED 2026-12-19"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-dot" }, "\xB7"), /* @__PURE__ */ React.createElement("span", null, location.toUpperCase())), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ed-theme-btn", onClick: toggleTheme, "aria-label": "Toggle color theme" }, theme === "dark" ? "PAPER MODE" : "INK MODE")), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-brand" }, /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, name), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-subtitle" }, tagline)), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-double-rule" })), /* @__PURE__ */ React.createElement("section", { className: "ed-hero" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-hero-h" }, "I build AI tools and ", /* @__PURE__ */ React.createElement("em", null, "test where they fail.")), /* @__PURE__ */ React.createElement("p", { className: "ed-hero-p" }, oneliner), /* @__PURE__ */ React.createElement("div", { className: "ed-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: "#building" }, "Current work \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "#work" }, "Case studies \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "#notes" }, "Postmortems \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "GitHub \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "LinkedIn \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: `mailto:${email}` }, email))), /* @__PURE__ */ React.createElement("section", { className: "ed-proof-grid", "aria-label": "Selected accomplishments" }, metrics.map((m) => /* @__PURE__ */ React.createElement("a", { href: m.href, className: "ed-proof-card", key: m.label }, /* @__PURE__ */ React.createElement("div", { className: "ed-proof-val" }, m.value), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-label" }, m.label), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-sub" }, m.sub)))), /* @__PURE__ */ React.createElement(CurrentWork, null), /* @__PURE__ */ React.createElement(Stories, null), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "EXPERIENCE & OPEN-SOURCE"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "01")), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-list" }, experience.map((item) => /* @__PURE__ */ React.createElement("article", { className: "ed-exp-card", key: item.org }, /* @__PURE__ */ React.createElement("div", { className: "ed-exp-top" }, /* @__PURE__ */ React.createElement("h3", { className: "ed-exp-org" }, item.org), /* @__PURE__ */ React.createElement("span", { className: "ed-exp-period" }, item.period)), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-role" }, item.role), /* @__PURE__ */ React.createElement("p", { className: "ed-exp-summary" }, item.summary))))), /* @__PURE__ */ React.createElement("section", { id: "projects", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "PROJECT EXPLORER"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "02")), /* @__PURE__ */ React.createElement("div", { className: "ed-filter-bar" }, /* @__PURE__ */ React.createElement("div", { className: "ed-tabs", role: "tablist", "aria-label": "Filter projects by domain" }, tabs.map((tab) => /* @__PURE__ */ React.createElement(
       "button",
       {
         key: tab.id,
@@ -638,7 +822,7 @@
         onChange: (e) => setQuery(e.target.value),
         "aria-label": "Search systems"
       }
-    )), /* @__PURE__ */ React.createElement("div", { className: "ed-projects-grid" }, filteredProjects.length > 0 ? filteredProjects.map((project, idx) => /* @__PURE__ */ React.createElement(CaseStudyCard, { key: project.slug, project, index: idx })) : /* @__PURE__ */ React.createElement("div", { className: "ed-empty" }, "No systems match \u201C", query, "\u201D. Clear the filter to view all ", projects.length, " systems."))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SYSTEM ARCHITECTURE & BOUNDARIES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "03")), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-grid" }, archStages.map((stage) => /* @__PURE__ */ React.createElement("div", { className: "ed-arch-card", key: stage.step }, /* @__PURE__ */ React.createElement("div", { className: "ed-arch-step" }, "STAGE ", stage.step), /* @__PURE__ */ React.createElement("h3", { className: "ed-arch-title" }, stage.title), /* @__PURE__ */ React.createElement("p", { className: "ed-arch-desc" }, stage.desc), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-tags" }, stage.tags))))), /* @__PURE__ */ React.createElement("section", { className: "ed-section ed-twoup" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SCOPE & ATTRIBUTION NOTES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "04")), /* @__PURE__ */ React.createElement("div", { className: "ed-notes-box" }, /* @__PURE__ */ React.createElement("ul", { className: "ed-notes-list" }, window.RELATIONSHIPS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), window.DISTINCTIONS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), /* @__PURE__ */ React.createElement("li", null, window.NOTES.privateWork), /* @__PURE__ */ React.createElement("li", null, window.NOTES.selection)))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "CORE FOCUS"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "05")), /* @__PURE__ */ React.createElement("div", { className: "ed-focus-grid" }, focus.map((item, i) => /* @__PURE__ */ React.createElement("div", { className: "ed-focus-item", key: item }, /* @__PURE__ */ React.createElement("span", { className: "ed-focus-no" }, String(i + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("span", null, item)))))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-cta-box" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", { className: "ed-cta-h" }, "Open to engineering roles & research collaborations"), /* @__PURE__ */ React.createElement("p", { className: "ed-cta-p" }, "Especially interested in agent infrastructure, sandboxing and verification, grounded evaluation harnesses, and local-first Apple Silicon inference.")), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: `mailto:${email}?subject=Hi%20Jwalin` }, "Email me"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)")))), /* @__PURE__ */ React.createElement("footer", { className: "ed-colophon" }, /* @__PURE__ */ React.createElement("span", null, window.STATS.omitted), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("a", { href: "https://jwalin-shah.github.io" }, "jwalin-shah.github.io"), " \xB7 \xA9 ", (/* @__PURE__ */ new Date()).getFullYear(), " JWALIN SHAH"))));
+    )), /* @__PURE__ */ React.createElement("div", { className: "ed-projects-grid" }, filteredProjects.length > 0 ? filteredProjects.map((project, idx) => /* @__PURE__ */ React.createElement(CaseStudyCard, { key: project.slug, project, index: idx })) : /* @__PURE__ */ React.createElement("div", { className: "ed-empty" }, "No systems match \u201C", query, "\u201D. Clear the filter to view all ", projects.length, " systems."))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SYSTEM ARCHITECTURE & BOUNDARIES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "03")), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-grid" }, archStages.map((stage) => /* @__PURE__ */ React.createElement("div", { className: "ed-arch-card", key: stage.step }, /* @__PURE__ */ React.createElement("div", { className: "ed-arch-step" }, "STAGE ", stage.step), /* @__PURE__ */ React.createElement("h3", { className: "ed-arch-title" }, stage.title), /* @__PURE__ */ React.createElement("p", { className: "ed-arch-desc" }, stage.desc), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-tags" }, stage.tags))))), /* @__PURE__ */ React.createElement(Notes, null), /* @__PURE__ */ React.createElement("section", { className: "ed-section ed-twoup" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SCOPE & ATTRIBUTION NOTES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "05")), /* @__PURE__ */ React.createElement("div", { className: "ed-notes-box" }, /* @__PURE__ */ React.createElement("ul", { className: "ed-notes-list" }, window.RELATIONSHIPS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), window.DISTINCTIONS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), /* @__PURE__ */ React.createElement("li", null, window.NOTES.privateWork), /* @__PURE__ */ React.createElement("li", null, window.NOTES.selection)))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "CORE FOCUS"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "06")), /* @__PURE__ */ React.createElement("div", { className: "ed-focus-grid" }, focus.map((item, i) => /* @__PURE__ */ React.createElement("div", { className: "ed-focus-item", key: item }, /* @__PURE__ */ React.createElement("span", { className: "ed-focus-no" }, String(i + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("span", null, item)))))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-cta-box" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", { className: "ed-cta-h" }, "Open to engineering roles & research collaborations"), /* @__PURE__ */ React.createElement("p", { className: "ed-cta-p" }, "Especially interested in agent infrastructure, sandboxing and verification, grounded evaluation harnesses, and local-first Apple Silicon inference.")), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: `mailto:${email}?subject=Hi%20Jwalin` }, "Email me"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)")))), /* @__PURE__ */ React.createElement("footer", { className: "ed-colophon" }, /* @__PURE__ */ React.createElement("span", null, window.STATS.omitted), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("a", { href: "https://jwalin-shah.github.io" }, "jwalin-shah.github.io"), " \xB7 \xA9 ", (/* @__PURE__ */ new Date()).getFullYear(), " JWALIN SHAH"))));
   };
   window.EditorialDir = EditorialDir2;
 

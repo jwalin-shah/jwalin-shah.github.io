@@ -1,4 +1,5 @@
 import { CurrentWork, experiments } from "./current.jsx";
+import { Notes } from "./notes.jsx";
 import { Stories, Walkthrough } from "./stories.jsx";
 // Editorial engineering portfolio.
 // Renders verified metrics, experience, filterable systems, architecture pipeline, and attribution notes.
@@ -173,6 +174,7 @@ const EditorialDir = () => {
           <div className="ed-actions">
             <a className="ed-btn ed-btn-primary" href="#building">Current work ↓</a>
             <a className="ed-btn" href="#work">Case studies ↓</a>
+            <a className="ed-btn" href="#notes">Postmortems ↓</a>
             <a className="ed-btn" href={window.PROFILE.resumeUrl} download="Jwalin_Shah_Resume_General.pdf">
               Download résumé (PDF)
             </a>
@@ -278,11 +280,13 @@ const EditorialDir = () => {
           </div>
         </section>
 
+        <Notes />
+
         <section className="ed-section ed-twoup">
           <div>
             <div className="ed-section-rule">
               <span>SCOPE &amp; ATTRIBUTION NOTES</span>
-              <span className="ed-section-no">04</span>
+              <span className="ed-section-no">05</span>
             </div>
             <div className="ed-notes-box">
               <ul className="ed-notes-list">
@@ -301,7 +305,7 @@ const EditorialDir = () => {
           <div>
             <div className="ed-section-rule">
               <span>CORE FOCUS</span>
-              <span className="ed-section-no">05</span>
+              <span className="ed-section-no">06</span>
             </div>
             <div className="ed-focus-grid">
               {focus.map((item, i) => (
