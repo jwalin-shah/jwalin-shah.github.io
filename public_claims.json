@@ -513,37 +513,37 @@
     {
       "text": "flagship · jwalin-shah/livelm",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
       "text": "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
       "text": "3-Pillar Competitive Benchmark (600-Q Pillar 1, 50-Q live prospective hybrid router, 100-dossier Knowledge Density), Streamable HTTP ChatGPT MCP Gateway, and clean-room BTW Knowledge Measurement Lab.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
       "text": "Updated Dec 18, 2026: 50-Q live prospective hybrid router achieved 98.7%–99.0% accuracy at 45%–79% lower cost; 100-dossier Knowledge Density reached 2,191–2,295 verified facts/$1.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
       "text": "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
       "text": "1,099 retrieval tests pass across the LiveLM retrieval stack.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-b578a70",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
@@ -597,25 +597,25 @@
     {
       "text": "flagship · jwalin-shah/lifeops",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0a46169",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
     },
     {
       "text": "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0a46169",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
     },
     {
       "text": "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0a46169",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
     },
     {
       "text": "1,457+ tests pass with -84% SQLite compaction and -97.5% dispatcher RSS.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0a46169",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
     },
     {
