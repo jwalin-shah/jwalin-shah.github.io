@@ -105,7 +105,7 @@ window.PROJECTS = [
     problem: "A worker that grades its own run can report success without an independent check.",
     works: "I separated the worker from the verifier. Bridge checks a fresh copy of the proposed Git tree before it can be delivered.",
     outcomes: [
-      "I cataloged 77 rules in the private runtime and published a TLA+ model and randomized Go tests for one of them.",
+      "I published a TLA+ model and randomized Go tests for one rule from the private runtime: lease exclusivity.",
       "The tests reject a second grant for the same lease and flag missing or unknown owners.",
     ],
     evidenceHref: "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",

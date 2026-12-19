@@ -34,7 +34,7 @@ const stories = [
     slug: "bridge", name: "Bridge",
     title: "Who checks the agent’s work?",
     body: "A worker can pass tests in a directory full of changes that never make it into a commit. I designed Bridge so a separate verifier checks the proposed change in a fresh checkout before delivery.",
-    lesson: "I published one part you can test yourself. The TLA+ model and randomized Go tests check that a valid lease has one known owner. The full runtime and its catalog of 77 invariants remain private.",
+    lesson: "I published one part you can test yourself. The TLA+ model and randomized Go tests check that a valid lease has one known owner. The full runtime and its invariant catalog remain private.",
     link: "Run the lease checks", visual: "Execution design · private runtime",
   },
   {
@@ -93,6 +93,10 @@ function Exhibit({slug}) {
 export function Stories() {
   return <section id="work" className="ed-section">
     <h2 className="ed-section-rule">Selected work</h2>
+    <nav className="story-links" aria-label="Jump to a case study">
+      {stories.map(s => <a key={s.slug} href={"#story-"+s.slug}>{s.name.split(" · ")[0]}</a>)}
+      <a href="#projects">All projects ↓</a>
+    </nav>
     {stories.map(s => <article key={s.slug} id={"story-"+s.slug} className="story">
       <div><b>{s.name}</b><h3>{s.title}</h3><p>{s.body}</p><p>{s.lesson}</p>
       {s.link && <a href={s.href || window.PROJECTS.find(p => p.slug === s.slug).evidenceHref}>{s.link} ↗</a>}</div>
@@ -112,12 +116,12 @@ const walkthroughs = {
     "Dictate into an editor",
     "Press Right Shift with the shortcut configured. Say “Review the lease tests.”",
     "Press Right Shift again. Moonshine transcribes the audio locally through Core ML.",
-    "The focused editor receives “Review the lease tests.” The clipboard stays unchanged.",
+    "The focused editor receives “Review the lease tests.” The app replaces the clipboard with the transcript and sends Command-V.",
   ],
   m5tools: [
     "Follow a sensor reading",
-    "AppleSMC reports a temperature and fan speed. Example values are 58 °C and 1,800 RPM.",
-    "The temperature rises to 61 °C. The logger encodes changes between samples.",
+    "AppleSMC reports a temperature and fan speed. Start with a recorded CPU temperature of 58 °C and a fan speed of 1,800 RPM. Assume GPU temperature stays constant.",
+    "At 59 °C the logger skips the temperature record. At 60 °C the change reaches the 2 °C threshold, so it records both die temperatures.",
     "The Go monitor shows current readings alongside process activity. The fan controller runs separately.",
   ],
 };

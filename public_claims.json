@@ -151,7 +151,7 @@
       "class": "public_case_study"
     },
     {
-      "text": "I cataloged 77 rules in the private runtime and published a TLA+ model and randomized Go tests for one of them.",
+      "text": "I published a TLA+ model and randomized Go tests for one rule from the private runtime: lease exclusivity.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"

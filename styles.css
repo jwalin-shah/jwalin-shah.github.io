@@ -829,3 +829,8 @@ a:hover {
 .walk summary,.walk button {font:600 13px/1.5 var(--font-mono); color:var(--accent); cursor:pointer}
 .walk p {margin:1rem 0; line-height:1.5}
 .walk button {background:transparent; padding:.4rem .7rem; border:1px solid currentColor}
+
+.story-links {display:flex; gap:.7rem 1.2rem; flex-wrap:wrap; font:600 14px/1.6 var(--font-serif)}
+.story-links a {color:var(--ink); text-underline-offset:.25em}
+.story-links a:hover,.story-links a:focus-visible {color:var(--accent)}
+.story {scroll-margin-top:1rem}

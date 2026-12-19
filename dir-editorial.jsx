@@ -197,7 +197,7 @@ const EditorialDir = () => {
           </div>
         </section>
 
-        <section className="ed-section">
+        <section id="projects" className="ed-section">
           <div className="ed-section-rule">
             <span>PROJECT ARCHIVE</span>
             <span className="ed-section-no">02</span>
