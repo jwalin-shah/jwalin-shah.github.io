@@ -2,240 +2,643 @@
   // data.jsx
   window.PROFILE = {
     name: "Jwalin Shah",
+    resumeUrl: "https://raw.githubusercontent.com/jwalin-shah/jwalin-shah/main/Jwalin_Shah_Resume_General.pdf",
     handle: "jwalin-shah",
     email: "jwalinshah13@gmail.com",
     linkedin: "linkedin.com/in/jwalin-shah",
-    tagline: "Reliable agent systems, measured end to end",
-    oneliner: "The thesis is reliable agent systems, measured end to end. This page prints a measurement only when the linked commit states it.",
+    tagline: "AI Systems Engineer \xB7 Agent Infrastructure, Grounded Evaluation & Local Inference",
+    oneliner: "I evaluate live web search at Break the Web. I\u2019m also building LifeOps to track delegated work and ChatGPT plugins for research. My hackathon projects include a Gemma prototype that connects messages, photos and calendar events on my Mac.",
     location: "San Francisco Bay Area",
-    status: "open to roles & research collabs",
-    focus: [
-      "Grounded evaluation",
-      "Local inference",
-      "Independent verification",
-      "Admission records kept apart from the worker"
-    ]
+    status: "Open to roles & research collaborations",
+    focus: ["Grounded evaluation", "Local inference", "Independent verification", "Sandboxed agent infrastructure"]
   };
+  window.HEADLINE_METRICS = [
+    { value: "$1.71", label: "OfficeQA Arena", sub: "75% score across 246 Treasury questions", href: "#story-officeqa-arena" },
+    { value: "78.8%", label: "Lower estimated cost", sub: "LiveLM replay vs. Exa Lite alone \xB7 300 questions", href: "#story-livelm" },
+    { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "#story-openhuman" },
+    { value: "5", label: "HomeBase Dafny modules", sub: "How an agent decides whether to retry", href: "#story-homebase" }
+  ];
+  window.EXPERIENCE = [
+    { org: "Break the Web \u2014 LiveLM", role: "AI Systems & Research Engineer", period: "2026 \u2013 Present", summary: "I built evaluation tools for live web answers and a gateway that brings LiveLM search into ChatGPT." },
+    { org: "tinyhumansai \u2014 OpenHuman", role: "Open-Source Contributor (Rust & TypeScript)", period: "2026", summary: "My 83 merged PRs include memory namespaces and recall citations (#803), contact resolution and scoring (#1259), capability privacy metadata (#760), and segmented chat reconciliation (#1469)." },
+    { org: "Skild AI", role: "Data Operations Lead", period: "2025", summary: "Led multi-platform robotics data collection, quality triage, and evaluation operations across distributed hardware workflows." }
+  ];
+  window.CATEGORY_TABS = [
+    { id: "all", label: "All projects (24)" },
+    { id: "governance", label: "Agent Governance & Infra" },
+    { id: "evaluation", label: "Evaluation & Retrieval" },
+    { id: "mcp", label: "ChatGPT plugins & local apps" },
+    { id: "systems", label: "Robotics, hardware & local ML" }
+  ];
+  window.ARCHITECTURE_STAGES = [
+    { step: "01", title: "Sources & Indexing", desc: "Local-first ingestion, SQLite FTS5 indexing, schema normalization, and transcript parsing.", tags: "LinkTrail \xB7 Trajectory \xB7 Data Connect" },
+    { step: "02", title: "Owner Admission", desc: "Append-only loopback authority ledgers, Ed25519 signed leases, and single-use grants kept outside workers.", tags: "HomeBase \xB7 LifeOps" },
+    { step: "03", title: "Sandboxed Execution", desc: "macOS Seatbelt write restrictions, capability-free WASI CPython sandboxes, and scriptable PTY orchestration.", tags: "Bridge \xB7 Learning OS \xB7 MintMux" },
+    { step: "04", title: "Independent Verification", desc: "Bridge verifies a fresh Git tree. HomeBase checks the signed receipt against the approved grant.", tags: "Bridge \xB7 HomeBase \xB7 Axioms" },
+    { step: "05", title: "Receipts & Evals", desc: "Post-cutoff live web benchmarks, grounded numerical QA harnesses, and hybrid cost/accuracy routing.", tags: "LiveLM \xB7 OfficeQA Arena \xB7 WorldLoop" }
+  ];
   window.PROJECTS = [
     {
-      slug: "worldloop",
-      title: "WorldLoop",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/worldloop",
-      problem: "WorldLoop is a self-improving context, resource, and execution compiler built for CoreWeave Hacks: Agent Loops (September 12-13, 2026).",
-      works: "It learns what an intelligent workflow should know, which resources it should use, and\u2014crucially\u2014how to turn successful open-ended agent behavior into a smaller typed program with explicit transitions and bounded semantic decisions.",
+      slug: "livelm",
+      title: "LiveLM / Break The Web",
+      category: "evaluation",
+      isPrivate: true,
+      refSha: "b578a70",
+      kicker: "Evaluation & MCP",
+      problem: "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
+      works: "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
       outcomes: [
-        "The hackathon loop diagnoses failures and proposes better context/resource/workflow policies.",
-        "The public demo remains fully reproducible on sanitized fixtures."
+        "In a 300-question replay, Flash with Exa Lite fallback scored 98.7% at 78.8% lower estimated cost than Exa Lite alone.",
+        "Flash deferred 32 of 300 questions to Exa Lite. The combination got 296 right, compared with 282 for Exa Lite alone.",
+        "With Perplexity Pro as the fallback, the same replay scored 297/300 at an estimated $0.2794 for retrieval and reading."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
-      evidenceLabel: "README @ e2244b69d624894c25f80582ccf34a7b17de91f0",
-      stack: ["Python"],
-      repo: "jwalin-shah/worldloop"
+      evidenceHref: "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
+      evidenceLabel: "Dec 18, 2026 benchmark update",
+      stack: ["Python", "TypeScript", "MCP"],
+      repo: "jwalin-shah/livelm"
+    },
+    {
+      slug: "officeqa-arena",
+      title: "OfficeQA Arena",
+      category: "evaluation",
+      isPrivate: false,
+      kicker: "Grounded Eval \xB7 Public Case Study",
+      problem: "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
+      works: "I compared 12 versions of a Treasury question-answering agent across roughly 4,400 task evaluations. Searching the raw text with grep beat my 11 GB SQLite system.",
+      outcomes: [
+        "The grep-based v5 run scored 184.5 / 246 (75.0%) for $1.71.",
+        "In 15 of the 31 failed traces I reviewed (48%), the agent chose the wrong table, row or column."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      evidenceLabel: "Verified @ 2471ed0",
+      stack: ["Python", "Retrieval", "Eval Harness"],
+      repo: "jwalin-shah/officeqa-arena"
+    },
+    {
+      slug: "lifeops",
+      title: "LifeOps",
+      category: "governance",
+      isPrivate: true,
+      refSha: "0a46169",
+      kicker: "Agent Governance",
+      problem: "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
+      works: "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
+      outcomes: [
+        "1,457+ tests pass with -84% SQLite compaction and -97.5% dispatcher RSS."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
+      evidenceLabel: "Dec 2026 broker & compaction refresh",
+      stack: ["Python", "SQLite WAL", "Ed25519"],
+      repo: "jwalin-shah/lifeops"
+    },
+    {
+      slug: "bridge",
+      title: "Bridge",
+      category: "governance",
+      isPrivate: false,
+      kicker: "Verification & Sandboxing \xB7 Public Architecture",
+      problem: "A worker that grades its own run can report success without an independent check.",
+      works: "I separated the worker from the verifier. Bridge checks a fresh copy of the proposed Git tree before it can be delivered.",
+      outcomes: [
+        "I published a TLA+ model and randomized Go tests for one rule from the private runtime: lease exclusivity.",
+        "The tests reject a second grant for the same lease and flag missing or unknown owners."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      evidenceLabel: "Architecture @ 558dade",
+      stack: ["Go", "TLA+", "Seatbelt"],
+      repo: "jwalin-shah/bridge-architecture"
     },
     {
       slug: "homebase",
       title: "HomeBase",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/homebase",
+      category: "governance",
+      isPrivate: false,
+      kicker: "Authority Ledger \xB7 Public Architecture",
       problem: "Admission and receipts need a record the worker cannot mint for itself.",
-      works: "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
+      works: "HomeBase records an approved contract and its grant together, models recovery across five Dafny modules, and checks signed verification receipts against that record.",
       outcomes: [
-        "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment."
+        "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      evidenceLabel: "README @ 85d08f1b748b5ca94b5a2a064a737de605b4ae61",
-      stack: ["Go"],
+      evidenceHref: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      evidenceLabel: "Verified @ 9a25e65",
+      stack: ["Go", "Dafny", "Signed receipts"],
       repo: "jwalin-shah/homebase"
+    },
+    {
+      slug: "worldloop",
+      title: "WorldLoop",
+      category: "governance",
+      isPrivate: false,
+      kicker: "Execution Compiler \xB7 CoreWeave Hacks",
+      problem: "Open-ended agent loops are expensive to repeat without turning successful trajectories into typed, bounded programs.",
+      works: "Self-improving context, resource, and execution compiler that compiles successful agent behavior into smaller typed programs with explicit transitions and bounded semantic decisions.",
+      outcomes: [
+        "Built for CoreWeave Hacks: Agent Loops (September 12-13, 2026) to diagnose failures and propose improved context, resource, and workflow policies.",
+        "Public demo remains fully reproducible on sanitized fixtures."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      evidenceLabel: "Verified @ e2244b6",
+      stack: ["Python", "Workflow Compiler"],
+      repo: "jwalin-shah/worldloop"
+    },
+    {
+      slug: "linktrail",
+      title: "LinkTrail",
+      category: "mcp",
+      isPrivate: true,
+      refSha: "a4f8961",
+      kicker: "ChatGPT MCP \xB7 Built for ChatGPT Hackathon",
+      problem: "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
+      works: "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
+      outcomes: [
+        "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and structured research brief handoff."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
+      evidenceLabel: "Dec 2026 MCP reader & studio",
+      stack: ["Node 24", "TypeScript 5.9", "React 19", "SQLite FTS5"],
+      repo: "jwalin-shah/linktrail"
+    },
+    {
+      slug: "learning-os",
+      title: "Learning OS",
+      category: "mcp",
+      isPrivate: true,
+      refSha: "33b590c",
+      kicker: "WASI Sandbox & MCP",
+      problem: "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
+      works: "Python 3.13 practice runtime with a capability-free WASI Python sandbox (128MB / 8s / 1.5B fuel), SHA-256 execution receipts, and a locked FastMCP tutor across 17 drills.",
+      outcomes: [
+        "25/25 WASI sandbox tests pass across 17 drills with SHA-256 execution receipt verification."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/learning-os/commit/33b590c",
+      evidenceLabel: "Dec 2026 WASI tutor",
+      stack: ["Python 3.13", "WASI", "FastMCP"],
+      repo: "jwalin-shah/learning-os"
     },
     {
       slug: "inbox",
       title: "Inbox",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/inbox",
+      category: "mcp",
+      isPrivate: false,
+      kicker: "Local-First Workspace",
       problem: "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
-      works: "FastAPI backend handles all data access; TUI and agents are thin HTTP clients",
+      works: "FastAPI backend owns all data access while TUI and agents remain thin HTTP clients.",
       outcomes: [
-        "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies"
+        "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
+        "2,034 tests pass across the refreshed Dec 2026 stack."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
-      evidenceLabel: "README @ 6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3",
-      stack: ["Python"],
+      evidenceHref: "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      evidenceLabel: "Verified @ bc0f2b5",
+      stack: ["Python", "FastAPI", "MLX"],
       repo: "jwalin-shah/inbox"
     },
     {
       slug: "personal-assistant",
       title: "Personal Assistant",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/personal-assistant",
-      problem: "Most assistant demos optimize for chat quality. This project optimizes for execution quality:",
-      works: "Local-first assistant runtime for turning natural-language requests into reliable tool execution.",
+      category: "mcp",
+      isPrivate: false,
+      kicker: "Tool Execution",
+      problem: "Most assistant demos optimize for chat quality instead of deterministic tool execution.",
+      works: "Local-first assistant runtime turning natural-language requests into reliable tool execution with deterministic-first routing and LLM fallback.",
       outcomes: [
-        "Deterministic-first routing with LLM fallback",
-        "This repository does not implement multi-agent orchestration/handoff systems."
+        "Deterministic-first routing with scoped LLM fallback for reliable local execution."
       ],
       evidenceHref: "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
-      evidenceLabel: "README @ eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3",
-      stack: ["TypeScript"],
+      evidenceLabel: "Verified @ eeb7002",
+      stack: ["TypeScript", "Local Routing"],
       repo: "jwalin-shah/personal-assistant"
     },
     {
       slug: "voice-engine",
       title: "Voice Engine",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/voice-engine-swift",
-      problem: "Dictation that leaves the machine, or that quotes a benchmark the repository does not contain, is the wrong artifact to show.",
-      works: "The README describes one Swift menubar process, CoreML Moonshine, and no network at inference time. Rates that are not in that README are left out.",
+      category: "systems",
+      isPrivate: false,
+      kicker: "On-Device Inference",
+      problem: "Local dictation should never stream microphone audio off the machine.",
+      works: "Single Swift menubar process running CoreML Moonshine on Apple Silicon with zero network calls at inference time.",
       outcomes: [
-        "Voice Engine's public README describes a fully local Swift/CoreML dictation app with no network at inference time.",
-        "tests pass (`./bin/test` \u2014 62/62)."
+        "62/62 tests pass via `./bin/test` with fully local CoreML inference."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
-      evidenceLabel: "README @ 34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa",
-      stack: ["Swift", "CoreML"],
+      evidenceHref: "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
+      evidenceLabel: "Verified @ da56920",
+      stack: ["Swift", "CoreML", "ANE"],
       repo: "jwalin-shah/voice-engine-swift"
     },
     {
-      slug: "bridge",
-      title: "Bridge",
-      disposition: "flagship",
-      kicker: "flagship \xB7 jwalin-shah/bridge-architecture",
-      problem: "A worker that grades its own run can report success without an independent check.",
-      works: "The public repository documents spawn, a deny-default sandbox, fresh-checkout verification, and a runnable lease-exclusivity slice (TLA+ model and Go tests).",
+      slug: "openhuman",
+      title: "OpenHuman",
+      category: "systems",
+      isPrivate: false,
+      kicker: "Open-Source Rust / TS \xB7 Upstream PRs",
+      problem: "Production open-source agent harnesses require safe memory namespaces, explicit privacy metadata, and resilient chat reconciliation.",
+      works: "Upstream contributions to tinyhumansai/openhuman spanning Rust core RPCs, privacy controls, and reconciliation logic.",
       outcomes: [
-        "Bridge's public repository documents fresh-checkout verification and a runnable lease-exclusivity slice. The worker does not certify its own output.",
-        "The public README states a private catalog of 77 invariants, 52 checked or proved at last audit.",
-        "Implementation remains private."
+        "Merged PR #1259 adds contact resolution and scoring.",
+        "Merged PR #803 adds memory namespaces, recall citations, and a provider discovery RPC.",
+        "Merged PR #760 adds capability privacy metadata and a privacy panel backed by that metadata.",
+        "Merged PR #1469 preserves segmented assistant responses during reconciliation."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      evidenceLabel: "README @ 558dade7aa004a7aaf8390451a2138e9cd87b6ed",
-      stack: ["Go", "TLA+"],
-      repo: "jwalin-shah/bridge-architecture"
+      evidenceHref: "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
+      evidenceLabel: "PR #1259 @ b1b82f4",
+      evidenceLinks: [
+        { href: "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e", label: "PR #1259" },
+        { href: "https://github.com/tinyhumansai/openhuman/commit/5e660f2fe83b7c2cea70d1e298687ca3c9d43d12", label: "PR #803" },
+        { href: "https://github.com/tinyhumansai/openhuman/commit/bc9e223306441ad2e02ab476ec4e449057742bdf", label: "PR #760" },
+        { href: "https://github.com/tinyhumansai/openhuman/commit/87ea53c1a8ff928980aba06715e06e1e3c494a3a", label: "PR #1469" }
+      ],
+      stack: ["Rust", "TypeScript", "RPC"],
+      repo: "tinyhumansai/openhuman"
     },
     {
-      slug: "officeqa-arena",
-      title: "OfficeQA Arena",
-      disposition: "research_prototype",
-      kicker: "research_prototype \xB7 jwalin-shah/officeqa-arena",
-      problem: "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
-      works: "The public README records a shell-grep pipeline over the text corpus, a local eval script, and a trace classification that treats evidence selection as the bottleneck.",
+      slug: "m5tools",
+      title: "M5 Tools",
+      category: "systems",
+      isPrivate: false,
+      kicker: "Hardware Telemetry",
+      problem: "Apple Silicon thermal control and telemetry logging need minimal runtime overhead and compact binary formats.",
+      works: "C99 m5fand/m5logd daemons with a binary delta logger paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
       outcomes: [
-        "OfficeQA Arena is a public grounded numerical QA case study over U.S. Treasury Bulletins.",
-        "Best recorded score: 184.5 / 246 (75.0%) at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
-        "48% of failures came from wrong table, row, or column picks. 0% of correctly grounded Python answers had arithmetic errors."
+        "Low-overhead C99 and Go AppleSMC thermal and telemetry suite for Apple Silicon."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      evidenceLabel: "README @ 2471ed0ce97e03bfc2ed8ad9f8587faab79853cd",
-      stack: ["Python", "retrieval", "eval harness"],
-      repo: "jwalin-shah/officeqa-arena"
+      evidenceHref: "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
+      evidenceLabel: "Verified @ eead125",
+      stack: ["C99", "Go", "IOKit"],
+      repo: "jwalin-shah/m5tools"
+    },
+    {
+      slug: "mintmux",
+      title: "MintMux",
+      category: "governance",
+      isPrivate: true,
+      refSha: "42005c4",
+      kicker: "PTY Orchestration",
+      problem: "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
+      works: "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
+      outcomes: [
+        "Go 1.26 PTY multiplexer with gopher-lua extensibility."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/mintmux/commit/42005c4",
+      evidenceLabel: "Dec 2026 PTY multiplexer",
+      stack: ["Go 1.26", "Lua"],
+      repo: "jwalin-shah/mintmux"
     },
     {
       slug: "trajectory",
-      title: "Trajectory",
-      disposition: "supporting",
-      kicker: "supporting \xB7 jwalin-shah/trajectory",
-      problem: "Agent transcripts from different runtimes do not share one record format.",
-      works: "The README describes a TypeScript API that takes a transcript string and a source name and returns validated records plus diagnostics.",
+      title: "Trajectory \xB7 Antigravity adapter",
+      category: "evaluation",
+      isPrivate: false,
+      kicker: "Antigravity CLI adapter \xB7 Based on Letta\u2019s Trajectory",
+      problem: "The Antigravity CLI adapter read SQLite blobs and returned no events for a real conversation.",
+      works: "I adapted Letta\u2019s @letta-ai/trajectory to find the matching JSONL transcript and reconstruct messages, tool calls and results.",
       outcomes: [
-        "Trajectory's public README describes a TypeScript transcript normalizer published as @letta-ai/trajectory."
+        "The same conversation produced 39 events with no diagnostics after the fix."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
-      evidenceLabel: "README @ 18b860739033e322da1bccd738710026fe009344",
-      stack: ["TypeScript"],
+      evidenceHref: "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      evidenceLabel: "My adapter fix",
+      evidenceLinks: [
+        { href: "https://github.com/letta-ai/trajectory", label: "Letta upstream" },
+        { href: "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344", label: "My adapter fix" }
+      ],
+      stack: ["TypeScript", "Validation"],
       repo: "jwalin-shah/trajectory"
     },
     {
       slug: "axioms",
       title: "Axioms",
-      disposition: "supporting",
-      kicker: "supporting \xB7 jwalin-shah/axioms",
+      category: "governance",
+      isPrivate: false,
+      kicker: "Engineering Invariants",
+      problem: "Hard-won invariants from systems engineering and formal CS texts are rarely collected in a machine-usable catalog.",
+      works: "Curated repository of universal engineering invariants grounded in production systems and foundational textbooks.",
       outcomes: [
-        "Universal engineering invariants extracted from battle-tested production systems (TCP, PostgreSQL, Redis, Linux, TLS, etc.) and formal textbooks (CLRS, TAPL, PFPL, etc.)."
+        "Universal engineering invariants extracted from TCP, PostgreSQL, Redis, Linux, TLS, CLRS, TAPL, and PFPL."
       ],
       evidenceHref: "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
-      evidenceLabel: "README @ 347b483387a55d6cb578cad92cf867324a456cd0",
-      stack: ["Python"],
+      evidenceLabel: "Verified @ 347b483",
+      stack: ["Python", "Systems"],
       repo: "jwalin-shah/axioms"
-    },
-    {
-      slug: "m5tools",
-      title: "M5 Tools",
-      disposition: "supporting",
-      kicker: "supporting \xB7 jwalin-shah/m5tools",
-      outcomes: [
-        "One-line system description coming soon."
-      ],
-      evidenceHref: "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
-      evidenceLabel: "README @ 2cffb126c8584da48604bbd0c10e0fed79588ecc",
-      stack: ["C", "Go"],
-      repo: "jwalin-shah/m5tools"
     },
     {
       slug: "data-connect-framework",
       title: "Data Connect Framework",
-      disposition: "consolidate",
-      kicker: "consolidate \xB7 jwalin-shah/data-connect-framework",
+      category: "mcp",
+      isPrivate: false,
+      kicker: "Data Pipeline",
+      problem: "Personal datasets across heterogeneous providers need schema-driven ingestion and privacy-safe export lanes.",
+      works: "Public, privacy-safe framework for schema-driven ingestion, normalization, canonical entity modeling, and export lanes.",
       outcomes: [
-        "This repository contains the public, privacy-safe framework for the Personal Data Engine: schema-driven ingestion, normalization, canonical entity modeling, and export lanes across heterogeneous personal datasets."
+        "Reusable schema-driven ingestion and canonical entity modeling framework for heterogeneous personal datasets."
       ],
       evidenceHref: "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
-      evidenceLabel: "README @ bcbe13aa79825a1d9767efcb8a560e11ee04114f",
-      stack: ["Python"],
+      evidenceLabel: "Verified @ bcbe13a",
+      stack: ["Python", "Schemas"],
       repo: "jwalin-shah/data-connect-framework"
-    },
-    {
-      slug: "openhuman",
-      title: "OpenHuman",
-      disposition: "historical",
-      kicker: "historical \xB7 tinyhumansai/openhuman \xB7 archived fork",
-      problem: "Upstream pull requests are easy to confuse with the archived personal fork.",
-      works: "The live upstream repository is tinyhumansai/openhuman. The personal fork jwalin-shah/openhuman is archived. The merged changes below are specific pull requests, not a pull-request census.",
-      outcomes: [
-        "Merged upstream pull request #1259 adds contact resolution and scoring.",
-        "Merged upstream pull request #803 adds memory namespaces, recall citations, and provider_surfaces RPC.",
-        "Merged upstream pull request #760 adds capability privacy metadata and a PrivacyPanel backed by that metadata.",
-        "Merged upstream pull request #1469 preserves segmented assistant responses during reconciliation.",
-        "The personal fork jwalin-shah/openhuman is archived and is not current work."
-      ],
-      evidenceHref: "https://github.com/tinyhumansai/openhuman/pull/1259",
-      evidenceLabel: "PR #1259 @ b1b82f4202936ad745a433a48425f6830817a26e",
-      evidenceLinks: [
-        { href: "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e", label: "PR #1259 @ b1b82f4202936ad745a433a48425f6830817a26e" },
-        { href: "https://github.com/tinyhumansai/openhuman/commit/5e660f2fe83b7c2cea70d1e298687ca3c9d43d12", label: "PR #803 @ 5e660f2fe83b7c2cea70d1e298687ca3c9d43d12" },
-        { href: "https://github.com/tinyhumansai/openhuman/commit/bc9e223306441ad2e02ab476ec4e449057742bdf", label: "PR #760 @ bc9e223306441ad2e02ab476ec4e449057742bdf" },
-        { href: "https://github.com/tinyhumansai/openhuman/commit/87ea53c1a8ff928980aba06715e06e1e3c494a3a", label: "PR #1469 @ 87ea53c1a8ff928980aba06715e06e1e3c494a3a" },
-        { href: "https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227", label: "archived fork @ b537c1ad6790cf37bbf5d65e3de75cc429191227" }
-      ],
-      stack: ["Rust", "TypeScript"],
-      repo: "tinyhumansai/openhuman"
     }
   ];
   window.RELATIONSHIPS = [
-    "HomeBase's public README documents a Trajectory ingress route and Bridge verification-receipt routes. That is not a production integration claim.",
-    "OfficeQA Arena, Voice Engine, and the OpenHuman pull requests are separate public records. This page does not tie them together with a deploy claim."
+    "HomeBase documents a Trajectory ingress route and Bridge verification-receipt routes as a standalone target architecture.",
+    "LiveLM, OfficeQA Arena, Voice Engine, and OpenHuman PRs are independent systems rather than a single deployed monolith."
   ];
   window.DISTINCTIONS = [
-    "upstream_fork \xB7 jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work."
+    "jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is attributed to upstream."
   ];
   window.NOTES = {
-    privateWork: "One knowledge-measurement effort is private unpublished work.",
-    selection: "Dispositions were applied from g1-inventory/inventory.json sha256 b6e56f99d82cabaacc6eb2a417b64197a596a04b1917c29b2a9c8266b87618f6."
+    privateWork: "Private project metrics come from recorded benchmark runs and test suites; their underlying source repositories and datasets are not public.",
+    selection: "Upstream OpenHuman work points directly to merged PRs in tinyhumansai/openhuman; the personal fork jwalin-shah/openhuman is archived."
   };
   window.STATS = {
-    omitted: "Synthetic activity and an unevidenced repository census are omitted."
+    omitted: "Portfolio metrics reflect recorded benchmark runs, test suites, and merged commits."
   };
 
+  // current.jsx
+  var experiments = [
+    {
+      slug: "gemma-inbox",
+      title: "Gemma 4 Good",
+      category: "systems",
+      kicker: "Kaggle hackathon \xB7 Inbox prototype",
+      problem: "Which restaurant did a friend text me about, and am I free to go on Friday?",
+      works: "I built connectors for messages, photos and calendar events. The idea was to let Gemma match a restaurant mention with a menu photo and check the evening\u2019s schedule on my Mac.",
+      stack: ["Gemma 4", "Python", "MCP"],
+      isPrivate: true
+    },
+    {
+      slug: "gemmabot",
+      title: "GemmaBot",
+      category: "systems",
+      kicker: "Gemma 4 / Cerebras hackathon \xB7 Robot simulation",
+      problem: "Would a vision model move a robot arm the way a human operator would?",
+      works: "I connected Gemma 4 to a simulated Panda arm and built a replay viewer to compare proposed moves with recorded human demonstrations, frame by frame.",
+      stack: ["Gemma 4", "LeRobot", "robosuite"],
+      repo: "jwalin-shah/gemmabot"
+    },
+    {
+      slug: "trueconsent",
+      title: "TrueConsent",
+      category: "evaluation",
+      kicker: "HackerSquad YC Agent Hack Day \xB7 Prototype",
+      problem: "How can patients catch wrongful medical bill denials buried in opaque CPT and ICD-10 codes?",
+      works: "I built deterministic CMS code lookups and rule checks for duplicate billing, unbundling, and math errors before drafting an appeal.",
+      stack: ["TypeScript", "CMS Rules", "Deterministic Audit"],
+      repo: "Advittt/TrueConsent"
+    },
+    {
+      slug: "proof-of-action",
+      title: "Proof-of-Action",
+      category: "governance",
+      kicker: "Ship to Prod 2026 \xB7 Hackathon",
+      problem: "How can a personal agent act on private context while publishing a verifiable record that leaks nothing sensitive?",
+      works: "I separated private reasoning from a public audit log using Redis ACLs, Postgres row-level security, and typed boundary projections.",
+      stack: ["Python", "Redis ACL", "Postgres RLS"],
+      repo: "jwalin-shah/proof-of-action"
+    },
+    {
+      slug: "squat-coach",
+      title: "Squat Coach",
+      category: "systems",
+      kicker: "Standalone prototype \xB7 On-device coaching",
+      problem: "Which parts of coaching need a language model?",
+      works: "I split the job between pose tracking, rules that identify the phase of a squat and a local Gemma model for feedback. The design keeps video processing on the device.",
+      stack: ["MediaPipe", "Gemma", "MLX"],
+      repo: "jwalin-shah/squat-coach"
+    },
+    {
+      slug: "agihouse",
+      title: "AGI House",
+      category: "systems",
+      kicker: "Hackathon \xB7 Archived glasses prototype",
+      problem: "How can smart glasses surface a follow-up without acting on a misheard request?",
+      works: "I built a pipeline that detects speech locally, uses cloud transcription and sends proposed actions to the Even Realities G2 display for review.",
+      stack: ["Audio", "SSE"],
+      repo: "jwalin-shah/agihouse"
+    },
+    {
+      slug: "robo-replan",
+      title: "RoboReplan",
+      category: "evaluation",
+      kicker: "OpenEnv hackathon \xB7 Earlier prototype",
+      problem: "What should a robot do when an object ends up somewhere unexpected?",
+      works: "I built a tabletop environment where a planner gets the result of each action and can revise the next step as the scene changes.",
+      stack: ["OpenEnv", "Robotics"],
+      repo: "jwalin-shah/robo-replan"
+    }
+  ];
+  function CurrentWork() {
+    return /* @__PURE__ */ React.createElement("section", { className: "ed-section", id: "building" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "What I\u2019m working on now"), /* @__PURE__ */ React.createElement("div", { className: "building-grid" }, /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "LifeOps"), /* @__PURE__ */ React.createElement("p", null, "I\u2019m building a way to delegate a task and check the result later. Take a code change. I want to see exactly what I approved, which worker took it and whether the proposed commit passed a separate check."), /* @__PURE__ */ React.createElement("p", null, "I\u2019m connecting the approval record in ", /* @__PURE__ */ React.createElement("a", { href: "#story-homebase" }, "HomeBase"), " with the independent checks in ", /* @__PURE__ */ React.createElement("a", { href: "#story-bridge" }, "Bridge"), ". The tricky case is a timeout after work starts. Can the system recover without running the same task twice?")), /* @__PURE__ */ React.createElement("article", null, /* @__PURE__ */ React.createElement("h3", null, "ChatGPT apps and plugins"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-linktrail" }, "LinkTrail"), " (built for the ChatGPT Hackathon) lets me follow a paper\u2019s references and bring a selected passage into ChatGPT. In my demo, I compare how two robotics teams judge a successful run."), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("a", { href: "#project-learning-os" }, "Learning OS"), " turns a question into a coding drill and runs the answer in a sandbox. My ", /* @__PURE__ */ React.createElement("a", { href: "#project-livelm" }, "LiveLM plugin"), " lets me look up a news story, follow its timeline and ask what changed."))), /* @__PURE__ */ React.createElement("h3", { id: "experiments" }, "Gemma and hackathons"), /* @__PURE__ */ React.createElement("nav", { className: "experiment-list", "aria-label": "Explore prototypes" }, experiments.map((p) => /* @__PURE__ */ React.createElement("a", { key: p.slug, href: "#project-" + p.slug }, /* @__PURE__ */ React.createElement("strong", null, p.title), /* @__PURE__ */ React.createElement("span", null, p.problem), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))), /* @__PURE__ */ React.createElement("a", { href: "#project-worldloop" }, /* @__PURE__ */ React.createElement("strong", null, "WorldLoop"), /* @__PURE__ */ React.createElement("span", null, "At CoreWeave Hacks I turned successful agent runs into repeatable workflows."), /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2193"))));
+  }
+
+  // stories.jsx
+  var stories = [
+    {
+      slug: "officeqa-arena",
+      name: "OfficeQA Arena",
+      title: "The math was right. The table was wrong.",
+      body: "I tested 12 ways to answer financial questions from U.S. Treasury Bulletins. The version that searched 696 text files with grep outscored my 11 GB SQLite system. It earned 184.5 of 246 points for $1.71.",
+      lesson: "I reviewed 31 failed runs from that submission. In 15, the agent picked the wrong table, row or column. When it found the right numbers and used Python, I saw no arithmetic errors. That made table selection the first thing to fix.",
+      link: "Read the failure analysis",
+      href: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck",
+      visual: "OfficeQA v5 \xB7 31 failed traces reviewed"
+    },
+    {
+      slug: "livelm",
+      name: "LiveLM \xB7 Break the Web",
+      title: "When is a second search worth paying for?",
+      body: "At Break the Web, I evaluated a simple routing rule. Ask LiveLM Flash first. If it declines to answer, send the question to a search provider. I replayed saved results for 300 questions. Only 32 needed the second call.",
+      lesson: "With Exa Lite as the fallback, the replay answered 296 questions correctly, up from 282 with Exa Lite alone. The estimated cost includes retrieval and reading. This comparison measures a fixed question set, so the savings depend on how often Flash abstains.",
+      visual: "Estimated cost \xB7 300-question private replay"
+    },
+    {
+      slug: "openhuman",
+      name: "OpenHuman \xB7 Rust and TypeScript",
+      title: "Where did half the reply go?",
+      body: "A chat reply can arrive in pieces. In OpenHuman, the first piece could survive while later ones disappeared when the app reconciled the stream with the final response.",
+      lesson: "I fixed the reconciliation logic and added regression tests for out-of-order segments and stale delivery state. It\u2019s one of my 83 merged pull requests, alongside work on memory citations, contact matching and privacy controls.",
+      link: "Review the fix and tests",
+      href: "https://github.com/tinyhumansai/openhuman/pull/1469/files",
+      visual: "Selected merged pull requests"
+    },
+    {
+      slug: "homebase",
+      name: "HomeBase \xB7 Dafny",
+      title: "The request timed out. Did it work?",
+      body: "If an agent sends a request and loses the reply, a blind retry can repeat the action. I modeled how HomeBase should handle that uncertainty in Dafny.",
+      lesson: "The model checks what the provider can do. If it can look up the original result, HomeBase asks for that first. A retry requires verified support for both duplicate protection and safe retries. Otherwise, a person has to resolve the outcome.",
+      link: "Read the decision rules",
+      href: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny/EffectReducer.dfy",
+      visual: "Unknown outcome \xB7 model decisions"
+    },
+    {
+      slug: "bridge",
+      name: "Bridge",
+      title: "Who checks the agent\u2019s work?",
+      body: "A worker can pass tests in a directory full of changes that never make it into a commit. I designed Bridge so a separate verifier checks the proposed change in a fresh checkout before delivery.",
+      lesson: "I published one part you can test yourself. The TLA+ model and randomized Go tests check that a valid lease has one known owner. The full runtime and its invariant catalog remain private.",
+      link: "Run the lease checks",
+      visual: "Execution design \xB7 private runtime"
+    },
+    {
+      slug: "inbox",
+      name: "Inbox",
+      title: "One keyboard for eight inboxes.",
+      body: "A review request arrives on GitHub, the meeting lands in Calendar and the context sits in Gmail. I built a terminal app that brings those sources together with iMessage, Sheets, Notes, Reminders and Drive.",
+      lesson: "I separated the services that sync data from the models that process it. Whisper transcribes audio and Qwen suggests text on the Mac through MLX. Connected accounts still use their own network APIs.",
+      link: "Explore the terminal app",
+      visual: "Interactive example \xB7 fictional data"
+    }
+  ];
+  function InboxExample() {
+    const [active, select] = React.useState(0);
+    const rows = [
+      ["Gmail", "Release notes", "Mira asked for a summary of the keyboard shortcuts before Friday\u2019s demo."],
+      ["GitHub", "Review #42", "The patch adds a shortcut for opening the selected conversation."],
+      ["Calendar", "Friday \xB7 10 am", "Walk through keyboard navigation with the design team."]
+    ];
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, rows.map(([source, subject], i) => /* @__PURE__ */ React.createElement("button", { type: "button", key: source, "aria-pressed": active === i, onClick: () => select(i) }, source, " \xB7 ", subject)), /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, rows[active][2]));
+  }
+  function Exhibit({ slug }) {
+    if (slug === "inbox") return /* @__PURE__ */ React.createElement(InboxExample, null);
+    if (slug === "openhuman") return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("ul", null, [[1469, "Keep replies intact"], [803, "Cite recalled memories"], [1259, "Match contacts"], [760, "Show privacy settings"]].map(
+      ([id, label]) => /* @__PURE__ */ React.createElement("li", { key: id }, /* @__PURE__ */ React.createElement("a", { href: `https://github.com/tinyhumansai/openhuman/pull/${id}` }, "#", id, " \xB7 ", label, " \u2197"))
+    )), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged" }, "All merged contributions \u2197"));
+    if (slug === "homebase") return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, "Unverified capabilities \u2192 manual review"), /* @__PURE__ */ React.createElement("li", null, "Result lookup available \u2192 reconcile"), /* @__PURE__ */ React.createElement("li", null, "No lookup, safe repeat \u2192 retry"), /* @__PURE__ */ React.createElement("li", null, "Anything else \u2192 manual review")), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/jwalin-shah/homebase/tree/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny" }, "Explore all five modules \u2197"));
+    if (slug === "bridge") return /* @__PURE__ */ React.createElement("ol", null, ["Worker edits an isolated checkout", "Bridge snapshots the proposed Git tree", "Verifier reruns checks on a fresh copy", "Delivery requires a passing receipt for that tree"].map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, step)));
+    const office = slug === "officeqa-arena";
+    const bars = office ? [
+      ["Wrong table, row or column", 15],
+      ["Ambiguous interpretation", 7],
+      ["Wrong formula or method", 5],
+      ["Missing data", 3],
+      ["Formatting", 1]
+    ].map(([label, count]) => [label, 100 * count / 31, count]) : [["Exa Lite alone \xB7 94.0%", 100, "$2.1609"], ["Flash \u2192 Exa Lite \xB7 98.7%", 100 * 0.4575 / 2.1609, "$0.4575"]];
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, bars.map(([label, width, value]) => /* @__PURE__ */ React.createElement("div", { className: "measure", key: label }, label, " ", /* @__PURE__ */ React.createElement("strong", null, value), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", { style: { width: width + "%" } })))), /* @__PURE__ */ React.createElement("b", null, office ? "15 of 31 \xB7 48% from evidence selection" : "78.8% lower estimated cost"));
+  }
+  function Stories() {
+    return /* @__PURE__ */ React.createElement("section", { id: "work", className: "ed-section" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "Selected work"), /* @__PURE__ */ React.createElement("nav", { className: "story-links", "aria-label": "Jump to a case study" }, stories.map((s) => /* @__PURE__ */ React.createElement("a", { key: s.slug, href: "#story-" + s.slug }, s.name.split(" \xB7 ")[0])), /* @__PURE__ */ React.createElement("a", { href: "#projects" }, "All projects \u2193")), stories.map((s) => /* @__PURE__ */ React.createElement("article", { key: s.slug, id: "story-" + s.slug, className: "story" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, s.name), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("p", null, s.body), /* @__PURE__ */ React.createElement("p", null, s.lesson), s.link && /* @__PURE__ */ React.createElement("a", { href: s.href || window.PROJECTS.find((p) => p.slug === s.slug).evidenceHref }, s.link, " \u2197")), /* @__PURE__ */ React.createElement("figure", null, /* @__PURE__ */ React.createElement("figcaption", null, s.visual), /* @__PURE__ */ React.createElement(Exhibit, { slug: s.slug })))));
+  }
+  var walkthroughs = {
+    linktrail: [
+      "Read with LinkTrail",
+      "Import a robotics paper and select a passage about grasp success.",
+      "Bring the passage into ChatGPT and ask whether the test counted dropped objects.",
+      "Save the question against that version of the paper so you can revisit the evidence."
+    ],
+    "voice-engine": [
+      "Dictate into an editor",
+      "Press Right Shift with the shortcut configured. Say \u201CReview the lease tests.\u201D",
+      "Press Right Shift again. Moonshine transcribes the audio locally through Core ML.",
+      "The focused editor receives \u201CReview the lease tests.\u201D The app replaces the clipboard with the transcript and sends Command-V."
+    ],
+    m5tools: [
+      "Follow a sensor reading",
+      "AppleSMC reports a temperature and fan speed. Start with a recorded CPU temperature of 58 \xB0C and a fan speed of 1,800 RPM. Assume GPU temperature stays constant.",
+      "At 59 \xB0C the logger skips the temperature record. At 60 \xB0C the change reaches the 2 \xB0C threshold, so it records both die temperatures.",
+      "The Go monitor shows current readings alongside process activity. The fan controller runs separately."
+    ]
+  };
+  function Walkthrough({ slug }) {
+    const [step, setStep] = React.useState(1);
+    const steps = walkthroughs[slug];
+    if (!steps) return null;
+    return /* @__PURE__ */ React.createElement("details", { className: "walk" }, /* @__PURE__ */ React.createElement("summary", null, steps[0], " \xB7 step-by-step example"), /* @__PURE__ */ React.createElement("p", { "aria-live": "polite" }, step, " / 3 \xB7 ", steps[step]), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setStep(step === 3 ? 1 : step + 1) }, step === 3 ? "Start over" : "Next step \u2192"));
+  }
+
   // dir-editorial.jsx
-  var GROUP_ORDER = ["flagship", "research_prototype", "supporting", "consolidate", "historical"];
-  var CaseStudy = ({ project, i }) => /* @__PURE__ */ React.createElement("article", { className: "ed-case" }, /* @__PURE__ */ React.createElement("div", { className: "ed-feat-no" }, String(i + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("div", { className: "ed-feat-kicker" }, project.kicker), /* @__PURE__ */ React.createElement("h3", { className: "ed-feat-title" }, project.title), project.problem ? /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("span", { className: "ed-case-label" }, "Problem \xB7 "), project.problem) : null, project.works ? /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("span", { className: "ed-case-label" }, "What works \xB7 "), project.works) : null, /* @__PURE__ */ React.createElement("ul", { className: "ed-outcomes" }, project.outcomes.map((outcome) => /* @__PURE__ */ React.createElement("li", { key: outcome }, outcome))), /* @__PURE__ */ React.createElement("div", { className: "ed-case-foot" }, (project.evidenceLinks || [{ href: project.evidenceHref, label: project.evidenceLabel }]).map((link) => /* @__PURE__ */ React.createElement("a", { key: link.href, href: link.href, target: "_blank", rel: "noopener" }, link.label)), /* @__PURE__ */ React.createElement("a", { href: `https://github.com/${project.repo}`, target: "_blank", rel: "noopener" }, "github.com/", project.repo), /* @__PURE__ */ React.createElement("span", null, project.stack.join(" \xB7 "))));
+  var { useState, useEffect, useMemo } = React;
+  var CaseStudyCard = ({ project, index }) => {
+    const links = project.evidenceLinks || (project.evidenceHref ? [
+      { href: project.evidenceHref, label: project.evidenceLabel }
+    ] : []);
+    return /* @__PURE__ */ React.createElement("article", { className: "ed-case", id: "project-" + project.slug }, /* @__PURE__ */ React.createElement("div", { className: "ed-case-head" }, /* @__PURE__ */ React.createElement("span", { className: "ed-case-kicker" }, project.kicker), /* @__PURE__ */ React.createElement("span", { className: "ed-case-no" }, String(index + 1).padStart(2, "0"))), /* @__PURE__ */ React.createElement("div", { className: "ed-case-title-row" }, /* @__PURE__ */ React.createElement("h3", { className: "ed-case-title" }, project.title)), project.problem ? /* @__PURE__ */ React.createElement("p", { className: "ed-case-p" }, /* @__PURE__ */ React.createElement("span", { className: "ed-case-label" }, "Problem \xB7 "), project.problem) : null, project.works ? /* @__PURE__ */ React.createElement("p", { className: "ed-case-p" }, /* @__PURE__ */ React.createElement("span", { className: "ed-case-label" }, "System \xB7 "), project.works) : null, /* @__PURE__ */ React.createElement("ul", { className: "ed-outcomes" }, (project.outcomes || []).map((outcome) => /* @__PURE__ */ React.createElement("li", { key: outcome }, outcome))), /* @__PURE__ */ React.createElement(Walkthrough, { slug: project.slug }), /* @__PURE__ */ React.createElement("div", { className: "ed-case-foot" }, /* @__PURE__ */ React.createElement("div", { className: "ed-case-links" }, !project.isPrivate && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("a", { href: `https://github.com/${project.repo}`, target: "_blank", rel: "noopener noreferrer" }, "Repository \u2197"), links.map((link) => /* @__PURE__ */ React.createElement("a", { key: link.href, href: link.href, target: "_blank", rel: "noopener noreferrer" }, link.label, " \u2197")))), /* @__PURE__ */ React.createElement("div", { className: "ed-stack-list" }, project.stack.map((tech) => /* @__PURE__ */ React.createElement("span", { className: "ed-stack-pill", key: tech }, tech)))));
+  };
   var EditorialDir2 = () => {
-    const { focus, email, oneliner } = window.PROFILE;
-    const projects = window.PROJECTS;
-    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("span", { className: "ed-mast-vol" }, "PUBLISHED 2026-12-07"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-loc" }, "FILED FROM SF BAY")), /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, "Jwalin Shah"), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-rule" }), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-sub" }, "Public case studies, each tied to a repository commit.")), /* @__PURE__ */ React.createElement("section", { className: "ed-lede" }, /* @__PURE__ */ React.createElement("div", { className: "ed-lede-kicker" }, "SELECTED ENGINEERING \xB7 OPEN TO ROLES & COLLABS"), /* @__PURE__ */ React.createElement("h2", { className: "ed-lede-h" }, "Systems that ", /* @__PURE__ */ React.createElement("em", null, "constrain, observe,"), " and ", /* @__PURE__ */ React.createElement("em", null, "verify"), " probabilistic agents \u2014 where a public commit is the measurement."), /* @__PURE__ */ React.createElement("p", { className: "ed-lede-p" }, /* @__PURE__ */ React.createElement("span", { className: "ed-dropcap" }, "I"), oneliner, " Decorative activity charts and unevidenced repository totals are omitted. Private work is one line, with no contents."), /* @__PURE__ */ React.createElement("div", { className: "ed-lede-meta" }, /* @__PURE__ */ React.createElement("a", { href: `mailto:${email}` }, email), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener" }, "github.com/jwalin-shah"), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener" }, "linkedin/jwalin-shah"))), GROUP_ORDER.map((disposition, groupIndex) => {
-      const group = projects.filter((project) => project.disposition === disposition);
-      if (!group.length) return null;
-      return /* @__PURE__ */ React.createElement("section", { className: "ed-cases", key: disposition }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, disposition), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. ", String(groupIndex + 1).padStart(2, "0"))), group.map((project, i) => /* @__PURE__ */ React.createElement(CaseStudy, { key: project.slug, project, i })));
-    }), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "HOW THE PROJECTS RELATE"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. 06")), /* @__PURE__ */ React.createElement("ul", { className: "ed-outcomes" }, window.RELATIONSHIPS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)))), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "upstream_fork"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. 07")), /* @__PURE__ */ React.createElement("ul", { className: "ed-outcomes" }, window.DISTINCTIONS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)))), /* @__PURE__ */ React.createElement("section", { className: "ed-twoup" }, /* @__PURE__ */ React.createElement("div", { className: "ed-twoup-col" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "FOCUS"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. 08")), /* @__PURE__ */ React.createElement("ul", { className: "ed-focus-list" }, focus.map((item, i) => /* @__PURE__ */ React.createElement("li", { key: item }, /* @__PURE__ */ React.createElement("span", { className: "ed-focus-no" }, String(i + 1).padStart(2, "0")), item)))), /* @__PURE__ */ React.createElement("div", { className: "ed-twoup-col" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "OMITTED"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. 09")), /* @__PURE__ */ React.createElement("p", { className: "ed-omit" }, window.NOTES.privateWork), /* @__PURE__ */ React.createElement("p", { className: "ed-omit" }, window.NOTES.selection), /* @__PURE__ */ React.createElement("p", { className: "ed-omit" }, window.STATS.omitted))), /* @__PURE__ */ React.createElement("section", { className: "ed-cta" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "COLLABORATE"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. 10")), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-grid" }, /* @__PURE__ */ React.createElement("div", { className: "ed-cta-text" }, /* @__PURE__ */ React.createElement("h3", { className: "ed-cta-h" }, "What I\u2019m looking for"), /* @__PURE__ */ React.createElement("ul", { className: "ed-cta-list" }, /* @__PURE__ */ React.createElement("li", null, "Agent infrastructure, sandboxing, and verification roles."), /* @__PURE__ */ React.createElement("li", null, "Evaluation work for teams shipping tool-using models."), /* @__PURE__ */ React.createElement("li", null, "Local-first inference on Apple Silicon."))), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-cta-btn ed-cta-btn-primary", href: `mailto:${email}?subject=Hi%20Jwalin` }, "Email me"), /* @__PURE__ */ React.createElement("a", { className: "ed-cta-btn", href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener" }, "LinkedIn"), /* @__PURE__ */ React.createElement("a", { className: "ed-cta-btn", href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener" }, "GitHub"), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-meta" }, email)))), /* @__PURE__ */ React.createElement("footer", { className: "ed-colophon" }, /* @__PURE__ */ React.createElement("div", { className: "ed-colophon-row" }, /* @__PURE__ */ React.createElement("span", null, "SET IN PLAYFAIR + SOURCE SERIF"), /* @__PURE__ */ React.createElement("span", null, "\xA9 ", (/* @__PURE__ */ new Date()).getFullYear(), " JWALIN SHAH")))));
+    const { name, email, tagline, oneliner, location, focus } = window.PROFILE;
+    const projects = useMemo(() => [...window.PROJECTS, ...experiments], []);
+    const metrics = window.HEADLINE_METRICS || [];
+    const experience = window.EXPERIENCE || [];
+    const tabs = window.CATEGORY_TABS || [];
+    const archStages = window.ARCHITECTURE_STAGES || [];
+    const [activeCategory, setActiveCategory] = useState("all");
+    const [query, setQuery] = useState("");
+    const [theme, setTheme] = useState(() => {
+      try {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      } catch (e) {
+        return "light";
+      }
+    });
+    useEffect(() => {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      try {
+        localStorage.setItem("js_portfolio_theme", theme);
+      } catch (e) {
+      }
+    }, [theme]);
+    useEffect(() => {
+      const jump = () => {
+        const id = window.location.hash.slice(1);
+        if (!id.startsWith("project-")) return;
+        setQuery("");
+        setActiveCategory("all");
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      };
+      const repeatJump = (event) => {
+        const link = event.target.closest("a");
+        if (link && link.hash === window.location.hash) jump();
+      };
+      document.addEventListener("click", repeatJump);
+      window.addEventListener("hashchange", jump);
+      jump();
+      return () => {
+        document.removeEventListener("click", repeatJump);
+        window.removeEventListener("hashchange", jump);
+      };
+    }, []);
+    const toggleTheme = () => setTheme((prev) => prev === "dark" ? "light" : "dark");
+    const filteredProjects = useMemo(() => {
+      const q = query.trim().toLowerCase();
+      return projects.filter((project) => {
+        const catMatch = activeCategory === "all" || project.category === activeCategory || activeCategory === "mcp" && project.slug === "livelm";
+        if (!catMatch) return false;
+        if (!q) return true;
+        const haystack = [
+          project.title,
+          ["linktrail", "livelm", "learning-os"].includes(project.slug) ? "ChatGPT plugins MCP" : "",
+          ["worldloop", "agihouse", "robo-replan", "gemma-inbox", "gemmabot", "linktrail", "trueconsent", "proof-of-action"].includes(project.slug) ? "hackathon" : "",
+          project.kicker,
+          project.problem || "",
+          project.works || "",
+          ...project.outcomes || [],
+          ...project.stack || []
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }, [projects, activeCategory, query]);
+    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-left" }, /* @__PURE__ */ React.createElement("span", null, "PUBLISHED 2026-12-19"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-dot" }, "\xB7"), /* @__PURE__ */ React.createElement("span", null, location.toUpperCase())), /* @__PURE__ */ React.createElement("button", { type: "button", className: "ed-theme-btn", onClick: toggleTheme, "aria-label": "Toggle color theme" }, theme === "dark" ? "PAPER MODE" : "INK MODE")), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-brand" }, /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, name), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-subtitle" }, tagline)), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-double-rule" })), /* @__PURE__ */ React.createElement("section", { className: "ed-hero" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-hero-h" }, "I build AI tools and ", /* @__PURE__ */ React.createElement("em", null, "test where they fail.")), /* @__PURE__ */ React.createElement("p", { className: "ed-hero-p" }, oneliner), /* @__PURE__ */ React.createElement("div", { className: "ed-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: "#building" }, "Current work \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "#work" }, "Case studies \u2193"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "GitHub \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener noreferrer" }, "LinkedIn \u2197"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: `mailto:${email}` }, email))), /* @__PURE__ */ React.createElement("section", { className: "ed-proof-grid", "aria-label": "Selected accomplishments" }, metrics.map((m) => /* @__PURE__ */ React.createElement("a", { href: m.href, className: "ed-proof-card", key: m.label }, /* @__PURE__ */ React.createElement("div", { className: "ed-proof-val" }, m.value), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-label" }, m.label), /* @__PURE__ */ React.createElement("div", { className: "ed-proof-sub" }, m.sub)))), /* @__PURE__ */ React.createElement(CurrentWork, null), /* @__PURE__ */ React.createElement(Stories, null), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "EXPERIENCE & OPEN-SOURCE"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "01")), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-list" }, experience.map((item) => /* @__PURE__ */ React.createElement("article", { className: "ed-exp-card", key: item.org }, /* @__PURE__ */ React.createElement("div", { className: "ed-exp-top" }, /* @__PURE__ */ React.createElement("h3", { className: "ed-exp-org" }, item.org), /* @__PURE__ */ React.createElement("span", { className: "ed-exp-period" }, item.period)), /* @__PURE__ */ React.createElement("div", { className: "ed-exp-role" }, item.role), /* @__PURE__ */ React.createElement("p", { className: "ed-exp-summary" }, item.summary))))), /* @__PURE__ */ React.createElement("section", { id: "projects", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "PROJECT EXPLORER"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "02")), /* @__PURE__ */ React.createElement("div", { className: "ed-filter-bar" }, /* @__PURE__ */ React.createElement("div", { className: "ed-tabs", role: "tablist", "aria-label": "Filter projects by domain" }, tabs.map((tab) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: tab.id,
+        type: "button",
+        role: "tab",
+        "aria-selected": activeCategory === tab.id,
+        className: `ed-tab ${activeCategory === tab.id ? "is-active" : ""}`,
+        onClick: () => setActiveCategory(tab.id)
+      },
+      tab.label
+    ))), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "search",
+        className: "ed-search",
+        placeholder: "Search systems or stack...",
+        value: query,
+        onChange: (e) => setQuery(e.target.value),
+        "aria-label": "Search systems"
+      }
+    )), /* @__PURE__ */ React.createElement("div", { className: "ed-projects-grid" }, filteredProjects.length > 0 ? filteredProjects.map((project, idx) => /* @__PURE__ */ React.createElement(CaseStudyCard, { key: project.slug, project, index: idx })) : /* @__PURE__ */ React.createElement("div", { className: "ed-empty" }, "No systems match \u201C", query, "\u201D. Clear the filter to view all ", projects.length, " systems."))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SYSTEM ARCHITECTURE & BOUNDARIES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "03")), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-grid" }, archStages.map((stage) => /* @__PURE__ */ React.createElement("div", { className: "ed-arch-card", key: stage.step }, /* @__PURE__ */ React.createElement("div", { className: "ed-arch-step" }, "STAGE ", stage.step), /* @__PURE__ */ React.createElement("h3", { className: "ed-arch-title" }, stage.title), /* @__PURE__ */ React.createElement("p", { className: "ed-arch-desc" }, stage.desc), /* @__PURE__ */ React.createElement("div", { className: "ed-arch-tags" }, stage.tags))))), /* @__PURE__ */ React.createElement("section", { className: "ed-section ed-twoup" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "SCOPE & ATTRIBUTION NOTES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "04")), /* @__PURE__ */ React.createElement("div", { className: "ed-notes-box" }, /* @__PURE__ */ React.createElement("ul", { className: "ed-notes-list" }, window.RELATIONSHIPS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), window.DISTINCTIONS.map((line) => /* @__PURE__ */ React.createElement("li", { key: line }, line)), /* @__PURE__ */ React.createElement("li", null, window.NOTES.privateWork), /* @__PURE__ */ React.createElement("li", null, window.NOTES.selection)))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "CORE FOCUS"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "05")), /* @__PURE__ */ React.createElement("div", { className: "ed-focus-grid" }, focus.map((item, i) => /* @__PURE__ */ React.createElement("div", { className: "ed-focus-item", key: item }, /* @__PURE__ */ React.createElement("span", { className: "ed-focus-no" }, String(i + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("span", null, item)))))), /* @__PURE__ */ React.createElement("section", { className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-cta-box" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", { className: "ed-cta-h" }, "Open to engineering roles & research collaborations"), /* @__PURE__ */ React.createElement("p", { className: "ed-cta-p" }, "Especially interested in agent infrastructure, sandboxing and verification, grounded evaluation harnesses, and local-first Apple Silicon inference.")), /* @__PURE__ */ React.createElement("div", { className: "ed-cta-actions" }, /* @__PURE__ */ React.createElement("a", { className: "ed-btn ed-btn-primary", href: `mailto:${email}?subject=Hi%20Jwalin` }, "Email me"), /* @__PURE__ */ React.createElement("a", { className: "ed-btn", href: window.PROFILE.resumeUrl, download: "Jwalin_Shah_Resume_General.pdf" }, "Download r\xE9sum\xE9 (PDF)")))), /* @__PURE__ */ React.createElement("footer", { className: "ed-colophon" }, /* @__PURE__ */ React.createElement("span", null, window.STATS.omitted), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("a", { href: "https://jwalin-shah.github.io" }, "jwalin-shah.github.io"), " \xB7 \xA9 ", (/* @__PURE__ */ new Date()).getFullYear(), " JWALIN SHAH"))));
   };
   window.EditorialDir = EditorialDir2;
 

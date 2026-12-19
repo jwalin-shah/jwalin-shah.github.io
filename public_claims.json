@@ -5,6 +5,7 @@
     "handle": "jwalin-shah"
   },
   "required_links": [
+    "https://raw.githubusercontent.com/jwalin-shah/jwalin-shah/main/Jwalin_Shah_Resume_General.pdf",
     "https://jwalin-shah.github.io",
     "https://github.com/jwalin-shah",
     "https://linkedin.com/in/jwalin-shah",
@@ -24,7 +25,7 @@
     "data-connect-framework",
     "openhuman"
   ],
-  "update_marker": "PUBLISHED 2026-12-07",
+  "update_marker": "PUBLISHED 2026-12-19",
   "positioning": {
     "title": "Reliable agent systems, measured end to end",
     "pillars": [
@@ -43,111 +44,45 @@
   ],
   "claims": [
     {
-      "text": "flagship \u00b7 jwalin-shah/worldloop",
+      "text": "Evaluation & MCP",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/homebase",
+      "text": "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/inbox",
+      "text": "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/personal-assistant",
+      "text": "In a 300-question replay, Flash with Exa Lite fallback scored 98.7% at 78.8% lower estimated cost than Exa Lite alone.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/voice-engine-swift",
+      "text": "Flash deferred 32 of 300 questions to Exa Lite. The combination got 296 right, compared with 282 for Exa Lite alone.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/bridge-architecture",
+      "text": "With Perplexity Pro as the fallback, the same replay scored 297/300 at an estimated $0.2794 for retrieval and reading.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "public_case_study"
+      "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
+      "class": "active_project"
     },
     {
-      "text": "research_prototype \u00b7 jwalin-shah/officeqa-arena",
+      "text": "Grounded Eval · Public Case Study",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "supporting \u00b7 jwalin-shah/trajectory",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "supporting \u00b7 jwalin-shah/axioms",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "supporting \u00b7 jwalin-shah/m5tools",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "consolidate \u00b7 jwalin-shah/data-connect-framework",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "historical \u00b7 tinyhumansai/openhuman \u00b7 archived fork",
-      "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
-      "class": "upstream_contribution"
-    },
-    {
-      "text": "WorldLoop is a self-improving context, resource, and execution compiler built for CoreWeave Hacks: Agent Loops (September 12-13, 2026).",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "Admission and receipts need a record the worker cannot mint for itself.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "Most assistant demos optimize for chat quality. This project optimizes for execution quality:",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "Dictation that leaves the machine, or that quotes a benchmark the repository does not contain, is the wrong artifact to show.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "A worker that grades its own run can report success without an independent check.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"
     },
     {
@@ -157,223 +92,433 @@
       "class": "public_case_study"
     },
     {
-      "text": "Agent transcripts from different runtimes do not share one record format.",
+      "text": "I compared 12 versions of a Treasury question-answering agent across roughly 4,400 task evaluations. Searching the raw text with grep beat my 11 GB SQLite system.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "The grep-based v5 run scored 184.5 / 246 (75.0%) for $1.71.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "In 15 of the 31 failed traces I reviewed (48%), the agent chose the wrong table, row or column.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Agent Governance",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
       "class": "active_project"
     },
     {
-      "text": "Upstream pull requests are easy to confuse with the archived personal fork.",
-      "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
-      "class": "upstream_contribution"
+      "text": "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
+      "class": "active_project"
     },
     {
-      "text": "It learns what an intelligent workflow should know, which resources it should use, and\u2014crucially\u2014how to turn successful open-ended agent behavior into a smaller typed program with explicit transitions and bounded semantic decisions.",
+      "text": "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
+      "class": "active_project"
+    },
+    {
+      "text": "1,457+ tests pass with -84% SQLite compaction and -97.5% dispatcher RSS.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops-service#dec-2026-refresh-0a46169",
+      "class": "active_project"
+    },
+    {
+      "text": "Verification & Sandboxing · Public Architecture",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "A worker that grades its own run can report success without an independent check.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "I separated the worker from the verifier. Bridge checks a fresh copy of the proposed Git tree before it can be delivered.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "I published a TLA+ model and randomized Go tests for one rule from the private runtime: lease exclusivity.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "The tests reject a second grant for the same lease and flag missing or unknown owners.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
+    },
+    {
+      "text": "Authority Ledger · Public Architecture",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Admission and receipts need a record the worker cannot mint for itself.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "HomeBase records an approved contract and its grant together, models recovery across five Dafny modules, and checks signed verification receipts against that record.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Bridge can check the scope and expiry of a grant without gaining permission to issue or extend it.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Execution Compiler · CoreWeave Hacks",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "FastAPI backend handles all data access; TUI and agents are thin HTTP clients",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "Local-first assistant runtime for turning natural-language requests into reliable tool execution.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "The README describes one Swift menubar process, CoreML Moonshine, and no network at inference time. Rates that are not in that README are left out.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "The public repository documents spawn, a deny-default sandbox, fresh-checkout verification, and a runnable lease-exclusivity slice (TLA+ model and Go tests).",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "The public README records a shell-grep pipeline over the text corpus, a local eval script, and a trace classification that treats evidence selection as the bottleneck.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "The README describes a TypeScript API that takes a transcript string and a source name and returns validated records plus diagnostics.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
-      "class": "active_project"
-    },
-    {
-      "text": "The live upstream repository is tinyhumansai/openhuman. The personal fork jwalin-shah/openhuman is archived. The merged changes below are specific pull requests, not a pull-request census.",
-      "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
-      "class": "upstream_contribution"
-    },
-    {
-      "text": "The hackathon loop diagnoses failures and proposes better context/resource/workflow policies.",
+      "text": "Open-ended agent loops are expensive to repeat without turning successful trajectories into typed, bounded programs.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "The public demo remains fully reproducible on sanitized fixtures.",
+      "text": "Self-improving context, resource, and execution compiler that compiles successful agent behavior into smaller typed programs with explicit transitions and bounded semantic decisions.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment.",
+      "text": "Built for CoreWeave Hacks: Agent Loops (September 12-13, 2026) to diagnose failures and propose improved context, resource, and workflow policies.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies",
+      "text": "Public demo remains fully reproducible on sanitized fixtures.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "Deterministic-first routing with LLM fallback",
+      "text": "ChatGPT MCP · Built for ChatGPT Hackathon",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
+      "class": "active_project"
+    },
+    {
+      "text": "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
+      "class": "active_project"
+    },
+    {
+      "text": "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
+      "class": "active_project"
+    },
+    {
+      "text": "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and structured research brief handoff.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
+      "class": "active_project"
+    },
+    {
+      "text": "WASI Sandbox & MCP",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
+      "class": "active_project"
+    },
+    {
+      "text": "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
+      "class": "active_project"
+    },
+    {
+      "text": "Python 3.13 practice runtime with a capability-free WASI Python sandbox (128MB / 8s / 1.5B fuel), SHA-256 execution receipts, and a locked FastMCP tutor across 17 drills.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
+      "class": "active_project"
+    },
+    {
+      "text": "25/25 WASI sandbox tests pass across 17 drills with SHA-256 execution receipt verification.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os/commit/33b590c",
+      "class": "active_project"
+    },
+    {
+      "text": "Local-First Workspace",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "FastAPI backend owns all data access while TUI and agents remain thin HTTP clients.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Qwen and Whisper run locally through MLX for autocomplete and transcription. Connected accounts still sync over the network.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "2,034 tests pass across the refreshed Dec 2026 stack.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/bc0f2b5afa2bd2634c521ec5e8013753205bac86/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Tool Execution",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "This repository does not implement multi-agent orchestration/handoff systems.",
+      "text": "Most assistant demos optimize for chat quality instead of deterministic tool execution.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "Voice Engine's public README describes a fully local Swift/CoreML dictation app with no network at inference time.",
+      "text": "Local-first assistant runtime turning natural-language requests into reliable tool execution with deterministic-first routing and LLM fallback.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "tests pass (`./bin/test` \u2014 62/62).",
+      "text": "Deterministic-first routing with scoped LLM fallback for reliable local execution.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
+      "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "Bridge's public repository documents fresh-checkout verification and a runnable lease-exclusivity slice. The worker does not certify its own output.",
+      "text": "On-Device Inference",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "The public README states a private catalog of 77 invariants, 52 checked or proved at last audit.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "Implementation remains private.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
-      "class": "private_implementation"
-    },
-    {
-      "text": "OfficeQA Arena is a public grounded numerical QA case study over U.S. Treasury Bulletins.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "Best recorded score: 184.5 / 246 (75.0%) at $1.71 across 12 architectural rounds and ~4,400 task evaluations.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "48% of failures came from wrong table, row, or column picks. 0% of correctly grounded Python answers had arithmetic errors.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
-      "class": "public_case_study"
-    },
-    {
-      "text": "Trajectory's public README describes a TypeScript transcript normalizer published as @letta-ai/trajectory.",
-      "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
-      "text": "Universal engineering invariants extracted from battle-tested production systems (TCP, PostgreSQL, Redis, Linux, TLS, etc.) and formal textbooks (CLRS, TAPL, PFPL, etc.).",
+      "text": "Local dictation should never stream microphone audio off the machine.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
-      "text": "One-line system description coming soon.",
+      "text": "Single Swift menubar process running CoreML Moonshine on Apple Silicon with zero network calls at inference time.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
-      "text": "This repository contains the public, privacy-safe framework for the Personal Data Engine: schema-driven ingestion, normalization, canonical entity modeling, and export lanes across heterogeneous personal datasets.",
+      "text": "62/62 tests pass via `./bin/test` with fully local CoreML inference.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/da56920133e322f687b3b7d5527148edeb79061e/README.md",
       "class": "active_project"
     },
     {
-      "text": "Merged upstream pull request #1259 adds contact resolution and scoring.",
+      "text": "Open-Source Rust / TS · Upstream PRs",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
     },
     {
-      "text": "Merged upstream pull request #803 adds memory namespaces, recall citations, and provider_surfaces RPC.",
+      "text": "Production open-source agent harnesses require safe memory namespaces, explicit privacy metadata, and resilient chat reconciliation.",
       "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/5e660f2fe83b7c2cea70d1e298687ca3c9d43d12",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
     },
     {
-      "text": "Merged upstream pull request #760 adds capability privacy metadata and a PrivacyPanel backed by that metadata.",
+      "text": "Upstream contributions to tinyhumansai/openhuman spanning Rust core RPCs, privacy controls, and reconciliation logic.",
       "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/bc9e223306441ad2e02ab476ec4e449057742bdf",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
     },
     {
-      "text": "Merged upstream pull request #1469 preserves segmented assistant responses during reconciliation.",
+      "text": "Merged PR #1259 adds contact resolution and scoring.",
       "status": "historical",
-      "evidence": "https://github.com/tinyhumansai/openhuman/commit/87ea53c1a8ff928980aba06715e06e1e3c494a3a",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
       "class": "upstream_contribution"
     },
     {
-      "text": "The personal fork jwalin-shah/openhuman is archived and is not current work.",
+      "text": "Merged PR #803 adds memory namespaces, recall citations, and a provider discovery RPC.",
       "status": "historical",
-      "evidence": "https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
-      "class": "historical_work"
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
+      "class": "upstream_contribution"
     },
     {
-      "text": "HomeBase's public README documents a Trajectory ingress route and Bridge verification-receipt routes. That is not a production integration claim.",
+      "text": "Merged PR #760 adds capability privacy metadata and a privacy panel backed by that metadata.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Merged PR #1469 preserves segmented assistant responses during reconciliation.",
+      "status": "historical",
+      "evidence": "https://github.com/tinyhumansai/openhuman/commit/b1b82f4202936ad745a433a48425f6830817a26e",
+      "class": "upstream_contribution"
+    },
+    {
+      "text": "Hardware Telemetry",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
       "class": "active_project"
     },
     {
-      "text": "OfficeQA Arena, Voice Engine, and the OpenHuman pull requests are separate public records. This page does not tie them together with a deploy claim.",
+      "text": "Apple Silicon thermal control and telemetry logging need minimal runtime overhead and compact binary formats.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "C99 m5fand/m5logd daemons with a binary delta logger paired with a Go m5mon CLI reading IOKit AppleSMC sensors.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Low-overhead C99 and Go AppleSMC thermal and telemetry suite for Apple Silicon.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/m5tools/blob/eead125526e29875967a5f7f60f827fea583837c/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "PTY Orchestration",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux/commit/42005c4",
+      "class": "active_project"
+    },
+    {
+      "text": "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux/commit/42005c4",
+      "class": "active_project"
+    },
+    {
+      "text": "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux/commit/42005c4",
+      "class": "active_project"
+    },
+    {
+      "text": "Go 1.26 PTY multiplexer with gopher-lua extensibility.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux/commit/42005c4",
+      "class": "active_project"
+    },
+    {
+      "text": "Antigravity CLI adapter · Based on Letta’s Trajectory",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      "class": "active_project"
+    },
+    {
+      "text": "The Antigravity CLI adapter read SQLite blobs and returned no events for a real conversation.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      "class": "active_project"
+    },
+    {
+      "text": "I adapted Letta’s @letta-ai/trajectory to find the matching JSONL transcript and reconstruct messages, tool calls and results.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      "class": "active_project"
+    },
+    {
+      "text": "The same conversation produced 39 events with no diagnostics after the fix.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/trajectory/commit/18b860739033e322da1bccd738710026fe009344",
+      "class": "active_project"
+    },
+    {
+      "text": "Engineering Invariants",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Hard-won invariants from systems engineering and formal CS texts are rarely collected in a machine-usable catalog.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Curated repository of universal engineering invariants grounded in production systems and foundational textbooks.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Universal engineering invariants extracted from TCP, PostgreSQL, Redis, Linux, TLS, CLRS, TAPL, and PFPL.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Data Pipeline",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Personal datasets across heterogeneous providers need schema-driven ingestion and privacy-safe export lanes.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Public, privacy-safe framework for schema-driven ingestion, normalization, canonical entity modeling, and export lanes.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Reusable schema-driven ingestion and canonical entity modeling framework for heterogeneous personal datasets.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "HomeBase documents a Trajectory ingress route and Bridge verification-receipt routes as a standalone target architecture.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "LiveLM, OfficeQA Arena, Voice Engine, and OpenHuman PRs are independent systems rather than a single deployed monolith.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "upstream_fork \u00b7 jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
+      "text": "jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is attributed to upstream.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/firstmate/commit/ebe026376628fae2fce00bdd8f0122527b8e2e30 parent https://github.com/kunchenguid/firstmate",
       "class": "historical_work"
@@ -427,7 +572,7 @@
       "class": "active_project"
     },
     {
-      "text": "14\u00d7 lower RTF",
+      "text": "14× lower RTF",
       "status": "unverified",
       "evidence": "no public evidence",
       "class": "active_project"
@@ -493,7 +638,7 @@
       "class": "private_implementation"
     },
     {
-      "text": "71\u00d73 + 512 probes",
+      "text": "71×3 + 512 probes",
       "status": "withheld",
       "evidence": "no public evidence",
       "class": "private_implementation"
