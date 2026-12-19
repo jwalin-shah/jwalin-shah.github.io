@@ -7,7 +7,7 @@
     email: "jwalinshah13@gmail.com",
     linkedin: "linkedin.com/in/jwalin-shah",
     tagline: "AI Systems Engineer \xB7 Agent Infrastructure, Grounded Evaluation & Local Inference",
-    oneliner: "I evaluate live web search at Break the Web. Outside work, I\u2019m building LifeOps, making ChatGPT tools for research and testing what Gemma can do on a Mac and in robot simulations.",
+    oneliner: "I evaluate live web search at Break the Web. I\u2019m also building LifeOps to track delegated work and ChatGPT plugins for research. My hackathon projects include a Gemma prototype that connects messages, photos and calendar events on my Mac.",
     location: "San Francisco Bay Area",
     status: "Open to roles & research collaborations",
     focus: ["Grounded evaluation", "Local inference", "Independent verification", "Sandboxed agent infrastructure"]
