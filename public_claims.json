@@ -24,7 +24,7 @@
     "data-connect-framework",
     "openhuman"
   ],
-  "update_marker": "PUBLISHED 2026-12-07",
+  "update_marker": "PUBLISHED 2026-12-19",
   "positioning": {
     "title": "Reliable agent systems, measured end to end",
     "pillars": [
@@ -43,73 +43,73 @@
   ],
   "claims": [
     {
-      "text": "flagship \u00b7 jwalin-shah/worldloop",
+      "text": "flagship · jwalin-shah/worldloop",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/homebase",
+      "text": "flagship · jwalin-shah/homebase",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/inbox",
+      "text": "flagship · jwalin-shah/inbox",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/personal-assistant",
+      "text": "flagship · jwalin-shah/personal-assistant",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/personal-assistant/blob/eeb7002e8d5a26fa6bde0ef3ce8a974c36c921a3/README.md",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/voice-engine-swift",
+      "text": "flagship · jwalin-shah/voice-engine-swift",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
       "class": "active_project"
     },
     {
-      "text": "flagship \u00b7 jwalin-shah/bridge-architecture",
+      "text": "flagship · jwalin-shah/bridge-architecture",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "research_prototype \u00b7 jwalin-shah/officeqa-arena",
+      "text": "research_prototype · jwalin-shah/officeqa-arena",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "supporting \u00b7 jwalin-shah/trajectory",
+      "text": "supporting · jwalin-shah/trajectory",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/trajectory/blob/18b860739033e322da1bccd738710026fe009344/README.md",
       "class": "active_project"
     },
     {
-      "text": "supporting \u00b7 jwalin-shah/axioms",
+      "text": "supporting · jwalin-shah/axioms",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/axioms/blob/347b483387a55d6cb578cad92cf867324a456cd0/README.md",
       "class": "active_project"
     },
     {
-      "text": "supporting \u00b7 jwalin-shah/m5tools",
+      "text": "supporting · jwalin-shah/m5tools",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/m5tools/blob/2cffb126c8584da48604bbd0c10e0fed79588ecc/README.md",
       "class": "active_project"
     },
     {
-      "text": "consolidate \u00b7 jwalin-shah/data-connect-framework",
+      "text": "consolidate · jwalin-shah/data-connect-framework",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/data-connect-framework/blob/bcbe13aa79825a1d9767efcb8a560e11ee04114f/README.md",
       "class": "active_project"
     },
     {
-      "text": "historical \u00b7 tinyhumansai/openhuman \u00b7 archived fork",
+      "text": "historical · tinyhumansai/openhuman · archived fork",
       "status": "historical",
       "evidence": "https://github.com/tinyhumansai/openhuman/commit/b566c8270ba066034fe8d089bc3eca7b441edbec https://github.com/jwalin-shah/openhuman/commit/b537c1ad6790cf37bbf5d65e3de75cc429191227",
       "class": "upstream_contribution"
@@ -169,7 +169,7 @@
       "class": "upstream_contribution"
     },
     {
-      "text": "It learns what an intelligent workflow should know, which resources it should use, and\u2014crucially\u2014how to turn successful open-ended agent behavior into a smaller typed program with explicit transitions and bounded semantic decisions.",
+      "text": "It learns what an intelligent workflow should know, which resources it should use, and—crucially—how to turn successful open-ended agent behavior into a smaller typed program with explicit transitions and bounded semantic decisions.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/worldloop/blob/e2244b69d624894c25f80582ccf34a7b17de91f0/README.md",
       "class": "active_project"
@@ -241,7 +241,7 @@
       "class": "active_project"
     },
     {
-      "text": "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies",
+      "text": "Local-first ML — Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
       "class": "active_project"
@@ -265,7 +265,7 @@
       "class": "active_project"
     },
     {
-      "text": "tests pass (`./bin/test` \u2014 62/62).",
+      "text": "tests pass (`./bin/test` — 62/62).",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/voice-engine-swift/blob/34dd2a8f2915dce24b7ec801bd80e9c0f0859ffa/README.md",
       "class": "active_project"
@@ -373,7 +373,7 @@
       "class": "public_case_study"
     },
     {
-      "text": "upstream_fork \u00b7 jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
+      "text": "upstream_fork · jwalin-shah/firstmate is a fork of kunchenguid/firstmate and is not original work.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/firstmate/commit/ebe026376628fae2fce00bdd8f0122527b8e2e30 parent https://github.com/kunchenguid/firstmate",
       "class": "historical_work"
@@ -427,7 +427,7 @@
       "class": "active_project"
     },
     {
-      "text": "14\u00d7 lower RTF",
+      "text": "14× lower RTF",
       "status": "unverified",
       "evidence": "no public evidence",
       "class": "active_project"
@@ -493,7 +493,7 @@
       "class": "private_implementation"
     },
     {
-      "text": "71\u00d73 + 512 probes",
+      "text": "71×3 + 512 probes",
       "status": "withheld",
       "evidence": "no public evidence",
       "class": "private_implementation"
@@ -509,6 +509,156 @@
       "status": "withheld",
       "evidence": "no public evidence",
       "class": "private_implementation"
+    },
+    {
+      "text": "flagship · jwalin-shah/livelm",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "3-Pillar Competitive Benchmark (600-Q Pillar 1, 50-Q live prospective hybrid router, 100-dossier Knowledge Density), Streamable HTTP ChatGPT MCP Gateway, and clean-room BTW Knowledge Measurement Lab.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "Updated Dec 18, 2026: 50-Q live prospective hybrid router achieved 98.7%–99.0% accuracy at 45%–79% lower cost; 100-dossier Knowledge Density reached 2,191–2,295 verified facts/$1.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "1,099 retrieval tests pass across the LiveLM retrieval stack.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/livelm#dec-2026-refresh-0000001",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship · jwalin-shah/linktrail",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail#dec-2026-refresh-0000002",
+      "class": "active_project"
+    },
+    {
+      "text": "ChatGPT MCP research readers need SSRF-safe fetching, local full-text search, and structured interview rubric handoff.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail#dec-2026-refresh-0000002",
+      "class": "active_project"
+    },
+    {
+      "text": "Node 24 / TypeScript 5.9 MCP server with a bundled React 19 single-file MCP UI, SQLite FTS5 indexing, pinned-public-DNS SSRF guard, and interview_session.v1 rubric handoff.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail#dec-2026-refresh-0000002",
+      "class": "active_project"
+    },
+    {
+      "text": "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and interview_session.v1 rubric handoff.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/linktrail#dec-2026-refresh-0000002",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship · jwalin-shah/learning-os",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os#dec-2026-refresh-0000003",
+      "class": "active_project"
+    },
+    {
+      "text": "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os#dec-2026-refresh-0000003",
+      "class": "active_project"
+    },
+    {
+      "text": "Python 3.13 practice runtime with a capability-free wasi_python WASI CPython sandbox (128MB / 8s / 1.5B fuel), SHA-256 runner_receipt.v1, and strict_lock FastMCP tutor across 17 drills.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os#dec-2026-refresh-0000003",
+      "class": "active_project"
+    },
+    {
+      "text": "25/25 WASI sandbox tests pass across 17 drills with SHA-256 runner_receipt.v1 verification.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/learning-os#dec-2026-refresh-0000003",
+      "class": "active_project"
+    },
+    {
+      "text": "flagship · jwalin-shah/lifeops",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0000004",
+      "class": "active_project"
+    },
+    {
+      "text": "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0000004",
+      "class": "active_project"
+    },
+    {
+      "text": "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0000004",
+      "class": "active_project"
+    },
+    {
+      "text": "1,457+ tests pass with -84% SQLite compaction and -97.5% dispatcher RSS.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/lifeops#dec-2026-refresh-0000004",
+      "class": "active_project"
+    },
+    {
+      "text": "supporting · jwalin-shah/mintmux",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux#dec-2026-refresh-0000005",
+      "class": "active_project"
+    },
+    {
+      "text": "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux#dec-2026-refresh-0000005",
+      "class": "active_project"
+    },
+    {
+      "text": "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux#dec-2026-refresh-0000005",
+      "class": "active_project"
+    },
+    {
+      "text": "Go 1.26 PTY multiplexer with gopher-lua extensibility.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/mintmux#dec-2026-refresh-0000005",
+      "class": "active_project"
+    },
+    {
+      "text": "Refreshed Dec 2026: Go 1.26 runtime with 8 TLA+ & 2 Dafny specs and Seatbelt (deny default) isolation.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Refreshed Dec 2026: 2,034 tests pass.",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
+      "class": "active_project"
+    },
+    {
+      "text": "Refreshed Dec 2026: Go 1.26, 8 TLA+ & 2 Dafny specs, Seatbelt (deny default).",
+      "status": "evidenced",
+      "evidence": "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
+      "class": "public_case_study"
     }
   ]
 }

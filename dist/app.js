@@ -18,6 +18,83 @@
   };
   window.PROJECTS = [
     {
+      slug: "livelm",
+      title: "LiveLM / Break The Web",
+      disposition: "flagship",
+      kicker: "flagship \xB7 jwalin-shah/livelm",
+      problem: "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
+      works: "3-Pillar Competitive Benchmark (600-Q Pillar 1, 50-Q live prospective hybrid router, 100-dossier Knowledge Density), Streamable HTTP ChatGPT MCP Gateway, and clean-room BTW Knowledge Measurement Lab.",
+      outcomes: [
+        "Updated Dec 18, 2026: 50-Q live prospective hybrid router achieved 98.7%\u201399.0% accuracy at 45%\u201379% lower cost; 100-dossier Knowledge Density reached 2,191\u20132,295 verified facts/$1.",
+        "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
+        "1,099 retrieval tests pass across the LiveLM retrieval stack."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/livelm",
+      evidenceLabel: "Dec 18, 2026 benchmark update",
+      stack: ["Python", "TypeScript", "MCP"],
+      repo: "jwalin-shah/livelm"
+    },
+    {
+      slug: "linktrail",
+      title: "LinkTrail",
+      disposition: "flagship",
+      kicker: "flagship \xB7 jwalin-shah/linktrail",
+      problem: "ChatGPT MCP research readers need SSRF-safe fetching, local full-text search, and structured interview rubric handoff.",
+      works: "Node 24 / TypeScript 5.9 MCP server with a bundled React 19 single-file MCP UI, SQLite FTS5 indexing, pinned-public-DNS SSRF guard, and interview_session.v1 rubric handoff.",
+      outcomes: [
+        "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and interview_session.v1 rubric handoff."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/linktrail",
+      evidenceLabel: "Dec 2026 MCP reader & studio",
+      stack: ["Node 24", "TypeScript 5.9", "React 19", "SQLite FTS5"],
+      repo: "jwalin-shah/linktrail"
+    },
+    {
+      slug: "learning-os",
+      title: "Learning OS",
+      disposition: "flagship",
+      kicker: "flagship \xB7 jwalin-shah/learning-os",
+      problem: "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
+      works: "Python 3.13 practice runtime with a capability-free wasi_python WASI CPython sandbox (128MB / 8s / 1.5B fuel), SHA-256 runner_receipt.v1, and strict_lock FastMCP tutor across 17 drills.",
+      outcomes: [
+        "25/25 WASI sandbox tests pass across 17 drills with SHA-256 runner_receipt.v1 verification."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/learning-os",
+      evidenceLabel: "Dec 2026 WASI tutor",
+      stack: ["Python 3.13", "WASI", "FastMCP"],
+      repo: "jwalin-shah/learning-os"
+    },
+    {
+      slug: "lifeops",
+      title: "LifeOps",
+      disposition: "flagship",
+      kicker: "flagship \xB7 jwalin-shah/lifeops",
+      problem: "Long-running personal automation across Mac and OCI needs cryptographic signing, single-use leases, and low memory overhead.",
+      works: "Mac<->OCI Ed25519 signing broker with single-use SQLite WAL CAS leases and compacted local state.",
+      outcomes: [
+        "1,457+ tests pass with -84% SQLite compaction and -97.5% dispatcher RSS."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/lifeops",
+      evidenceLabel: "Dec 2026 broker & compaction refresh",
+      stack: ["Python", "SQLite WAL", "Ed25519"],
+      repo: "jwalin-shah/lifeops"
+    },
+    {
+      slug: "mintmux",
+      title: "MintMux",
+      disposition: "supporting",
+      kicker: "supporting \xB7 jwalin-shah/mintmux",
+      problem: "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
+      works: "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
+      outcomes: [
+        "Go 1.26 PTY multiplexer with gopher-lua extensibility."
+      ],
+      evidenceHref: "https://github.com/jwalin-shah/mintmux",
+      evidenceLabel: "Dec 2026 PTY multiplexer",
+      stack: ["Go 1.26", "Lua"],
+      repo: "jwalin-shah/mintmux"
+    },
+    {
       slug: "worldloop",
       title: "WorldLoop",
       disposition: "flagship",
@@ -41,7 +118,8 @@
       problem: "Admission and receipts need a record the worker cannot mint for itself.",
       works: "The README describes an append-only ledger, loopback binding, owner-signed contract and grant admission, and routes that accept Bridge verification receipts.",
       outcomes: [
-        "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment."
+        "HomeBase's public README describes a loopback authority ledger and does not establish a production deployment.",
+        "Refreshed Dec 2026: Go 1.26 runtime with 8 TLA+ & 2 Dafny specs and Seatbelt (deny default) isolation."
       ],
       evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       evidenceLabel: "README @ 85d08f1b748b5ca94b5a2a064a737de605b4ae61",
@@ -56,7 +134,8 @@
       problem: "A privacy-first terminal UI that consolidates iMessage, Gmail, Google Calendar, Google Sheets, Apple Notes, Apple Reminders, GitHub notifications, and Google Drive into a single keyboard-driven interface.",
       works: "FastAPI backend handles all data access; TUI and agents are thin HTTP clients",
       outcomes: [
-        "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies"
+        "Local-first ML \u2014 Qwen 3.5 0.8B (MLX 4-bit), MLX Whisper, no cloud dependencies",
+        "Refreshed Dec 2026: 2,034 tests pass."
       ],
       evidenceHref: "https://github.com/jwalin-shah/inbox/blob/6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3/README.md",
       evidenceLabel: "README @ 6ae6a4c557a173d5e1dd0e5d2edfb2e7714d81a3",
@@ -105,6 +184,7 @@
       outcomes: [
         "Bridge's public repository documents fresh-checkout verification and a runnable lease-exclusivity slice. The worker does not certify its own output.",
         "The public README states a private catalog of 77 invariants, 52 checked or proved at last audit.",
+        "Refreshed Dec 2026: Go 1.26, 8 TLA+ & 2 Dafny specs, Seatbelt (deny default).",
         "Implementation remains private."
       ],
       evidenceHref: "https://github.com/jwalin-shah/bridge-architecture/blob/558dade7aa004a7aaf8390451a2138e9cd87b6ed/README.md",
@@ -231,7 +311,7 @@
   var EditorialDir2 = () => {
     const { focus, email, oneliner } = window.PROFILE;
     const projects = window.PROJECTS;
-    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("span", { className: "ed-mast-vol" }, "PUBLISHED 2026-12-07"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-loc" }, "FILED FROM SF BAY")), /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, "Jwalin Shah"), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-rule" }), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-sub" }, "Public case studies, each tied to a repository commit.")), /* @__PURE__ */ React.createElement("section", { className: "ed-lede" }, /* @__PURE__ */ React.createElement("div", { className: "ed-lede-kicker" }, "SELECTED ENGINEERING \xB7 OPEN TO ROLES & COLLABS"), /* @__PURE__ */ React.createElement("h2", { className: "ed-lede-h" }, "Systems that ", /* @__PURE__ */ React.createElement("em", null, "constrain, observe,"), " and ", /* @__PURE__ */ React.createElement("em", null, "verify"), " probabilistic agents \u2014 where a public commit is the measurement."), /* @__PURE__ */ React.createElement("p", { className: "ed-lede-p" }, /* @__PURE__ */ React.createElement("span", { className: "ed-dropcap" }, "I"), oneliner, " Decorative activity charts and unevidenced repository totals are omitted. Private work is one line, with no contents."), /* @__PURE__ */ React.createElement("div", { className: "ed-lede-meta" }, /* @__PURE__ */ React.createElement("a", { href: `mailto:${email}` }, email), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener" }, "github.com/jwalin-shah"), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener" }, "linkedin/jwalin-shah"))), GROUP_ORDER.map((disposition, groupIndex) => {
+    return /* @__PURE__ */ React.createElement("div", { className: "ed-root" }, /* @__PURE__ */ React.createElement("div", { className: "ed-paper" }, /* @__PURE__ */ React.createElement("header", { className: "ed-masthead" }, /* @__PURE__ */ React.createElement("div", { className: "ed-mast-row" }, /* @__PURE__ */ React.createElement("span", { className: "ed-mast-vol" }, "PUBLISHED 2026-12-19"), /* @__PURE__ */ React.createElement("span", { className: "ed-mast-loc" }, "FILED FROM SF BAY")), /* @__PURE__ */ React.createElement("h1", { className: "ed-mast-title" }, "Jwalin Shah"), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-rule" }), /* @__PURE__ */ React.createElement("div", { className: "ed-mast-sub" }, "Public case studies, each tied to a repository commit.")), /* @__PURE__ */ React.createElement("section", { className: "ed-lede" }, /* @__PURE__ */ React.createElement("div", { className: "ed-lede-kicker" }, "SELECTED ENGINEERING \xB7 OPEN TO ROLES & COLLABS"), /* @__PURE__ */ React.createElement("h2", { className: "ed-lede-h" }, "Systems that ", /* @__PURE__ */ React.createElement("em", null, "constrain, observe,"), " and ", /* @__PURE__ */ React.createElement("em", null, "verify"), " probabilistic agents \u2014 where a public commit is the measurement."), /* @__PURE__ */ React.createElement("p", { className: "ed-lede-p" }, /* @__PURE__ */ React.createElement("span", { className: "ed-dropcap" }, "I"), oneliner, " Decorative activity charts and unevidenced repository totals are omitted. Private work is one line, with no contents."), /* @__PURE__ */ React.createElement("div", { className: "ed-lede-meta" }, /* @__PURE__ */ React.createElement("a", { href: `mailto:${email}` }, email), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/jwalin-shah", target: "_blank", rel: "noopener" }, "github.com/jwalin-shah"), /* @__PURE__ */ React.createElement("span", null, "\xB7"), /* @__PURE__ */ React.createElement("a", { href: "https://linkedin.com/in/jwalin-shah", target: "_blank", rel: "noopener" }, "linkedin/jwalin-shah"))), GROUP_ORDER.map((disposition, groupIndex) => {
       const group = projects.filter((project) => project.disposition === disposition);
       if (!group.length) return null;
       return /* @__PURE__ */ React.createElement("section", { className: "ed-cases", key: disposition }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, disposition), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "NO. ", String(groupIndex + 1).padStart(2, "0"))), group.map((project, i) => /* @__PURE__ */ React.createElement(CaseStudy, { key: project.slug, project, i })));
