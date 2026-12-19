@@ -3,6 +3,7 @@
 
 window.PROFILE = {
   name: "Jwalin Shah",
+  resumeUrl: "https://raw.githubusercontent.com/jwalin-shah/jwalin-shah/main/Jwalin_Shah_Resume_General.pdf",
   handle: "jwalin-shah",
   email: "jwalinshah13@gmail.com",
   linkedin: "linkedin.com/in/jwalin-shah",

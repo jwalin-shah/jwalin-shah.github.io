@@ -26,6 +26,10 @@ def read(path: str) -> str:
 
 
 def validate_assets() -> None:
+    if list(ROOT.glob("*.pdf")):
+        fail("Publish the résumé in the profile repository only")
+    if read("dir-editorial.jsx").count("href={window.PROFILE.resumeUrl}") != 2:
+        fail("Both résumé buttons must use the profile download URL")
     index = read("index.html")
     for asset in ["styles.css", "dist/app.js", "favicon.svg", "og.svg"]:
         if asset not in index and asset not in {"favicon.svg", "og.svg"}:

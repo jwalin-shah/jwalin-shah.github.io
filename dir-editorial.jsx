@@ -152,8 +152,8 @@ const EditorialDir = () => {
           <p className="ed-hero-p">{oneliner}</p>
           <div className="ed-actions">
             <a className="ed-btn ed-btn-primary" href="#work">Explore my work ↓</a>
-            <a className="ed-btn" href="Jwalin_Shah_Resume.pdf" target="_blank" rel="noopener noreferrer">
-              1-Page Résumé (PDF)
+            <a className="ed-btn" href={window.PROFILE.resumeUrl} download="Jwalin_Shah_Resume_General.pdf">
+              Download résumé (PDF)
             </a>
             <a className="ed-btn" href="https://github.com/jwalin-shah" target="_blank" rel="noopener noreferrer">
               GitHub ↗
@@ -304,8 +304,8 @@ const EditorialDir = () => {
               <a className="ed-btn ed-btn-primary" href={`mailto:${email}?subject=Hi%20Jwalin`}>
                 Email me
               </a>
-              <a className="ed-btn" href="Jwalin_Shah_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                Résumé PDF
+              <a className="ed-btn" href={window.PROFILE.resumeUrl} download="Jwalin_Shah_Resume_General.pdf">
+                Download résumé (PDF)
               </a>
             </div>
           </div>
