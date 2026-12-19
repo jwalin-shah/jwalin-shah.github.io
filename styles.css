@@ -803,3 +803,29 @@ a:hover {
     width: 100%;
   }
 }
+
+.story {
+  display:grid; grid-template-columns: 1.45fr 1fr; gap:5%;
+  align-items:center; padding:2rem 0; border-bottom:1px solid var(--rule-soft);
+}
+.story h3 {font:700 clamp(25px,3vw,38px)/1.12 var(--font-display); margin:.5rem 0 1rem;}
+.story p {font: 17px/1.55 var(--font-serif); margin:.8rem 0}
+.story a,.story b,.story figcaption {color:var(--accent); font:600 13px/1.5 var(--font-mono)}
+.story figure {margin:0; background:var(--bg-surface); padding:6%; font:14px/1.55 var(--font-mono)}
+.story figcaption {margin-bottom:1rem; text-transform:uppercase}
+.story li {margin-left:1.5rem; padding:.55rem 0; border-top:1px solid var(--rule-soft)}
+.measure {margin:1.3rem 0}
+.measure strong {display:inline-block}
+.measure div {background:var(--rule-soft); margin-top:.45rem}
+.measure i {height:12px; display:block; background:var(--ink)}
+.measure:nth-of-type(2) i {background:var(--accent)}
+.story button {display:block; width:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:1px solid var(--rule-soft); padding:.65rem; cursor:pointer}
+.story button[aria-pressed=true] {background:var(--ink); color:var(--bg-paper)}
+.ed-proof-card {color:inherit; text-decoration:none}
+.ed-proof-card:hover {background:var(--bg-surface-hover)}
+@media(min-width:961px){.ed-proof-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.story {display:block}.story figure {margin-top:1rem}}
+.walk {margin:1rem 0; padding:1rem; background:var(--bg-surface)}
+.walk summary,.walk button {font:600 13px/1.5 var(--font-mono); color:var(--accent); cursor:pointer}
+.walk p {margin:1rem 0; line-height:1.5}
+.walk button {background:transparent; padding:.4rem .7rem; border:1px solid currentColor}

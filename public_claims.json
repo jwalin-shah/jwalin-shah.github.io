@@ -55,13 +55,13 @@
       "class": "active_project"
     },
     {
-      "text": "3-Pillar Competitive Benchmark (600-Q Pillar 1, 50-Q live prospective hybrid router, 100-dossier Knowledge Density), Streamable HTTP ChatGPT MCP Gateway, and clean-room BTW Knowledge Measurement Lab.",
+      "text": "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
     },
     {
-      "text": "Updated Dec 18, 2026: 50-Q live prospective hybrid router achieved 98.7%–99.0% accuracy at 45%–79% lower cost; 100-dossier Knowledge Density reached 2,191–2,295 verified facts/$1.",
+      "text": "In a 300-question replay, Flash with Exa Lite fallback scored 98.7% at 78.8% lower estimated cost than Exa Lite alone.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/livelm-competitive-benchmark#dec-2026-refresh-b578a70",
       "class": "active_project"
@@ -223,13 +223,13 @@
       "class": "active_project"
     },
     {
-      "text": "ChatGPT MCP research readers need SSRF-safe fetching, local full-text search, and structured interview rubric handoff.",
+      "text": "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       "class": "active_project"
     },
     {
-      "text": "Node 24 / TypeScript 5.9 MCP server with a bundled React 19 single-file MCP UI, SQLite FTS5 indexing, pinned-public-DNS SSRF guard, and interview_session.v1 rubric handoff.",
+      "text": "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
       "class": "active_project"

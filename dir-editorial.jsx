@@ -1,3 +1,4 @@
+import { Stories, Walkthrough } from "./stories.jsx";
 // Editorial engineering portfolio.
 // Renders verified metrics, experience, filterable systems, architecture pipeline, and attribution notes.
 
@@ -42,11 +43,12 @@ const CaseStudyCard = ({ project, index }) => {
         ))}
       </ul>
 
+      <Walkthrough slug={project.slug}/>
       <div className="ed-case-foot">
         <div className="ed-case-links">
           {project.isPrivate ? (
             <span className="ed-private-note">
-              Private Repository · Verified Dec 2026{project.refSha ? ` · ref ${project.refSha}` : ""}
+              Private source · Author-reported results
             </span>
           ) : (
             <>
@@ -145,11 +147,12 @@ const EditorialDir = () => {
 
         <section className="ed-hero">
           <h2 className="ed-hero-h">
-            Building <em>verifiable, sandboxed,</em> and <em>measured</em> AI systems — from kernel isolation to post-cutoff evals.
+            I build AI tools and <em>test where they fail.</em>
           </h2>
           <p className="ed-hero-p">{oneliner}</p>
           <div className="ed-actions">
-            <a className="ed-btn ed-btn-primary" href="Jwalin_Shah_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a className="ed-btn ed-btn-primary" href="#work">Explore my work ↓</a>
+            <a className="ed-btn" href="Jwalin_Shah_Resume.pdf" target="_blank" rel="noopener noreferrer">
               1-Page Résumé (PDF)
             </a>
             <a className="ed-btn" href="https://github.com/jwalin-shah" target="_blank" rel="noopener noreferrer">
@@ -164,16 +167,17 @@ const EditorialDir = () => {
           </div>
         </section>
 
-        <section className="ed-proof-grid" aria-label="Verified highlights">
+        <section className="ed-proof-grid" aria-label="Selected accomplishments">
           {metrics.map((m) => (
-            <div className="ed-proof-card" key={m.label}>
+            <a href={m.href} className="ed-proof-card" key={m.label}>
               <div className="ed-proof-val">{m.value}</div>
               <div className="ed-proof-label">{m.label}</div>
               <div className="ed-proof-sub">{m.sub}</div>
-            </div>
+            </a>
           ))}
         </section>
 
+        <Stories/>
         <section className="ed-section">
           <div className="ed-section-rule">
             <span>EXPERIENCE &amp; OPEN-SOURCE</span>
@@ -195,7 +199,7 @@ const EditorialDir = () => {
 
         <section className="ed-section">
           <div className="ed-section-rule">
-            <span>SELECTED SYSTEMS &amp; CASE STUDIES</span>
+            <span>PROJECT ARCHIVE</span>
             <span className="ed-section-no">02</span>
           </div>
 

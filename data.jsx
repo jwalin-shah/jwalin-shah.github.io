@@ -7,24 +7,22 @@ window.PROFILE = {
   email: "jwalinshah13@gmail.com",
   linkedin: "linkedin.com/in/jwalin-shah",
   tagline: "AI Systems Engineer · Agent Infrastructure, Grounded Evaluation & Local Inference",
-  oneliner: "I build verifiable agent infrastructure, post-cutoff evaluation harnesses, sandboxed MCP tools, and local Apple Silicon inference—where every claim is tied to a measurable run or commit.",
+  oneliner: "At Break the Web, I measure what it costs to get accurate answers from the live web. I also build tools that check coding agents’ work and run speech recognition directly on a Mac.",
   location: "San Francisco Bay Area",
   status: "Open to roles & research collaborations",
   focus: ["Grounded evaluation", "Local inference", "Independent verification", "Sandboxed agent infrastructure"],
 };
 
 window.HEADLINE_METRICS = [
-    { value: "98.7%–99.0%", label: "LiveLM Hybrid Router", sub: "45%–79% cost cut · 2,191–2,295 facts/$1" },
-    { value: "184.5 / 246", label: "OfficeQA Arena (75.0%)", sub: "$1.71 full run · 0% grounded math error" },
-    { value: "77 Invariants", label: "Formal & Kernel Sandboxes", sub: "8 TLA+ & 2 Dafny specs · Seatbelt deny-default" },
-    { value: "69 PRs Merged", label: "OpenHuman (Rust / TS)", sub: "43k+★ agent harness · memory, privacy & RPC" },
-    { value: "62/62 & 25/25", label: "On-Device & WASI Runtimes", sub: "CoreML Moonshine ANE · WASI CPython tutor" },
-    { value: "1,457+ & 2,034", label: "LifeOps & Inbox Suites", sub: "-84% SQLite compaction · local MLX" },
+  { value: "$1.71", label: "OfficeQA Arena", sub: "75% score across 246 Treasury questions", href: "#story-officeqa-arena" },
+  { value: "78.8%", label: "Lower search cost", sub: "LiveLM replay vs. Exa Lite alone · 300 questions", href: "#story-livelm" },
+  { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged" },
+  { value: "77", label: "Bridge rules cataloged", sub: "Try the public lease model and Go tests", href: "#story-bridge" },
 ];
 
 window.EXPERIENCE = [
-    { org: "Break the Web — LiveLM", role: "AI Systems & Evaluation Engineer", period: "2026 – Present", summary: "Built the 3-Pillar live web benchmark (600-Q Pillar 1, 50-Q prospective hybrid router, 100-dossier Knowledge Density), a Streamable HTTP ChatGPT MCP Gateway at 263ms warm latency, and 1,099 retrieval tests." },
-    { org: "tinyhumansai — OpenHuman", role: "Open-Source Contributor (Rust & TypeScript)", period: "2026", summary: "Landed 69 merged PRs across memory namespaces and recall citations (#803), contact resolution and scoring (#1259), capability privacy metadata (#760), and segmented chat reconciliation (#1469)." },
+    { org: "Break the Web — LiveLM", role: "AI Systems & Evaluation Engineer", period: "2026 – Present", summary: "I built evaluation tools for live web answers and a gateway that brings LiveLM search into ChatGPT." },
+    { org: "tinyhumansai — OpenHuman", role: "Open-Source Contributor (Rust & TypeScript)", period: "2026", summary: "My 83 merged PRs include memory namespaces and recall citations (#803), contact resolution and scoring (#1259), capability privacy metadata (#760), and segmented chat reconciliation (#1469)." },
     { org: "Skild AI", role: "Data Operations Lead", period: "2025", summary: "Led multi-platform robotics data collection, quality triage, and evaluation operations across distributed hardware workflows." },
 ];
 
@@ -53,9 +51,9 @@ window.PROJECTS = [
     refSha: "b578a70",
     kicker: "Evaluation & MCP · Private Repo",
     problem: "Live web knowledge benchmarks need reproducible cost, latency, and accuracy measurements across routing tiers.",
-    works: "3-Pillar Competitive Benchmark (600-Q Pillar 1, 50-Q live prospective hybrid router, 100-dossier Knowledge Density), Streamable HTTP ChatGPT MCP Gateway, and clean-room BTW Knowledge Measurement Lab.",
+    works: "I built a live web benchmark and a ChatGPT gateway at Break the Web.",
     outcomes: [
-      "Updated Dec 18, 2026: 50-Q live prospective hybrid router achieved 98.7%–99.0% accuracy at 45%–79% lower cost; 100-dossier Knowledge Density reached 2,191–2,295 verified facts/$1.",
+      "In a 300-question replay, Flash with Exa Lite fallback scored 98.7% at 78.8% lower estimated cost than Exa Lite alone.",
       "Deep Research runs in 16.0s at $0.0611; Stateful Delta Newsletter costs $0.003/bundle; warm /api/flash responds in 263ms.",
       "1,099 retrieval tests pass across the LiveLM retrieval stack.",
     ],
@@ -155,8 +153,8 @@ window.PROJECTS = [
     isPrivate: true,
     refSha: "a4f8961",
     kicker: "ChatGPT MCP · Private Repo",
-    problem: "ChatGPT MCP research readers need SSRF-safe fetching, local full-text search, and structured interview rubric handoff.",
-    works: "Node 24 / TypeScript 5.9 MCP server with a bundled React 19 single-file MCP UI, SQLite FTS5 indexing, pinned-public-DNS SSRF guard, and interview_session.v1 rubric handoff.",
+    problem: "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
+    works: "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
     outcomes: [
       "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and interview_session.v1 rubric handoff.",
     ],
@@ -349,7 +347,7 @@ window.DISTINCTIONS = [
 ];
 
 window.NOTES = {
-  privateWork: "Five active systems (LiveLM, LinkTrail, Learning OS, LifeOps, MintMux) live in private repositories; their cards display verified December 2026 commit references instead of public repo links.",
+  privateWork: "I report private project results from my own records. The source and underlying datasets are unavailable for public review.",
   selection: "Upstream OpenHuman work points directly to merged PRs in tinyhumansai/openhuman; the personal fork jwalin-shah/openhuman is archived.",
 };
 
