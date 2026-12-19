@@ -171,7 +171,7 @@ const EditorialDir = () => {
           </h2>
           <p className="ed-hero-p">{oneliner}</p>
           <div className="ed-actions">
-            <a className="ed-btn ed-btn-primary" href="#building">What I’m building ↓</a>
+            <a className="ed-btn ed-btn-primary" href="#building">Current work ↓</a>
             <a className="ed-btn" href="#work">Case studies ↓</a>
             <a className="ed-btn" href={window.PROFILE.resumeUrl} download="Jwalin_Shah_Resume_General.pdf">
               Download résumé (PDF)

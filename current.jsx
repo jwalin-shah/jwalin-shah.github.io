@@ -40,7 +40,7 @@ export const experiments = [
 
 export function CurrentWork() {
   return <section className="ed-section" id="building">
-    <h2 className="ed-section-rule">What I’m building</h2>
+    <h2 className="ed-section-rule">What I’m working on now</h2>
     <div className="building-grid">
       <article>
         <h3>LifeOps</h3>
