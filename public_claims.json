@@ -91,21 +91,21 @@
       "class": "public_case_study"
     },
     {
-      "text": "Shell-grep retrieval pipeline over the full text corpus, local evaluation harness, and trace classification isolating evidence selection as the primary bottleneck.",
+      "text": "I compared 12 versions of a Treasury question-answering agent across roughly 4,400 task evaluations. Searching the raw text with grep beat my 11 GB SQLite system.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "After 12 iterations and roughly 4,400 task evaluations, my best run scored 184.5 / 246 (75.0%) for $1.71.",
+      "text": "The grep-based v5 run scored 184.5 / 246 (75.0%) for $1.71.",
       "status": "evidenced",
       "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       "class": "public_case_study"
     },
     {
-      "text": "48% of failures came from wrong table, row, or column picks, while 0% of correctly grounded Python answers had arithmetic errors.",
+      "text": "In 15 of the 31 failed traces I reviewed (48%), the agent chose the wrong table, row or column.",
       "status": "evidenced",
-      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
+      "evidence": "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck",
       "class": "public_case_study"
     },
     {

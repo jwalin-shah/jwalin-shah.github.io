@@ -5,9 +5,9 @@ const stories = [
   {
     slug: "officeqa-arena", name: "OfficeQA Arena",
     title: "The math was right. The table was wrong.",
-    body: "I spent nine days testing how an agent answers questions about U.S. Treasury Bulletins. Across 12 iterations and roughly 4,400 task evaluations, a simple grep search beat my 11 GB database and a ten-part consensus pipeline.",
-    lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me reason to improve table selection first.",
-    link: "Read the experiments", visual: "OfficeQA · Share of failures",
+    body: "I tested 12 ways to answer financial questions from U.S. Treasury Bulletins. The version that searched 696 text files with grep outscored my 11 GB SQLite system. It earned 184.5 of 246 points for $1.71.",
+    lesson: "I reviewed 31 failed runs from that submission. In 15, the agent picked the wrong table, row or column. When it found the right numbers and used Python, I saw no arithmetic errors. That made table selection the first thing to fix.",
+    link: "Read the failure analysis", href: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck", visual: "OfficeQA v5 · 31 failed traces reviewed",
   },
   {
     slug: "livelm", name: "LiveLM · Break the Web",
@@ -22,6 +22,13 @@ const stories = [
     body: "A chat reply can arrive in pieces. In OpenHuman, the first piece could survive while later ones disappeared when the app reconciled the stream with the final response.",
     lesson: "I fixed the reconciliation logic and added regression tests for out-of-order segments and stale delivery state. It’s one of my 83 merged pull requests, alongside work on memory citations, contact matching and privacy controls.",
     link: "Review the fix and tests", href: "https://github.com/tinyhumansai/openhuman/pull/1469/files", visual: "Selected merged pull requests",
+  },
+  {
+    slug: "homebase", name: "HomeBase · Dafny",
+    title: "The request timed out. Did it work?",
+    body: "If an agent sends a request and loses the reply, a blind retry can repeat the action. I modeled how HomeBase should handle that uncertainty in Dafny.",
+    lesson: "The model checks what the provider can do. If it can look up the original result, HomeBase asks for that first. A retry requires verified support for both duplicate protection and safe retries. Otherwise, a person has to resolve the outcome.",
+    link: "Read the decision rules", href: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny/EffectReducer.dfy", visual: "Unknown outcome · model decisions",
   },
   {
     slug: "bridge", name: "Bridge",
@@ -60,12 +67,27 @@ function Exhibit({slug}) {
     )}</ul>
     <a href="https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged">All merged contributions ↗</a>
   </>;
+  if (slug === "homebase") return <>
+    <ul>
+      <li>Unverified capabilities → manual review</li>
+      <li>Result lookup available → reconcile</li>
+      <li>No lookup, safe repeat → retry</li>
+      <li>Anything else → manual review</li>
+    </ul>
+    <a href="https://github.com/jwalin-shah/homebase/tree/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny">Explore all five modules ↗</a>
+  </>;
   if (slug === "bridge") return <ol>{["Worker edits an isolated checkout", "Bridge snapshots the proposed Git tree", "Verifier reruns checks on a fresh copy", "Delivery requires a passing receipt for that tree"].map(step => <li key={step}>{step}</li>)}</ol>;
   const office = slug === "officeqa-arena";
-  const bars = office ? [["Wrong table, row or column",48,"48%"],["Other failures",52,"52%"]]
+  const bars = office ? [
+    ["Wrong table, row or column", 15],
+    ["Ambiguous interpretation", 7],
+    ["Wrong formula or method", 5],
+    ["Missing data", 3],
+    ["Formatting", 1],
+  ].map(([label, count]) => [label, 100 * count / 31, count])
     : [["Exa Lite alone · 94.0%",100,"$2.1609"],["Flash → Exa Lite · 98.7%",100*0.4575/2.1609,"$0.4575"]];
   return <>{bars.map(([label,width,value]) => <div className="measure" key={label}>{label} <strong>{value}</strong><div><i style={{width:width+"%"}}/></div></div>)}
-    <b>{office ? "Best run · 184.5 / 246 points for $1.71" : "78.8% lower estimated cost"}</b></>;
+    <b>{office ? "15 of 31 · 48% from evidence selection" : "78.8% lower estimated cost"}</b></>;
 }
 
 export function Stories() {

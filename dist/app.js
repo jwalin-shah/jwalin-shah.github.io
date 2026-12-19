@@ -15,7 +15,7 @@
     { value: "$1.71", label: "OfficeQA Arena", sub: "75% score across 246 Treasury questions", href: "#story-officeqa-arena" },
     { value: "78.8%", label: "Lower estimated cost", sub: "LiveLM replay vs. Exa Lite alone \xB7 300 questions", href: "#story-livelm" },
     { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "#story-openhuman" },
-    { value: "77", label: "Bridge rules cataloged", sub: "One public example \xB7 lease ownership", href: "#story-bridge" }
+    { value: "5", label: "HomeBase Dafny modules", sub: "How an agent decides whether to retry", href: "#story-homebase" }
   ];
   window.EXPERIENCE = [
     { org: "Break the Web \u2014 LiveLM", role: "AI Systems & Research Engineer", period: "2026 \u2013 Present", summary: "I built evaluation tools for live web answers and a gateway that brings LiveLM search into ChatGPT." },
@@ -63,10 +63,10 @@
       isPrivate: false,
       kicker: "Grounded Eval \xB7 Public Case Study",
       problem: "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
-      works: "Shell-grep retrieval pipeline over the full text corpus, local evaluation harness, and trace classification isolating evidence selection as the primary bottleneck.",
+      works: "I compared 12 versions of a Treasury question-answering agent across roughly 4,400 task evaluations. Searching the raw text with grep beat my 11 GB SQLite system.",
       outcomes: [
-        "After 12 iterations and roughly 4,400 task evaluations, my best run scored 184.5 / 246 (75.0%) for $1.71.",
-        "48% of failures came from wrong table, row, or column picks, while 0% of correctly grounded Python answers had arithmetic errors."
+        "The grep-based v5 run scored 184.5 / 246 (75.0%) for $1.71.",
+        "In 15 of the 31 failed traces I reviewed (48%), the agent chose the wrong table, row or column."
       ],
       evidenceHref: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
       evidenceLabel: "Verified @ 2471ed0",
@@ -120,7 +120,7 @@
       ],
       evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
       evidenceLabel: "Verified @ 85d08f1",
-      stack: ["Go", "Signed receipts"],
+      stack: ["Go", "Dafny", "Signed receipts"],
       repo: "jwalin-shah/homebase"
     },
     {
@@ -355,10 +355,11 @@
       slug: "officeqa-arena",
       name: "OfficeQA Arena",
       title: "The math was right. The table was wrong.",
-      body: "I spent nine days testing how an agent answers questions about U.S. Treasury Bulletins. Across 12 iterations and roughly 4,400 task evaluations, a simple grep search beat my 11 GB database and a ten-part consensus pipeline.",
-      lesson: "I traced 48% of failures to the wrong table, row or column. When the agent found the right evidence and used Python, I saw no arithmetic errors. That gave me reason to improve table selection first.",
-      link: "Read the experiments",
-      visual: "OfficeQA \xB7 Share of failures"
+      body: "I tested 12 ways to answer financial questions from U.S. Treasury Bulletins. The version that searched 696 text files with grep outscored my 11 GB SQLite system. It earned 184.5 of 246 points for $1.71.",
+      lesson: "I reviewed 31 failed runs from that submission. In 15, the agent picked the wrong table, row or column. When it found the right numbers and used Python, I saw no arithmetic errors. That made table selection the first thing to fix.",
+      link: "Read the failure analysis",
+      href: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck",
+      visual: "OfficeQA v5 \xB7 31 failed traces reviewed"
     },
     {
       slug: "livelm",
@@ -377,6 +378,16 @@
       link: "Review the fix and tests",
       href: "https://github.com/tinyhumansai/openhuman/pull/1469/files",
       visual: "Selected merged pull requests"
+    },
+    {
+      slug: "homebase",
+      name: "HomeBase \xB7 Dafny",
+      title: "The request timed out. Did it work?",
+      body: "If an agent sends a request and loses the reply, a blind retry can repeat the action. I modeled how HomeBase should handle that uncertainty in Dafny.",
+      lesson: "The model checks what the provider can do. If it can look up the original result, HomeBase asks for that first. A retry requires verified support for both duplicate protection and safe retries. Otherwise, a person has to resolve the outcome.",
+      link: "Read the decision rules",
+      href: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny/EffectReducer.dfy",
+      visual: "Unknown outcome \xB7 model decisions"
     },
     {
       slug: "bridge",
@@ -411,10 +422,17 @@
     if (slug === "openhuman") return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("ul", null, [[1469, "Keep replies intact"], [803, "Cite recalled memories"], [1259, "Match contacts"], [760, "Show privacy settings"]].map(
       ([id, label]) => /* @__PURE__ */ React.createElement("li", { key: id }, /* @__PURE__ */ React.createElement("a", { href: `https://github.com/tinyhumansai/openhuman/pull/${id}` }, "#", id, " \xB7 ", label, " \u2197"))
     )), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/tinyhumansai/openhuman/pulls?q=is%3Apr+author%3Ajwalin-shah+is%3Amerged" }, "All merged contributions \u2197"));
+    if (slug === "homebase") return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, "Unverified capabilities \u2192 manual review"), /* @__PURE__ */ React.createElement("li", null, "Result lookup available \u2192 reconcile"), /* @__PURE__ */ React.createElement("li", null, "No lookup, safe repeat \u2192 retry"), /* @__PURE__ */ React.createElement("li", null, "Anything else \u2192 manual review")), /* @__PURE__ */ React.createElement("a", { href: "https://github.com/jwalin-shah/homebase/tree/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny" }, "Explore all five modules \u2197"));
     if (slug === "bridge") return /* @__PURE__ */ React.createElement("ol", null, ["Worker edits an isolated checkout", "Bridge snapshots the proposed Git tree", "Verifier reruns checks on a fresh copy", "Delivery requires a passing receipt for that tree"].map((step) => /* @__PURE__ */ React.createElement("li", { key: step }, step)));
     const office = slug === "officeqa-arena";
-    const bars = office ? [["Wrong table, row or column", 48, "48%"], ["Other failures", 52, "52%"]] : [["Exa Lite alone \xB7 94.0%", 100, "$2.1609"], ["Flash \u2192 Exa Lite \xB7 98.7%", 100 * 0.4575 / 2.1609, "$0.4575"]];
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, bars.map(([label, width, value]) => /* @__PURE__ */ React.createElement("div", { className: "measure", key: label }, label, " ", /* @__PURE__ */ React.createElement("strong", null, value), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", { style: { width: width + "%" } })))), /* @__PURE__ */ React.createElement("b", null, office ? "Best run \xB7 184.5 / 246 points for $1.71" : "78.8% lower estimated cost"));
+    const bars = office ? [
+      ["Wrong table, row or column", 15],
+      ["Ambiguous interpretation", 7],
+      ["Wrong formula or method", 5],
+      ["Missing data", 3],
+      ["Formatting", 1]
+    ].map(([label, count]) => [label, 100 * count / 31, count]) : [["Exa Lite alone \xB7 94.0%", 100, "$2.1609"], ["Flash \u2192 Exa Lite \xB7 98.7%", 100 * 0.4575 / 2.1609, "$0.4575"]];
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, bars.map(([label, width, value]) => /* @__PURE__ */ React.createElement("div", { className: "measure", key: label }, label, " ", /* @__PURE__ */ React.createElement("strong", null, value), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("i", { style: { width: width + "%" } })))), /* @__PURE__ */ React.createElement("b", null, office ? "15 of 31 \xB7 48% from evidence selection" : "78.8% lower estimated cost"));
   }
   function Stories() {
     return /* @__PURE__ */ React.createElement("section", { id: "work", className: "ed-section" }, /* @__PURE__ */ React.createElement("h2", { className: "ed-section-rule" }, "Selected work"), stories.map((s) => /* @__PURE__ */ React.createElement("article", { key: s.slug, id: "story-" + s.slug, className: "story" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, s.name), /* @__PURE__ */ React.createElement("h3", null, s.title), /* @__PURE__ */ React.createElement("p", null, s.body), /* @__PURE__ */ React.createElement("p", null, s.lesson), s.link && /* @__PURE__ */ React.createElement("a", { href: s.href || window.PROJECTS.find((p) => p.slug === s.slug).evidenceHref }, s.link, " \u2197")), /* @__PURE__ */ React.createElement("figure", null, /* @__PURE__ */ React.createElement("figcaption", null, s.visual), /* @__PURE__ */ React.createElement(Exhibit, { slug: s.slug })))));

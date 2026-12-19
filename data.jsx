@@ -17,7 +17,7 @@ window.HEADLINE_METRICS = [
   { value: "$1.71", label: "OfficeQA Arena", sub: "75% score across 246 Treasury questions", href: "#story-officeqa-arena" },
   { value: "78.8%", label: "Lower estimated cost", sub: "LiveLM replay vs. Exa Lite alone · 300 questions", href: "#story-livelm" },
   { value: "83", label: "Merged OpenHuman PRs", sub: "Memory, privacy and chat reliability", href: "#story-openhuman" },
-  { value: "77", label: "Bridge rules cataloged", sub: "One public example · lease ownership", href: "#story-bridge" },
+  { value: "5", label: "HomeBase Dafny modules", sub: "How an agent decides whether to retry", href: "#story-homebase" },
 ];
 
 window.EXPERIENCE = [
@@ -69,10 +69,10 @@ window.PROJECTS = [
     isPrivate: false,
     kicker: "Grounded Eval · Public Case Study",
     problem: "Grounded numerical questions over U.S. Treasury Bulletins fail when the system picks the wrong table, row, or column.",
-    works: "Shell-grep retrieval pipeline over the full text corpus, local evaluation harness, and trace classification isolating evidence selection as the primary bottleneck.",
+    works: "I compared 12 versions of a Treasury question-answering agent across roughly 4,400 task evaluations. Searching the raw text with grep beat my 11 GB SQLite system.",
     outcomes: [
-      "After 12 iterations and roughly 4,400 task evaluations, my best run scored 184.5 / 246 (75.0%) for $1.71.",
-      "48% of failures came from wrong table, row, or column picks, while 0% of correctly grounded Python answers had arithmetic errors.",
+      "The grep-based v5 run scored 184.5 / 246 (75.0%) for $1.71.",
+      "In 15 of the 31 failed traces I reviewed (48%), the agent chose the wrong table, row or column.",
     ],
     evidenceHref: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/README.md",
     evidenceLabel: "Verified @ 2471ed0",
@@ -126,7 +126,7 @@ window.PROJECTS = [
     ],
     evidenceHref: "https://github.com/jwalin-shah/homebase/blob/85d08f1b748b5ca94b5a2a064a737de605b4ae61/README.md",
     evidenceLabel: "Verified @ 85d08f1",
-    stack: ["Go", "Signed receipts"],
+    stack: ["Go", "Dafny", "Signed receipts"],
     repo: "jwalin-shah/homebase",
   },
   {
