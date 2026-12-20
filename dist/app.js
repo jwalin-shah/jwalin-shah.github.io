@@ -145,16 +145,16 @@
       slug: "linktrail",
       title: "LinkTrail",
       category: "mcp",
-      isPrivate: true,
-      refSha: "a4f8961",
+      isPrivate: false,
+      refSha: "3fa762f",
       kicker: "ChatGPT MCP \xB7 Built for ChatGPT Hackathon",
       problem: "When I ask a question about a paper in ChatGPT, I want to find the exact passage again.",
       works: "I built a reader that brings selected passages into chat and saves questions against a specific source version. SQLite full-text search helps me return to the evidence.",
       outcomes: [
         "26/26 tests pass covering pinned-public-DNS SSRF protection, SQLite FTS5 indexing, and structured research brief handoff."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/linktrail/commit/a4f8961",
-      evidenceLabel: "Dec 2026 MCP reader & studio",
+      evidenceHref: "https://github.com/jwalin-shah/linktrail/commit/3fa762fa7bcb4c4da9585505feac2b7799abe120",
+      evidenceLabel: "Verified @ 3fa762f",
       stack: ["Node 24", "TypeScript 5.9", "React 19", "SQLite FTS5"],
       repo: "jwalin-shah/linktrail"
     },
@@ -162,16 +162,16 @@
       slug: "learning-os",
       title: "Learning OS",
       category: "mcp",
-      isPrivate: true,
-      refSha: "33b590c",
+      isPrivate: false,
+      refSha: "7dc24ce",
       kicker: "WASI Sandbox & MCP",
       problem: "Interactive coding tutors need capability-free execution sandboxes and tamper-evident receipts.",
       works: "Python 3.13 practice runtime with a capability-free WASI Python sandbox (128MB / 8s / 1.5B fuel), SHA-256 execution receipts, and a locked FastMCP tutor across 17 drills.",
       outcomes: [
         "25/25 WASI sandbox tests pass across 17 drills with SHA-256 execution receipt verification."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/learning-os/commit/33b590c",
-      evidenceLabel: "Dec 2026 WASI tutor",
+      evidenceHref: "https://github.com/jwalin-shah/learning-os/commit/7dc24cee4178b640d3cabef4a852cc30e2783b3f",
+      evidenceLabel: "Verified @ 7dc24ce",
       stack: ["Python 3.13", "WASI", "FastMCP"],
       repo: "jwalin-shah/learning-os"
     },
@@ -269,16 +269,16 @@
       slug: "mintmux",
       title: "MintMux",
       category: "governance",
-      isPrivate: true,
-      refSha: "42005c4",
+      isPrivate: false,
+      refSha: "66782ca",
       kicker: "PTY Orchestration",
       problem: "Terminal multiplexing for agent workflows needs scriptable PTY orchestration.",
       works: "Go 1.26 PTY multiplexer with embedded gopher-lua scripting.",
       outcomes: [
         "Go 1.26 PTY multiplexer with gopher-lua extensibility."
       ],
-      evidenceHref: "https://github.com/jwalin-shah/mintmux/commit/42005c4",
-      evidenceLabel: "Dec 2026 PTY multiplexer",
+      evidenceHref: "https://github.com/jwalin-shah/mintmux/commit/66782cab28938802dc3fc8a76277ddbb69085c2b",
+      evidenceLabel: "Verified @ 66782ca",
       stack: ["Go 1.26", "Lua"],
       repo: "jwalin-shah/mintmux"
     },
