@@ -435,9 +435,9 @@
       number: "01",
       date: "Apr 2026",
       tag: "Retrieval \xB7 Eval",
-      title: "OfficeQA: Why plain grep beat an 11 GB SQLite database",
-      dek: "Twelve rounds and ~4,400 task evaluations over U.S. Treasury Bulletins taught me that the agent ignored every clever tool I built\u2014and that table selection, not math, was the entire bottleneck.",
-      metrics: ["184.5 / 246 (75.0%)", "$1.71 total cost", "15/31 table/row/col", "0% Python math error"],
+      title: "Why I Deleted an 11 GB Database to Improve Agent Accuracy",
+      dek: "Nine architectural generations, three harnesses, and ~4,400 task evaluations over U.S. Treasury Bulletins proved that the agent ignored every clever tool I built\u2014and that table selection, not math, was the entire bottleneck.",
+      metrics: ["184.5 / 246 (75.0%)", "11 GB \u2192 28 KB", "$1.71 total cost", "15/31 table/row/col"],
       link: {
         label: "Read the full failure analysis in officeqa-arena",
         href: "https://github.com/jwalin-shah/officeqa-arena/blob/2471ed0ce97e03bfc2ed8ad9f8587faab79853cd/docs/RESEARCH_REPORT.md#62-evidence-selection-as-the-primary-bottleneck"
@@ -446,15 +446,15 @@
         {
           heading: "What I tried",
           paragraphs: [
-            "The Sentient Arena grounded-reasoning track gives the agent 696 TXT files of U.S. Treasury Bulletins (1939\u20132025, ~150 MB total) and grades 246 numerical questions with a 1% relative tolerance on MiniMax M2.5. My first instinct (v0.6) was heavy infrastructure: an 11 GB SQLite database, a 677K-row ledger, and seven custom MCP tools.",
-            "Across 9 days, 12 architectural rounds, and ~4,400 task evaluations, I stripped layers away one by one\u2014moving from v0.6 (151.8 / 63.0%) to v1.0 with bug fixes and no MCP (180.4 / 66.9%), down to v5: shell grep directly over the raw TXT files."
+            "The Sentient Arena grounded-reasoning track gives the agent 696 TXT files of U.S. Treasury Bulletins (1939\u20132025, ~150 MB total) and grades 246 numerical questions with a 1% relative tolerance on MiniMax M2.5. My first instinct (v0.6) was heavy infrastructure: an 11 GB SQLite database, a 677K-row ledger, seven custom MCP tools, and later a 10-component consensus orchestrator.",
+            "Across 9 architectural generations, 3 harnesses (Goose, OpenHands, OpenCode), and ~4,400 task evaluations, I stripped layers away one by one\u2014moving from v0.6 (151.8 / 63.0%) to v1.0 with bug fixes and no MCP (180.4 / 66.9%), down to v5: a 28 KB tarball running shell grep and python3 -c directly over raw text."
           ]
         },
         {
           heading: "Why the 11 GB DB lost",
           paragraphs: [
-            "In every single trace across ~4,400 evaluations, MiniMax M2.5 reached for grep and ignored our custom MCP tools. Structured retrieval wrappers added schema friction without improving recall, and verbose prompts stopped helping after a ~70% ceiling (a 14-variant A/B test moved a bare question from 61% to 70%).",
-            "The simplest version\u2014shell grep over raw text with no MCP\u2014scored 184.5 / 246 (75.0%) for $1.71 total. Even framing mattered more than extra tooling: \u201Creview your intern\u2019s work\u201D (+13 pts) beat \u201Cverify your answer.\u201D"
+            "Database ingestion lost ~50% of cell data on multi-row split headers, footnotes, and NULL year metadata, while raw grep had 100% text coverage. Across ~4,400 evaluations, MiniMax M2.5 never called our MCP tools in the arena (the Goose Harbor recipe dropped tool definitions silently) and verbose prompts hit a ~70% ceiling.",
+            "The simplest version\u2014a 28 KB shell grep package with inline CPI-U reference values\u2014scored 184.5 / 246 (75.0%) for $1.71 total. Even prompt framing mattered more than extra tooling: \u201Creview your intern\u2019s work\u201D (+13 pts) beat \u201Cverify your answer.\u201D"
           ]
         },
         {
@@ -472,7 +472,7 @@
           heading: "What I rejected & what I\u2019d do next",
           paragraphs: [
             "Rejected: building more retrieval MCP tools, piling on verbose system instructions (v10\u2019s 3-line prompt beat verbose specs at 180.1 / 68.5%), and tuning calculator logic that wasn\u2019t broken.",
-            "Next: spend the engineering budget upstream on structured table-header extraction and row/column verification before the model writes a line of Python\u2014and test mentor-style cross-checking only on the selected cell coordinates."
+            "Next: spend the engineering budget upstream on lossless layout/table-header extraction and row/column coordinate verification before the model writes a line of Python."
           ]
         }
       ]
@@ -481,10 +481,10 @@
       id: "authority-vs-execution",
       number: "02",
       date: "Dec 2026",
-      tag: "Formal \xB7 Sandboxing",
-      title: "Separating Authority from Execution: HomeBase, Bridge & LifeOps",
-      dek: "A worker that grades its own run\u2014or retries blindly after a timeout\u2014will eventually lie or act twice. Here is the state boundary I put between the authority ledger, the sandboxed worker, and the verifier.",
-      metrics: ["5 Dafny modules", "WAL 3.5 GiB \u2192 566 MiB (-84%)", "RSS 2,361 MB \u2192 59 MB (-97.5%)", "1,457+ tests"],
+      tag: "Distributed \xB7 Formal",
+      title: "What Happens When an AI Agent Executes an Action and Then Crashes?",
+      dek: "A worker that grades its own run\u2014or retries blindly after a timeout\u2014will eventually lie or fire a consequential action twice. Here is the lease, reconciliation, and working-set architecture behind HomeBase, Bridge, and LifeOps.",
+      metrics: ["5 Dafny modules", "101\xD7 faster load", "175\xD7 lower peak RSS", "1,457 tests"],
       link: {
         label: "Inspect EffectReducer.dfy in HomeBase",
         href: "https://github.com/jwalin-shah/homebase/blob/9a25e652df45095af167de3a61bd23f59a8c4b88/verification/dafny/EffectReducer.dfy"
@@ -509,70 +509,127 @@
           ].join("\n")
         },
         {
-          heading: "The bug class that forced the split",
+          heading: "Why ordinary leases aren\u2019t enough",
           paragraphs: [
-            "Two failure modes broke naive agent runners. First, a worker can pass tests inside a dirty working tree containing untracked files that never enter the commit\u2014so Bridge snapshots the proposed Git tree and reruns checks in a fresh checkout before delivery. Second, a worker can time out after firing an external effect but before writing its receipt.",
-            "In HomeBase, I modeled that ambiguity across 5 Dafny modules (starting with EffectReducer.dfy). Every lease carries a monotonic claimEpoch, and Bridge pairs that with a TLA+ lease-exclusivity model and randomized Go tests verifying that a valid lease has at most one known owner."
+            "Two failure modes break naive agent runners. First, a worker can pass tests inside a dirty working tree containing untracked files that never enter the commit\u2014so Bridge snapshots the proposed Git tree and reruns checks in a fresh checkout under deny-default macOS Seatbelt before delivery.",
+            "Second, a lease alone cannot guarantee exactly-once external API calls: a worker can execute a remote call and crash before writing its receipt. In HomeBase, I modeled that ambiguity across 5 Dafny modules (starting with EffectReducer.dfy), paired with Bridge\u2019s runnable TLA+ lease-exclusivity model."
           ]
         },
         {
           heading: "How EffectReducer handles OutcomeUnknown",
           paragraphs: [
-            "When CommandResolveUnknown arrives in OutcomeUnknownPhase, the reducer refuses blind retries. It inspects the provider\u2019s CapabilityDescriptor:"
+            "When CommandResolveUnknown arrives in OutcomeUnknownPhase, the reducer refuses blind automatic retries and inspects the provider\u2019s CapabilityDescriptor:"
           ],
           list: [
             "caps.status != Verified \u2192 EventManualResolutionRequired (never trust unverified claims)",
-            "caps.resultLookup != ResultLookupNone \u2192 EventReconciliationRequired (ask the provider what happened first)",
+            "caps.resultLookup != ResultLookupNone \u2192 EventReconciliationRequired (query the provider first)",
             "caps.idempotency != IdempotencyNone && caps.unknownOutcome == CanSafelyRetry \u2192 EventRetryAuthorized",
             "Anything else \u2192 EventManualResolutionRequired"
           ],
           callout: "Workers run inside macOS Seatbelt (deny default) and never hold authority to mint, extend, or self-approve a lease."
         },
         {
-          heading: "Operational reality in LifeOps",
+          heading: "Production OOM postmortem in LifeOps",
           paragraphs: [
-            "Formal specs don\u2019t keep a local daemon small. Running long-lived Mac \u2194 OCI orchestration under SQLite WAL bloated local state and dispatcher memory until we added compaction and single-use CAS leases: SQLite WAL compacted from 3.5 GiB \u2192 566 MiB (-84%), dispatcher RSS dropped from 2,361 MB \u2192 59 MB (-97.5%), and 1,457+ tests verify the broker and state transitions."
+            "Formal specs don\u2019t stop memory leaks. On a ~309k-object cloud store, governed execution originally materialized the entire store per run\u2014triggering Linux kernel OOM kills at 5.4\u201310.4 GiB RSS. Switching to run-scoped working-set loading cut governed-execute load from 309,451 objects / 20.35 s / 5.38 GiB RSS down to 5 objects / 0.20 s / 31 MiB RSS (101\xD7 faster, 175\xD7 lower peak RSS; 1,457 tests)."
           ]
         }
       ]
     },
     {
-      id: "livelm-7738-misses",
+      id: "voice-engine-ane-cpu",
       number: "03",
-      date: "Dec 2026",
-      tag: "Live Search \xB7 Routing",
-      title: "What 7,738 Misses Taught Us About Live Web Search (LiveLM)",
-      dek: "Auditing 35,090 post-cutoff questions at Break the Web showed that abstention-triggered routing, graph traversal, and aggressive passage trimming beat throwing a bigger search call at every query.",
-      metrics: ["35,090 post-cutoff Qs", "98.7% @ $0.4575 (-78.8%)", "+7.81 pts graph traversal", "3,263 facts/$1"],
+      date: "Aug 2026",
+      tag: "CoreML \xB7 Apple Silicon",
+      title: "Making Local Speech Recognition Work Across the ANE and CPU",
+      dek: "CoreML\u2019s Apple Neural Engine rejected large stateful decoder KV tensors\u2014so I partitioned Moonshine Tiny across ANE and CPU, cached compiled models, and benchmarked 26 configs across 560 clips.",
+      metrics: ["~14\xD7 faster RTF", "0.2177 vs 0.2162 WER", "Cold start ~5s \u2192 ~0.1s", "62/62 tests"],
+      link: {
+        label: "Inspect MoonshineInfer.swift in voice-engine-swift",
+        href: "https://github.com/jwalin-shah/voice-engine-swift/blob/main/Sources/VoiceEngine/MoonshineInfer.swift"
+      },
       sections: [
         {
-          heading: "Start with the adjudicated misses",
+          heading: "Single-process Swift architecture",
+          diagram: [
+            "Right Shift (Karabiner) \u2500\u2500SIGUSR1\u2500\u2500\u25B6 AudioCapture (64-frame / 1.3 ms, 16 kHz)",
+            "                                               \u2502",
+            "                                          VAD silence gate",
+            "                                               \u2502",
+            "                                    10 s windows (2 s overlap)",
+            "                                               \u25BC",
+            "   ANE (fp16 Encoder) \u2500\u2500\u25B6 CPU (Accelerate BLAS KV proj) \u2500\u2500\u25B6 CPU (Stateful fp32 Decoder)",
+            "                                                                       \u2502",
+            "   Focused App \u25C0\u2500\u2500 CGEvent Cmd+V (~1 ms) \u25C0\u2500\u2500 NSPasteboard \u25C0\u2500\u2500 SentencePiece BPE"
+          ].join("\n")
+        },
+        {
+          heading: "Why I split ANE and CPU",
           paragraphs: [
-            "Instead of tuning blindly on headline accuracy, we evaluated 35,090 post-cutoff questions and isolated 7,738 post-adjudication Storm V1 misses. Reading the misses split the problem into three distinct levers: knowing when not to pay for a second search, following evidence hops across passages, and stripping bloated web context."
+            "The naive CoreML approach\u2014throwing the whole encoder-decoder graph at the Apple Neural Engine\u2014fails because ANE rejects large stateful self-attention KV tensors during autoregressive decoding.",
+            "Partitioning the pipeline solved it cleanly: the encoder runs on ANE (fp16) over padded 10-second windows, cross-KV projections run on CPU via Accelerate BLAS (fp32, with vImage f32\u2192f16 conversion and pre-cached weights), and the stateful decoder runs on CPU. Adding a persistent compiled .mlmodelc cache cut cold startup from ~5 s to ~0.1 s."
           ]
         },
         {
-          heading: "Abstention-triggered routing (300-Q replay)",
+          heading: "Model selection benchmark (560 clips, 26 configs on Apple Silicon)",
           table: [
-            ["Solo Exa Lite", "94.0% (282/300)", "$2.1609"],
-            ["Abstention Flash \u2192 Exa Lite", "98.7% (296/300)", "$0.4575 (-78.8% cost)"]
+            ["Moonshine Tiny (CoreML ANE+CPU)", "0.2177 WER", "0.05 RTF (~14\xD7 faster)"],
+            ["Canary-Qwen-2.5B baseline", "0.2162 WER", "0.73 RTF"]
+          ],
+          callout: "Running VoiceEngine with .accessory activation policy keeps focus in the user\u2019s editor; Paster.swift injects text in ~1 ms via NSPasteboard + CGEvent Cmd+V without requiring Accessibility permission on VoiceEngine itself."
+        },
+        {
+          heading: "Honest MVP tradeoffs",
+          paragraphs: [
+            "Decoder remains CPU_ONLY until macOS stateful-tensor ANE support matures, there are no live streaming partials yet, and a successful paste replaces the system clipboard (restoring it only if CGEvent fails)."
+          ]
+        }
+      ]
+    },
+    {
+      id: "temporal-rag-taxonomy",
+      number: "04",
+      date: "Dec 2026",
+      tag: "Temporal RAG \xB7 Routing",
+      title: "Temporal RAG Is Not One Retrieval Problem",
+      dek: "Studying live-knowledge retrieval and auditing 7,738 misses across a 35,090-question post-cutoff pool showed why vector similarity fails on state transitions, how abstention routing cuts search cost 78.8%, and why trimming bloated pages beats bigger context windows.",
+      metrics: ["35,090 Q pool", "98.7% @ -78.8% cost", "+7.81 pts graph hop", "3,263 facts/$1"],
+      sections: [
+        {
+          heading: "Five distinct temporal failure modes",
+          table: [
+            ["Freshness / latest", "Newest fact falls outside top-K cosine similarity", "Must enter candidate selection"],
+            ["State vs. transition", "Dense stale 'X is the...' drowns sparse 'resigned/became'", "DateKey + transition-aware rank"],
+            ["Succession queries", "'Who replaced X?' misses successor in single query", "Multi-query entity rewrite"],
+            ["As-of / historical", "Needs date-bounded filter, not recency", "DateKey <= T filter"],
+            ["Stale-true reversal", "Stateless search confirms reversed old claims", "Chronological timeline graph"]
           ],
           paragraphs: [
-            "Asking LiveLM Flash first and deferring to Exa Lite only when Flash abstains both raised accuracy (+4.7 pts on the 300-question replay) and cut estimated retrieval + reader cost by 78.8%. The gain holds as long as abstention rate stays low relative to solo search cost."
+            "Treating temporal retrieval as a single recency slider breaks on officeholders and reversed claims. In news-like fact corpora, dense stale state statements vastly outnumber sparse transition verbs\u2014and searching statelessly for a claim that was true in June but reversed in September suffers from confirmation bias."
+          ]
+        },
+        {
+          heading: "Abstention-triggered routing (300-Q offline replay)",
+          table: [
+            ["Solo Exa Lite", "94.0% (282/300)", "$2.1609 est."],
+            ["Abstention Flash \u2192 Exa Lite", "98.7% (296/300)", "$0.4575 (-78.8% est. cost)"]
+          ],
+          paragraphs: [
+            "Escalating to live search only when the fast model explicitly abstains lifted accuracy +4.7 pts while cutting estimated search cost 78.8% in a 300-question offline replay. We keep offline replay strictly separate from live prospective runs, where abstention rates differ."
           ]
         },
         {
           heading: "Graph traversal & passage trimming",
           list: [
             "Automatic Graph Traversal: +7.81 pts (70.31% \u2192 78.12%) on 128 held-out passage-only items where single-hop lookup stopped one entity short.",
-            "Passage trimming pilot: bloated 10k\u201316k-char passages buried the answer in noise. Trimming to Top-3 sentences plus an anaphora reader rescued 1,139 / 2,000 (56.95%) failed items.",
-            "5-topic Deep Research Showdown: 5.00/5 temporal accuracy, 3,263 verified facts/$1 in 16.0s at $0.0411."
+            "Passage trimming pilot: bloated 10k\u201316k-char web dumps buried the answer in noise; trimming rescued 1,139 / 2,000 (56.95%) failing-passage items.",
+            "5-topic Deep Research Showdown: 5.00/5 temporal accuracy and 3,263 verified facts/$1 in 16.0 s ($0.0411)."
           ]
         },
         {
           heading: "What I rejected",
           paragraphs: [
-            "Rejected: sending every query straight to an expensive search provider, and stuffing raw 10k\u201316k-char pages into the reader window assuming more context means better recall. Precision routing and sentence-level trimming beat brute-force context on both cost and accuracy."
+            "Rejected: sending every query straight to an expensive search provider, relying on raw vector similarity for current-state truth, and stuffing raw 10k\u201316k-char pages into the reader window assuming more context means better recall."
           ]
         }
       ]
@@ -583,7 +640,7 @@
     const toggle = (id) => {
       setOpenId((prev) => prev === id ? null : id);
     };
-    return /* @__PURE__ */ React.createElement("section", { id: "notes", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "ENGINEERING POSTMORTEMS & FIELD NOTES"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "04")), /* @__PURE__ */ React.createElement("p", { className: "notes-intro" }, "Short, trace-backed notes on what actually worked, what broke in production or evaluation, and what I threw away."), /* @__PURE__ */ React.createElement("div", { className: "notes-list" }, POSTMORTEMS.map((note) => {
+    return /* @__PURE__ */ React.createElement("section", { id: "notes", className: "ed-section" }, /* @__PURE__ */ React.createElement("div", { className: "ed-section-rule" }, /* @__PURE__ */ React.createElement("span", null, "TECHNICAL ARTICLES & ENGINEERING POSTMORTEMS"), /* @__PURE__ */ React.createElement("span", { className: "ed-section-no" }, "04")), /* @__PURE__ */ React.createElement("p", { className: "notes-intro" }, "Four trace-backed write-ups on what actually worked, what broke in production or evaluation, and what I threw away."), /* @__PURE__ */ React.createElement("div", { className: "notes-list" }, POSTMORTEMS.map((note) => {
       const isOpen = openId === note.id;
       return /* @__PURE__ */ React.createElement(
         "article",
@@ -606,7 +663,7 @@
           /* @__PURE__ */ React.createElement("p", { className: "note-dek" }, note.dek),
           /* @__PURE__ */ React.createElement("div", { className: "note-metrics" }, note.metrics.map((metric) => /* @__PURE__ */ React.createElement("span", { className: "note-metric-pill", key: metric }, metric)))
         ),
-        isOpen && /* @__PURE__ */ React.createElement("div", { id: `note-body-${note.id}`, className: "note-body" }, note.sections.map((section) => /* @__PURE__ */ React.createElement("div", { className: "note-block", key: section.heading }, /* @__PURE__ */ React.createElement("h4", { className: "note-h4" }, section.heading), section.diagram && /* @__PURE__ */ React.createElement("pre", { className: "note-diagram", "aria-label": "State boundary diagram" }, /* @__PURE__ */ React.createElement("code", null, section.diagram)), section.table && /* @__PURE__ */ React.createElement("div", { className: "note-table-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "note-table" }, /* @__PURE__ */ React.createElement("tbody", null, section.table.map((row) => /* @__PURE__ */ React.createElement("tr", { key: row[0] }, /* @__PURE__ */ React.createElement("td", null, row[0]), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("strong", null, row[1])), /* @__PURE__ */ React.createElement("td", { className: "note-table-num" }, row[2])))))), section.paragraphs && section.paragraphs.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p)), section.list && /* @__PURE__ */ React.createElement("ul", { className: "note-ul" }, section.list.map((item) => /* @__PURE__ */ React.createElement("li", { key: item }, item))), section.callout && /* @__PURE__ */ React.createElement("blockquote", { className: "note-callout" }, section.callout))), note.link && /* @__PURE__ */ React.createElement("div", { className: "note-foot" }, /* @__PURE__ */ React.createElement("a", { href: note.link.href, target: "_blank", rel: "noopener noreferrer" }, note.link.label, " \u2197")))
+        isOpen && /* @__PURE__ */ React.createElement("div", { id: `note-body-${note.id}`, className: "note-body" }, note.sections.map((section) => /* @__PURE__ */ React.createElement("div", { className: "note-block", key: section.heading }, /* @__PURE__ */ React.createElement("h4", { className: "note-h4" }, section.heading), section.diagram && /* @__PURE__ */ React.createElement("pre", { className: "note-diagram", "aria-label": "Architecture diagram" }, /* @__PURE__ */ React.createElement("code", null, section.diagram)), section.table && /* @__PURE__ */ React.createElement("div", { className: "note-table-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "note-table" }, /* @__PURE__ */ React.createElement("tbody", null, section.table.map((row) => /* @__PURE__ */ React.createElement("tr", { key: row[0] }, /* @__PURE__ */ React.createElement("td", null, row[0]), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("strong", null, row[1])), /* @__PURE__ */ React.createElement("td", { className: "note-table-num" }, row[2])))))), section.paragraphs && section.paragraphs.map((p) => /* @__PURE__ */ React.createElement("p", { key: p }, p)), section.list && /* @__PURE__ */ React.createElement("ul", { className: "note-ul" }, section.list.map((item) => /* @__PURE__ */ React.createElement("li", { key: item }, item))), section.callout && /* @__PURE__ */ React.createElement("blockquote", { className: "note-callout" }, section.callout))), note.link && /* @__PURE__ */ React.createElement("div", { className: "note-foot" }, /* @__PURE__ */ React.createElement("a", { href: note.link.href, target: "_blank", rel: "noopener noreferrer" }, note.link.label, " \u2197")))
       );
     })));
   }
